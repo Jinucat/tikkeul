@@ -1,0 +1,10 @@
+namespace: backend
+replicaCount: 2
+image: registry.gitlab.com/tikkeul-group/tikkeul/backend-tka
+tag: latest
+imagePullSecret: gitlab-registry-secret
+ports:
+  - name: python-admin
+    containerPort: 5001
+env:
+  DATABASE_URL: "postgresql://***REMOVED***:akflrkEh1!@***REMOVED***:***REMOVED***/***REMOVED***?sslmode=prefer"

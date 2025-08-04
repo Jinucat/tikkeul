@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-tka
+  namespace: {{ .Values.namespace }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: backend-tka
+  template:
+    metadata:
+      labels:
+        app: backend-tka
+    spec:
+      imagePullSecrets:
+      - name: {{ .Values.imagePullSecret }}
+      containers:
+      - name: backend-tka
+        image: {{ .Values.image }}
+        ports:
+        {{- range .Values.ports }}
+        - containerPort: {{ .containerPort }}
+        {{- end }}
