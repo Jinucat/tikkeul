@@ -1,0 +1,117 @@
+<link rel="stylesheet" href="/css/notice_list_style.css" />
+<link rel='shortcut icon' href='/images/Tikkeul_icon.png'><link rel='icon' type='image/png' href='/images/Tikkeul_icon.png' sizes='48x48'><script type='text/javascript' src='//tkfile.yes24.com/New/Js/jquery-3.4.1_min.js'></script><!-- Google Tag Manager --><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PVHFWWM');</script><!-- End Google Tag Manager -->
+<title>Tikkeul 예매 | 공지사항</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<div id="header"></div>
+<div class="wrapper">
+<body>
+    <div class="notice-table-wrap">
+        <div class="notice-top-bar">
+          <div class="notice-title-bar">
+            <span class="notice-icon">📢</span>
+            <h2>공지사항</h2>
+          </div>
+          <form class="notice-search-bar" autocomplete="off" onsubmit="return false;">
+            <input type="text" id="notice_search_input" placeholder="궁금하신 내용을 입력해주세요" />
+            <button type="button" id="notice_search_btn" aria-label="검색">
+              <svg width="22" height="22" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8" stroke="#222" stroke-width="2" fill="none"/>
+                <line x1="17" y1="17" x2="22" y2="22" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+    <table class="notice-table">
+      <colgroup>
+        <col style="width:82px;">
+        <col>
+        <col style="width:160px;">
+        <col style="width:165px;">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>번호</th>
+          <th>제목</th>
+          <th>작성자</th>
+          <th>작성일</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+            <td colspan='4' style='color:#888; text-align:center;'>등록된 공지사항이 없습니다.</td>
+        </tr>
+      </tbody>
+    </table>
+    <!--<div class="notice-btn-bar">
+      <a href="javascript:void(0);" class="board-btn" id="notice_write">글쓰기</a>
+    </div>-->
+  </div>
+</div>
+</body>
+</html>
+<div id="footer"></div>
+<script>
+$(function () {
+    $('#header').load('/includes/header.html');
+    $('#footer').load('/includes/footer.html');
+
+    // 공지사항 목록 로드
+    $.get("/api/board/notice_list", function(res) {
+        if (res.result === "ok") {
+            const list = res.data;
+            const tbody = $(".notice-table tbody");
+            tbody.empty();  // 기존 tr 삭제
+
+            if (list.length === 0) {
+                tbody.append(`
+                    <tr>
+                        <td colspan="4" style="color:#888; text-align:center;">등록된 공지사항이 없습니다.</td>
+                    </tr>
+                `);
+            } else {
+                list.forEach((item, index) => {
+                    const row = `
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td class='subject'><a href='/notice/notice_view.html?id=${item.idx}'>${item.title}</a></td>
+                            <td>${item.w_name}</td>
+                            <td>${date_format(item.reg_date)}</td>
+                        </tr>
+                    `;
+                    tbody.append(row);
+                });
+            }
+        } else {
+            alert("목록을 불러오지 못했습니다.");
+        }
+    });
+
+    // 글쓰기 버튼
+    $("#notice_write").on("click", function() {
+        location.href = "notice_write.html";
+    });
+});
+
+function date_format(default_date) {
+    const date = new Date(default_date);
+
+    if (!isNaN(default_date) || default_date=="") {
+        return 'Unknown';
+    } else {
+        if (!(date instanceof Date) || isNaN(date)) {
+            return 'type error';
+        }
+    }
+
+   const year = date.getFullYear();
+
+   const month = String(date.getMonth() + 1).padStart(2, '0');
+ 
+   const day = String(date.getDate()).padStart(2, '0');
+ 
+   const hours = String(date.getHours()).padStart(2, '0');
+   const minutes = String(date.getMinutes()).padStart(2, '0');
+ 
+   return `${year}. ${month}. ${day}`;
+}
+</script>

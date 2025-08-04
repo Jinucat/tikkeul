@@ -1,0 +1,102 @@
+.mypage-layout {
+  max-width: 1200px;
+  margin: 56px auto;
+  display: flex;
+  gap: 32px;
+  min-height: 650px;
+}
+
+.mypage-sidebar {
+  flex: 0 0 290px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 16px #f9681720;
+  padding: 32px 0 24px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.sidebar-profile {
+  padding: 0 30px 20px 30px;
+  border-bottom: 1px solid #f6e3d7;
+  margin-bottom: 10px;
+}
+
+.sidebar-profile .welcome {
+  color: #f96817;
+  font-weight: bold;
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.sidebar-profile .info-row {
+  color: #888;
+  font-size: 0.98rem;
+  margin-bottom: 2px;
+}
+
+/* 메뉴 전체 영역 */
+.sidebar-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* 대분류 제목 (menu-title) */
+.sidebar-menu .menu-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #000000;
+  cursor: default;
+  padding: 14px 30px 6px 30px;
+}
+
+/* 하위 항목 (menu-item) */
+.sidebar-menu .menu-item {
+  padding: 4px 30px;
+  font-size: 15px;
+  color: #2c2c2c;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+
+/* 링크 기본 스타일 제거 */
+.sidebar-menu .menu-item a {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}
+
+/* 선택된 항목 강조 */
+.sidebar-menu .menu-item.active {
+  color: #f97316;
+}
+
+/* 반응형 */
+@media (max-width: 900px) {
+  .mypage-layout {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .mypage-sidebar, .mypage-content {
+    width: 100%;
+  }
+}
+
+/* 대분류 아래에 선 추가 */
+.sidebar-menu .menu-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #000000;
+  cursor: default;
+  padding: 14px 30px 6px 30px;
+  position: relative;
+}
+
+/* 다음 메뉴 전 선을 넣기 위한 클래스 */
+.menu-divider {
+  height: 1px;
+  background-color: #f0f0f0;
+  margin: 8px 20px 16px 20px;
+}

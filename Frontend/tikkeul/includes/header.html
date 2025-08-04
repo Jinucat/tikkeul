@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ko" lang="ko"></html>
+<head>
+    <script type="text/javascript">
+    function popup(URL, ws, hs, ts, ls, popupid, scroll){
+      if(GetCookie(popupid) != "no") {
+        str = popupid;
+        var pop = window.open(URL, str, "location=no,scrollbars="+scroll+",status=no,titlebar=no,toolbar=no,menubar=no,resizable=no,left="+ls+",top="+ts+", width="+ws+", height="+hs);
+        if(pop)
+          pop.focus();
+      }
+    }
+    function getCookieVal (offset) {
+    // offset 부터 ; 전까지의 값을 리턴한다.
+      var endstr = document.cookie.indexOf (";", offset);
+      if (endstr == -1){
+          endstr = document.cookie.length;
+      }
+      return unescape(document.cookie.substring(offset, endstr));
+    }
+    function GetCookie (name){
+    // 쿠키 name 의 쿠키값을 리턴한다
+      var arg = name + "=";
+      var alen = arg.length;
+      var clen = document.cookie.length;
+      var i = 0;
+      while (i < clen) {
+          var j = i + alen;
+          if (document.cookie.substring(i, j) == arg){
+              return getCookieVal (j);
+          }
+          i = document.cookie.indexOf(" ", i) + 1;
+          if (i == 0){
+              break;
+          }
+      }
+      return "yes";
+    }
+    </script>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+      <meta http-equiv="imagetoolbar" content="no" />
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <meta name="format-detection" content="telephone=no"/>
+      <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes" />
+      <meta name="keywords" content="티끌, tikkle" />
+      <meta charset="UTF-8">
+      <title>Tikkeul 예매</title>
+      <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="/css/index_style.css" />
+      <script type="text/javascript" language="javascript" src="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.min.js"></script>
+      <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+      <script src="https://js.tosspayments.com/v1"></script>
+    </head>
+<body>
+  <header class="header">
+    <div class="nav-container">
+      <!-- 왼쪽: 로고 -->
+      <div class="nav-left">
+        <div class="logo" id="main_page">
+          <img src="/images/logo.png" style="width: 150px; display: block;">
+        </div>
+      </div>
+      <!-- 중앙: 검색창 (아이콘 포함) -->
+      <div class="nav-center">
+<!-- 기존 .nav-center 안에만 이 부분 바꿔줘! -->
+<div class="search-area">
+  <input type="text" name="main_search_input" class="search-input"
+    placeholder="공연명 또는 장소 검색" autocomplete="off"
+    autocorrect="off" autocapitalize="off" spellcheck="false" />
+  <svg id="main_search_submit" xmlns="http://www.w3.org/2000/svg" width="28" height="28"
+    fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+    stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round"
+      d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+  </svg>
+  <div id="searchSuggestions" class="search-suggestions"></div>
+</div>
+
+      </div>
+      <!-- 오른쪽: 회원/로그인/예매확인 -->
+      <div class="nav-right">
+        <div class="header-user-menu">
+          <a href="javascript:void(0);" id="tk_join">회원가입</a>
+          <span>|</span>
+          <a href="javascript:void(0);" id="tk_login">로그인</a>
+          <span>|</span>
+          <a href="#">예매확인</a>
+        </div>
+      </div>
+    </div>
+  <ul class="menu">
+    <li id="home">홈</li>
+    <li id="concert">콘서트</li>
+    <li id="musical">뮤지컬</li>
+    <li id="exhibit">전시</li>
+    <li id="sports">스포츠</li>
+    <li id="popup_store">팝업스토어</li>
+    <li id="notice">공지사항</li>
+  </ul>
+</header>
+<main>
+    
+<script>
+$("#main_page, #home").on("click", function() {
+    location.href = "/index.html";
+});
+
+$('.header-user-menu').on('click', '#tk_login', function() {
+    location.href = "/member/login.html";
+});
+
+$('.header-user-menu').on('click', '#tk_mypage', function() {
+    location.href = "/member/mypage_booking.html";
+});
+
+$(".btn-logout").on("click", function() {
+    location.href = "/member/logout_proc.html";
+});
+
+$("#tk_notice").on("click", function() {
+    location.href = "/notice/notice_list.html";
+});
+
+$(".ready").on("click", function() {
+    alert("준비중입니다.");
+});
+
+$("#concert").on("click", function() {
+    location.href = "/menu/concert.html";
+});
+$("#exhibit").on("click", function() {
+    location.href = "/menu/exhibit.html";
+});
+$("#notice").on("click", function() {
+    location.href = "/notice/notice_list.html";
+});
+$('.header-user-menu').on('click', '#tk_join', function() {
+    location.href = "/member/join.html";
+});
+$("#sports").on("click", function() {
+    location.href = "/menu/sports.html";
+});
+$("#popup_store").on("click", function() {
+    location.href = "/menu/popup_store.html";
+});
+$("#musical").on("click", function() {
+    location.href = "/menu/musical.html";
+});
+
+$('.header-user-menu').on('click', '#tk_logout', function() {
+    $.ajax({
+        url: "/api/member/logout_proc",
+        type: "POST",
+        dataType: "json",
+        success: function (res) {
+            if (res.result === "ok") {
+                alert(res.message);
+                location.href = res.redirect_url;
+            } else {
+                alert("로그아웃 실패: " + (res.message || ""));
+            }
+        },
+        error: function () {
+            alert("서버 오류: 로그아웃 실패");
+        }
+    });
+});
+
+$(function(){
+  let idx = 0;
+  const $slides = $(".banner-slide");
+  const total = $slides.length;
+
+  function showSlide(i){
+    $slides.removeClass("active").eq(i).addClass("active");
+  }
+
+  function nextSlide(){
+    idx = (idx + 1) % total;
+    showSlide(idx);
+  }
+
+  setInterval(nextSlide, 4000);
+});
+
+$(document).ready(function () {
+    const $input = $("input[name='main_search_input']");
+    const $suggestions = $("#searchSuggestions");
+    const $searchArea = $(".search-area");
+    const currentPath = window.location.pathname;
+    $('.menu li').removeClass('active');
+
+    if (currentPath === '/index.html' || currentPath === '/') {
+        $('#home').addClass('active');
+    } else if (currentPath === '/menu/concert.html') {
+        $('#concert').addClass('active');
+    } else if (currentPath === '/menu/musical.html') {
+        $('#musical').addClass('active');
+    } else if (currentPath === '/menu/exhibit.html') {
+        $('#exhibit').addClass('active');
+    } else if (currentPath === '/menu/popup_store.html') {
+        $('#popup_store').addClass('active');
+    } else if (currentPath === '/menu/sports.html') {
+        $('#sports').addClass('active');
+    } else if (currentPath === '/notice/notice_list.html') {
+        $('#notice').addClass('active');
+    } else if (currentPath === '/menu/musical.html') {
+        $('#musical').addClass('active');
+    }
+
+    $('.menu li').on('click', function() {
+        $('.menu li').removeClass('active');
+        $(this).addClass('active');
+	});
+
+function updateHeaderUI(isLoggedIn, userData = null) {
+    const $userMenu = $('.header-user-menu');
+    let menuHtml = '';
+
+    if (isLoggedIn) {
+        menuHtml = `
+            <a href="javascript:void(0);" id="tk_mypage"><strong>${userData.name}</strong>님</a>
+            <span>|</span>
+            <a href="javascript:void(0);" id="tk_logout">로그아웃</a>
+            <span>|</span>
+            <a href="#" id="tk_tiket">예매확인</a>
+        `;
+    } else {
+        menuHtml = `
+            <a href="javascript:void(0);" id="tk_join">회원가입</a>
+            <span>|</span>
+            <a href="javascript:void(0);" id="tk_login">로그인</a>
+            <span>|</span>
+            <a href="#" id="tk_tiket">예매확인</a>
+        `;
+    }
+    $userMenu.html(menuHtml);
+}
+
+function checkLoginStatus() {
+    $.ajax({
+        url: '/api/main/check_session',
+        type: 'GET',
+        dataType: 'json'
+    })
+    .done(function(response) {
+        if (response.logged_in) {
+            updateHeaderUI(true, response.user);
+        } else {
+            updateHeaderUI(false);
+        }
+    })
+    .fail(function() {
+        console.error("세션 상태 확인에 실패했습니다.");
+        updateHeaderUI(false);
+    });
+}
+
+    checkLoginStatus();
+});
+
+$(document).ready(function () {
+  const $input = $("input[name='main_search_input']");
+  const $suggestions = $("#searchSuggestions");
+  const $searchArea = $(".search-area");
+
+  // 최근 검색어 관리 함수 (keyword + id 저장)
+  function getRecentSearches() {
+    let arr = [];
+    try { arr = JSON.parse(localStorage.getItem('recentSearches') || '[]'); } catch(e) {}
+    return Array.isArray(arr) ? arr : [];
+  }
+  function setRecentSearches(arr) {
+    localStorage.setItem('recentSearches', JSON.stringify(arr));
+  }
+  function addRecentSearch(keyword, id) {
+    if (!keyword) return;
+    let arr = getRecentSearches();
+    arr = arr.filter(x => x.keyword !== keyword);
+    arr.unshift({ keyword: keyword, id: id, date: getTodayStr() });
+    if (arr.length > 10) arr = arr.slice(0, 10);
+    setRecentSearches(arr);
+  }
+  function getTodayStr() {
+    const d = new Date();
+    return `${(d.getMonth()+1).toString().padStart(2,'0')}.${d.getDate().toString().padStart(2,'0')}`;
+  }
+
+  // 최근 검색어 렌더링 (data-id 포함)
+  function renderRecentSearches() {
+    let arr = getRecentSearches();
+    let html = '';
+    if (arr.length === 0) {
+      html += `
+        <div class="sugg-divider"></div>
+        <div class="sugg-empty">
+          최근 검색어 내역이 없습니다.<br>
+          <span style="font-size:13px;color:#bbb;">설정이 초기화 되면 도움말을 확인해 주세요.</span>
+        </div>
+        <div class="sugg-bottom">
+          <span>자동저장 끄기 · 도움말</span>
+          <button class="close-btn" type="button">닫기</button>
+        </div>
+      `;
+    } else {
+      html += `
+        <div class="sugg-header">
+          최근검색어
+          <button class="all-remove-btn" type="button">전체삭제</button>
+        </div>
+        <ul class="sugg-list">
+      `;
+      arr.forEach((item, idx) => {
+        html += `
+          <li class="sugg-item" data-idx="${idx}" data-id="${item.id}">
+            <span class="sugg-icon">
+              <svg width="17" height="17" fill="none" stroke="#888" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            </span>
+            <span class="sugg-keyword" style="cursor:pointer;">${item.keyword}</span>
+            <span class="sugg-date">${item.date}</span>
+            <button class="sugg-remove sugg-remove-btn" title="삭제" tabindex="-1">✕</button>
+          </li>
+        `;
+      });
+      html += `</ul>
+        <div class="sugg-bottom">
+          <span>자동저장 끄기 · 도움말</span>
+          <button class="close-btn" type="button">닫기</button>
+        </div>
+      `;
+    }
+    $suggestions.html(html);
+    showSuggestions();
+  }
+
+  // 드롭다운 보이기 / 숨기기
+  function showSuggestions() { $searchArea.addClass("active"); }
+  function hideSuggestions() { $searchArea.removeClass("active"); }
+
+  // input 포커스 시 최근 검색어 보여주기
+  $input.on("focus", function() {
+    if ($(this).val().trim().length === 0) {
+      renderRecentSearches();
+    } else {
+      $(this).trigger('input');
+    }
+  });
+
+  // 검색어 입력 시 자동완성 호출
+  $input.on("input", function () {
+    const keyword = $(this).val().trim();
+    if (keyword.length === 0) {
+      renderRecentSearches();
+      return;
+    }
+    $.ajax({
+      url: "/api/search/main_search",
+      type: "POST",
+      data: { keyword },
+      success: function (res) {
+        $suggestions.empty();
+        if (!res.results || res.results.length === 0) {
+          $suggestions.html(`
+            <div class="sugg-divider"></div>
+            <div class="sugg-empty">
+              검색 결과가 없습니다.<br>
+              <div style="font-size:13px; color:#bbb;">
+                다른 공연명 또는 장소를 입력해보세요.
+              </div>
+            </div>
+            <div class="sugg-bottom">
+              <span>자동저장 끄기 · 도움말</span>
+              <button type="button" class="close-btn">닫기</button>
+            </div>
+          `);
+        } else {
+          let resultsHtml = `<div class="sugg-divider"></div><ul class="sugg-list">`;
+          res.results.forEach(item => {
+            resultsHtml += `
+              <li class="sugg-item" data-id="${item.id}">
+                <span class="sugg-icon"> 
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                  </svg>
+                </span>
+                <span class="sugg-keyword"><a href="/detail/concert_detail.html?id=${item.id}" style="cursor:pointer;">${item.title}</a></span>
+              </li>
+            `;
+          });
+          resultsHtml += `</ul>
+            <div class="sugg-bottom">
+              <span>자동저장 끄기 · 도움말</span>
+              <button type="button" class="close-btn">닫기</button>
+            </div>
+          `;
+          $suggestions.html(resultsHtml);
+        }
+        showSuggestions();
+      },
+      error: function() {
+        $suggestions.empty();
+        $suggestions.html(`
+          <div class="sugg-divider"></div>
+          <div class="sugg-empty">
+            <span style="color:#888; font-size:16px;">검색 중 오류가 발생했습니다.</span>
+            <div style="font-size:13px; color:#bbb;">잠시 후 다시 시도해주세요.</div>
+          </div>
+          <div class="sugg-bottom">
+            <span>자동저장 끄기 · 도움말</span>
+            <button type="button" class="close-btn">닫기</button>
+          </div>
+        `);
+        showSuggestions();
+      }
+    });
+  });
+
+  // 자동완성 결과 클릭 시 상세페이지 이동 + 최근검색어 저장(id 포함)
+  $(document).on("click", ".sugg-item", function () {
+    const id = $(this).data("id");
+    const keyword = $(this).find(".sugg-keyword").text();
+    if (!id) return;
+    addRecentSearch(keyword, id);
+    window.location.href = `/detail/concert_detail.html?id=${id}`;
+  });
+
+  // 최근검색어 키워드 클릭 시 id로 상세페이지 이동
+  $(document).on("click", ".sugg-keyword", function() {
+    const $li = $(this).closest('.sugg-item');
+    const id = $li.data('id');
+    const keyword = $(this).text();
+    if (!id) {
+      alert('해당 검색어에 대한 상세 정보가 없습니다.');
+      return;
+    }
+    $input.val(keyword);
+    addRecentSearch(keyword, id);
+    hideSuggestions();
+    window.location.href = `/detail/concert_detail.html?id=${id}`;
+  });
+
+  // 최근검색어 삭제 버튼 클릭 (개별)
+  $(document).on("mousedown", ".sugg-remove", function(e){
+    e.stopPropagation();
+    const idx = $(this).closest('.sugg-item').data('idx');
+    let arr = getRecentSearches();
+    arr.splice(idx, 1);
+    setRecentSearches(arr);
+    renderRecentSearches();
+  });
+
+  // 최근검색어 전체삭제 버튼 클릭
+  $(document).on("mousedown", ".all-remove-btn", function(e){
+    e.stopPropagation();
+    setRecentSearches([]);
+    renderRecentSearches();
+  });
+
+  // 닫기 버튼 클릭
+  $(document).on("click", ".close-btn", function(e){
+    e.preventDefault();
+    hideSuggestions();
+  });
+
+  // input, 드롭다운 바깥 클릭 시 드롭다운 닫기
+  $(document).on("mousedown", function(e) {
+    if (!$searchArea[0].contains(e.target)) {
+      hideSuggestions();
+    }
+  });
+
+  // 검색 버튼 클릭 (키워드 저장 후 상세페이지 이동)
+  $("#main_search_submit").on("click", function (e) {
+    e.preventDefault();
+    const keyword = $input.val().trim();
+    if (keyword) {
+      addRecentSearch(keyword, null); // id 없으면 null 저장
+      hideSuggestions();
+      // 상세페이지 id가 없으니 keyword 자체를 id처럼 전달(필요시 서버에서 처리)
+      window.location.href = `/detail/concert_detail.html?id=${encodeURIComponent(keyword)}`;
+    }
+  });
+
+  // 엔터키 처리
+  $input.on("keypress", function (e) {
+    if (e.which === 13) {
+      e.preventDefault();
+      $("#main_search_submit").trigger("click");
+    }
+  });
+});
+</script>
+    

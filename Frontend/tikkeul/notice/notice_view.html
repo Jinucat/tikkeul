@@ -1,0 +1,92 @@
+
+<link rel="stylesheet" href="/css/notice_view_style.css" />
+<link rel='shortcut icon' href='/images/Tikkeul_icon.png'><link rel='icon' type='image/png' href='/images/Tikkeul_icon.png' sizes='48x48'><script type='text/javascript' src='//tkfile.yes24.com/New/Js/jquery-3.4.1_min.js'></script><!-- Google Tag Manager --><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PVHFWWM');</script><!-- End Google Tag Manager -->
+<title>Tikkeul 예매 | 공지사항</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<div id="header"></div>
+<div class="notice-table-wrap">
+  <div class="notice-title-bar">
+  </div>
+  <main class="tk-main">
+    <div class="notice-detail">
+      <div class="notice-title-row">
+        <span class="badge-red-sharp" style="display: none;" id="board_top">필독</span>
+        <h1 class="notice-title" id="board_title"></h1>
+        <span class="notice-date" id="board_date"></span>
+      </div>
+      <hr class="notice-divider">
+
+      <div class="notice-content" id="board_content"></div>
+      
+      <div class="notice-nav">
+        <div class="notice-nav-row">
+          <span class="notice-nav-icon">▲</span>
+          <span class="notice-nav-type">다음글</span>
+          <span class="notice-nav-title notice-nav-none">없음</span>
+        </div>
+        <div class="notice-nav-row">
+          <span class="notice-nav-icon">▼</span>
+          <span class="notice-nav-type">이전글</span>
+          <span class="notice-nav-title notice-nav-none">없음</span>
+        </div>        
+      </div>
+      <div class="notice-buttons">
+        <a href="notice_list.html" class="btn-list">목록보기</a>
+      </div>
+    </div>
+  </main>
+  <div id="footer"></div>
+<script>
+$(function () {
+    $('#header').load('/includes/header.html');
+    $('#footer').load('/includes/footer.html');
+
+    const urlParams = new URLSearchParams(window.location.search);
+
+    $.ajax({
+        type: 'POST',
+        url: '/api/board/notice_view',
+        data: {
+            id: urlParams.get('id')
+        },
+        success: function (res) {
+          if (res.result === 'ok') {
+            if (res.data.is_top == 1) {
+                $("#board_top").show();
+            }
+            $("#board_title").text(res.data.title);
+            $("#board_date").text(date_format(res.data.reg_date));
+            $("#board_content").html(res.data.box);
+          } else {
+            alert(res.message || '조회중 오류가 발생했습니다.');
+          }
+        },
+        error: function (xhr) {
+          alert('서버 오류가 발생했습니다.');
+        }
+    });
+});
+
+function date_format(default_date) {
+    const date = new Date(default_date);
+
+    if (!isNaN(default_date) || default_date=="") {
+        return 'Unknown';
+    } else {
+        if (!(date instanceof Date) || isNaN(date)) {
+            return 'type error';
+        }
+    }
+
+   const year = date.getFullYear();
+
+   const month = String(date.getMonth() + 1).padStart(2, '0');
+ 
+   const day = String(date.getDate()).padStart(2, '0');
+ 
+   const hours = String(date.getHours()).padStart(2, '0');
+   const minutes = String(date.getMinutes()).padStart(2, '0');
+ 
+   return `${year}. ${month}. ${day}`;
+}
+</script>
