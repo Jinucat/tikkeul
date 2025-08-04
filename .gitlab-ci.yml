@@ -1,6 +1,6 @@
 image: docker:latest
 
-#gitlab runner dockerbuild Authorization
+#gitlab runner dockerbuild Authorization 
 services:
   - docker:dind
 
