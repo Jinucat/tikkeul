@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script type="text/javascript">
+function getCookieVal (offset) {
+// offset 부터 ; 전까지의 값을 리턴한다.
+  var endstr = document.cookie.indexOf (";", offset);
+  if (endstr == -1){
+      endstr = document.cookie.length;
+  }
+  return unescape(document.cookie.substring(offset, endstr));
+}
+function GetCookie (name){
+// 쿠키 name 의 쿠키값을 리턴한다
+  var arg = name + "=";
+  var alen = arg.length;
+  var clen = document.cookie.length;
+  var i = 0;
+  while (i < clen) {
+      var j = i + alen;
+      if (document.cookie.substring(i, j) == arg){
+          return getCookieVal (j);
+      }
+      i = document.cookie.indexOf(" ", i) + 1;
+      if (i == 0){
+          break;
+      }
+  }
+  return "yes";
+}
+</script>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="imagetoolbar" content="no" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="format-detection" content="telephone=no"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes" />
+    <meta name="keywords" content="티끌, tikkle" />
+    <meta charset="UTF-8">
+    <title>[관리자] Tikkeul Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/index_style.css" />
+    <script type="text/javascript" language="javascript" src="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.min.js"></script>
+    <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+    <div class="admin-header">
+        <div class="admin-title" id="logo_click">
+          <img src="http://jinwoo.my:8088/images/logo.png" alt="Logo" style="height:100px; vertical-align:middle; margin-right:10px;">
+          <span class="admin-label">관리자</span>
+        </div>
+        <button class="logout-btn"><i class="fa fa-sign-out"></i> 로그아웃</button>
+      </div>
+    </div>
+    <nav class="side-menu">
+      <a href="/"><i class="fa fa-gauge"></i>대시보드</a>
+      <a href="/adm_contents/adm_contents_list.html"><i class="fa fa-ticket"></i>공연 관리</a>
+      <a href="/adm_member/adm_member_list.html"><i class="fa fa-users"></i>회원 관리</a>
+      <a href="/adm_notice/adm_notice_list.html" id="adm_notice"><i class="fa fa-bullhorn"></i>공지 관리</a>
+      <a href="#"><i class="fa fa-chart-line"></i>통계</a>
+      <a href="#"><i class="fa fa-cog"></i>설정</a>
+    </nav>
+<script>
+$(document).ready(function () {
+  const currentPath = window.location.pathname;
+
+  let selectedSet = false;
+
+  $('.side-menu a').each(function () {
+    let href = $(this).attr('href');
+    if (!href || href === "#" || href.startsWith("javascript:")) return;
+
+    try {
+      href = new URL(href, window.location.origin).pathname;
+    } catch (e) {
+    }
+
+    const currentDir = currentPath.substring(0, currentPath.lastIndexOf('/') + 1);
+    const hrefDir = href.substring(0, href.lastIndexOf('/') + 1);
+
+    if (currentPath === href) {
+      $('.side-menu a').removeClass('selected');
+      $(this).addClass('selected');
+      selectedSet = true;
+      return false;
+    }
+
+    if (!selectedSet && currentDir === hrefDir) {
+      $('.side-menu a').removeClass('selected');
+      $(this).addClass('selected');
+      selectedSet = true;
+    }
+  });
+});
+
+$("#logo_click").on("click", function() {
+    location.href = "/";
+});
+      
+</script>

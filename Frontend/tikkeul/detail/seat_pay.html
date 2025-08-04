@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>티켓 선택</title>
+  <link rel="stylesheet" href="/css/seat_pay_style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+  <style>
+    /* 선택창 스타일 */
+    select.ticket-count {
+      width: 70px;
+      padding: 5px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="step-nav">
+    <div class="step-item completed">
+      <span>STEP1</span>
+      <strong>좌석 선택</strong>
+    </div>
+    <div class="step-arrow">➤</div>
+    <div class="step-item active">
+      <span>STEP2</span>
+      <strong>가격 선택</strong>
+    </div>
+    <div class="step-arrow">➤</div>
+    <div class="step-item disabled">
+      <span>STEP3</span>
+      <strong>배송/결제</strong>
+    </div>
+  </div>
+
+  <div class="reservation-container">
+    <div class="header-warning">
+      선택하신 좌석이 고객님께 선점되었습니다.<br>
+      <strong>8분 이내 결제하지 않으실 경우 선점된 좌석이 해제됩니다.</strong>
+    </div>
+
+    <div class="box-info">
+      <label><input type="checkbox"> 예매수수료 면제 혜택 대상자임에 동의합니다</label>
+    </div>
+
+    <div class="ticket-selection">
+      <h3>티켓종류, 할인, 매수 선택</h3>
+      <p class="selected-seat" id="selected-seat-text">R석을 선택하셨습니다.</p>
+      <table class="ticket-table">
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>가격</th>
+            <th>수량</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>일반(정가)</td>
+            <td>70,000원</td>
+            <td>
+              <select name="quantity1" class="ticket-count"></select>
+            </td>
+          </tr>
+          <tr>
+            <td>학생 할인</td>
+            <td>42,000원</td>
+            <td>
+              <select name="quantity2" class="ticket-count"></select>
+            </td>
+          </tr>
+          <tr>
+            <td>초등학생 이하</td>
+            <td>49,000원</td>
+            <td>
+              <select name="quantity3" class="ticket-count"></select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="btns">
+      <button class="btn-back">이전단계</button>
+      <button class="btn-next">다음단계</button>
+    </div>
+  </div>
+
+  <script>
+    // 쿼리스트링에서 count 값 받아오기
+    function getTicketCount() {
+      const params = new URLSearchParams(window.location.search);
+      return parseInt(params.get('count')) || 0;
+    }
+
+    // 옵션 동적 생성
+    function createSelectOptions(max) {
+      const options = [];
+      for (let i = 0; i <= max; i++) {
+        options.push(`<option value="${i}">${i}매</option>`);
+      }
+      return options.join('');
+    }
+
+    $(document).ready(function () {
+      const maxCount = getTicketCount();
+
+      // 안내 텍스트 변경
+      $('#selected-seat-text').text(`R석을 ${maxCount}매 선택하셨습니다.`);
+
+      // 모든 select에 옵션 세팅
+      $('.ticket-count').each(function () {
+        $(this).html(createSelectOptions(maxCount));
+      });
+    });
+  </script>
+</body>
+</html>

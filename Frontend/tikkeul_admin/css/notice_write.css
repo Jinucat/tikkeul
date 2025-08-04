@@ -1,0 +1,93 @@
+.notice-table-wrap {
+    margin: 70px 40px 0 265px;
+    padding: 36px 40px 32px 40px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px #0001;
+    width: calc(100vw - 240px - 80px); 
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.notice-title-bar h2 {
+    margin: 0 0 30px 0;
+    font-size: 1.6em;
+    font-weight: bold;
+    color: #ff944d;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #ffe5ce;
+    padding-bottom: 10px;
+}
+
+.notice-write-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    background: transparent;
+}
+.notice-write-table th {
+    text-align: left;
+    color: #ff944d;
+    font-size: 1em;
+    padding: 7px 0 7px 8px;
+    background: #fff4e6;
+    border-radius: 5px 0 0 5px;
+    font-weight: 500;
+    width: 110px;
+    vertical-align: top;
+}
+.notice-write-table td {
+    background: #fff9f4;
+    padding: 7px 10px;
+    border-radius: 0 5px 5px 0;
+}
+
+.required {
+    color: #f65a3b;
+    font-weight: bold;
+}
+
+.board-input, textarea.board-input {
+    width: 100%;
+    border: 1px solid #ffe5ce;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 1em;
+    transition: border 0.2s;
+    background: #fff;
+    resize: none;
+}
+.board-input:focus {
+    border: 1.5px solid #ff944d;
+    outline: none;
+}
+
+.notice-btn-bar {
+    text-align: right;
+    margin-top: 60px;
+}
+.board-btn {
+    background: #ff944d;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    padding: 10px 24px;
+    font-size: 1em;
+    margin-left: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 2px 6px #f8a06320;
+    transition: background 0.2s;
+}
+.board-btn:hover {
+    background: #ff7e26;
+}
+
+.board-btn.secondary {
+    background: #fff4e6;
+    color: #ff944d;
+    border: 1px solid #ff944d;
+}
+.board-btn.secondary:hover {
+    background: #ffecd1;
+}

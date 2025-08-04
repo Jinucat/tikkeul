@@ -1,0 +1,251 @@
+/* 1. 전체 구조 */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    font-family: 'Pretendard', 'Montserrat', sans-serif;
+    color: #222;
+  }
+  
+  .page-container {
+    background-color: #fdfdfd;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  .mypage-wrapper {
+    background-color: #fdfdfd;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .mypage-layout {
+    display: flex;
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  
+  #mypage_menu {
+    background-color: transparent;
+    padding: 0;
+    min-width: 240px;
+  }
+  
+  .mypage-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  
+  /* 2. 콘텐츠 박스 */
+  .content-box {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 2px 18px #f9681715;
+    padding: 38px 42px 42px 42px;
+    min-height: 350px;
+  }
+  
+  .booking-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  
+  .highlight-red {
+    color: #d00;
+    font-weight: 500;
+  }
+  
+  /* 3. 탭 */
+  .tab-wrap {
+    width: 100%;
+    margin-bottom: 24px;
+  }
+  
+  .tab-header {
+    display: flex;
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+  }
+  
+  .tab-button {
+    flex: 1;
+    padding: 14px 0;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    background: #f4f4f4;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+  
+  .tab-button.active {
+    background: #ff6f2c;
+    color: #fff;
+  }
+  
+  .tab-content-wrap {
+    padding: 0 12px;
+  }
+  
+  .tab-content.hidden {
+    display: none;
+  }
+  
+  /* 4. 조회 필터 */
+  .booking-filter-wrap {
+    margin-top: 24px;
+    font-size: 14px;
+  }
+  
+  .booking-filter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  
+  .filter-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .date-filter {
+    display: flex;
+    gap: 8px;
+  }
+  
+  .date-btn {
+    padding: 6px 14px;
+    border: 1px solid #ddd;
+    background: #f8f8f8;
+    cursor: pointer;
+    font-weight: 500;
+    color: #444;
+  }
+  
+  .date-btn.active {
+    background: #111;
+    color: #fff;
+  }
+  
+  .filter-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+  
+  .search-btn {
+    padding: 6px 14px;
+    background: #f96817;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .filter-notice {
+    font-size: 13px;
+    color: #777;
+    margin-top: 6px;
+  }
+  
+  .filter-notice a {
+    color: #e00000;
+    font-weight: bold;
+  }
+  
+  /* 5. 예매 내역 테이블 */
+  .booking-inner {
+    max-width: none;         /* 기존 980px 제한 해제 */
+    width: 100%;             /* 콘텐츠 영역 전체 사용 */
+    padding: 0;              /* 좌우 여백 제거 */
+    box-sizing: border-box;
+  }  
+  
+  .booking-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+  }
+  
+  .booking-table th, 
+  .booking-table td {
+    text-align: center;
+    padding: 12px 8px;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .booking-table thead {
+    background-color: #f4f4f4;
+    font-weight: 600;
+  }
+  
+  .booking-table td[colspan] {
+    color: #666;
+  }
+  
+  /* 6. 페이지네이션 */
+  .pagination {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  
+  .pagination button {
+    background: none;
+    border: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+  
+  /* 7. 안내문 */
+  .cancel-guide {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+  }
+  
+  .cancel-guide strong {
+    color: #f96817;
+  }
+  
+  .cancel-guide ul {
+    padding-left: 16px;
+    margin: 0;
+  }
+  
+
+  .booking-link {
+  color: #222;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.2s, border-bottom 0.2s;
+  border-bottom: 2px solid transparent;
+}
+
+.booking-link:hover {
+  color: #f96817; /* 주황색 강조 */
+  border-bottom: 2px solid #f96817; /* 밑줄 */
+}

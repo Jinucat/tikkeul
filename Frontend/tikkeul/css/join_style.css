@@ -1,0 +1,219 @@
+.signup-container {
+    width: 500px;
+    margin: 40px auto;
+    padding: 32px 32px 24px 32px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 32px 0 rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+.signup-container img { margin-bottom: -40px; }
+.signup-container h2 { margin-top: 0; }
+
+  
+  .signup-container h2 {
+    margin-bottom: 24px;
+    color: #222;
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+  
+  #tk_join_form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 14px;
+  }
+  
+  /*#tk_join_form > div:not(.terms-row) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }*/
+  
+  #tk_join_form label {
+    margin-bottom: 6px;
+    font-size: 0.97rem;
+    color: #333;
+    font-weight: 500;
+    display: inline-block;
+  }
+
+  
+  .signup-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 12px 0;
+    background: #f96817;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 8px;
+  box-shadow: 0 2px 8px 0 rgba(249, 104, 23, 0.13);
+  transition: background 0.15s, box-shadow 0.15s, transform 0.07s;
+}
+
+.signup-btn:hover,
+.signup-btn:focus {
+  background: #ff7e34;             /* 밝은 주황 (hover) */
+  box-shadow: 0 4px 16px 0 rgba(249,104,23,0.18);
+}
+
+.signup-btn:active {
+  background: #f39863;             /* 더 진한 주황 (active, 눌렀을 때) */
+  box-shadow: 0 1px 4px 0 rgba(249,104,23,0.26);
+  transform: translateY(2px) scale(0.97);  /* 살짝 아래로 눌림 효과 */
+}
+  
+  .terms-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 9px;
+    min-height: 25px;
+  }
+  
+  .terms-row input[type="checkbox"] {
+    width: 20px;
+    height: 18px;
+    margin: 0;
+    vertical-align: middle;
+    accent-color: #ff7e34;
+    /* 기본 appearance 유지 */
+  }
+  
+  .terms-row .agreement {
+    font-size: 1rem;
+    color: #555;
+    margin: 0;
+    cursor: pointer;
+    user-select: none;
+    vertical-align: middle;
+    display: inline-block;
+  }
+  
+  .extra-links {
+    text-align: center;
+    margin-top: 15px;
+  }
+  .extra-links a {
+    color: #777;
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+  .extra-links a:hover {
+    text-decoration: underline;
+  }
+
+  .check-msg {
+    margin-top: 5px;
+    font-size: 0.95rem;
+    min-height: 20px;
+    padding-left: 2px;
+    transition: color 0.15s;
+  }
+  .check-msg.success {
+    color: #349c51;
+  }
+  .check-msg.error {
+    color: #e8363e;
+  }  
+
+  /* 주소 입력 폼 */
+  .address-row {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+  }
+  .signup-input {
+    width: 100%;
+    padding: 11px 10px;
+    font-size: 1rem;
+    border: 1px solid #e0e6ef;
+    border-radius: 7px;
+    background: #f8fafc;
+    transition: border 0.16s, background 0.16s;
+    outline: none;
+    margin-top: 4px;
+    box-sizing: border-box;
+  }
+  .signup-input:focus {
+    border: 1.5px solid #f96817;
+    background: #fff;
+  }
+  #postcode { /* 우편번호창은 좀 짧게 */
+    width: 120px;
+    min-width: 90px;
+    flex: 0 0 120px;
+  }
+  .btn-address {
+    padding: 9px 22px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 7px;
+    border: 1.5px solid #f96817;
+    background: #ffffff;
+    color: #f96817;
+    cursor: pointer;
+    margin-left: 4px;
+    margin-top: 4px;
+    vertical-align: middle;
+    transition: background 0.16s, color 0.16s, border 0.15s;
+  }
+  .btn-address:hover {
+    background: #f7dece;
+    color: #f96817;
+    border-color: #f96817;
+  }
+  .signup-input[readonly] {
+    background: #f3f5f9;
+    cursor: not-allowed;
+  }  
+  /* 약관 체크박스 */
+  /*.required {
+    color: #e8363e;
+    font-size: 1.01em;
+    font-weight: 700;
+    margin-left: 3px;
+    vertical-align: middle;
+    letter-spacing: 0;
+  }*/
+  label {
+    display: inline-block;
+    font-weight: 500;
+    font-size: 0.97rem;
+    color: #333;
+    margin-bottom: 6px;
+  }
+  .terms-row .agreement .required {
+    margin-right: 3px;  /* 약관 체크박스 시작부분 여백 */
+    margin-left: 0;
+  }
+
+  .required-info {
+    font-size: 0.95rem;
+    color: #777;
+    margin-bottom: 14px;
+    margin-top: 2px;
+    white-space: nowrap;
+    display: block;
+  }
+  .required {
+    color: #e8363e;
+    font-weight: bold;
+    margin-right: 2px;
+    display: inline; 
+  }
+
+  body {
+    background: #f7faff;
+  }
+  

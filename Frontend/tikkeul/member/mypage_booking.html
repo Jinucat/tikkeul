@@ -1,0 +1,176 @@
+<link rel="stylesheet" href="/css/mypage_booking_style.css" />
+<link rel="shortcut icon" href="/images/Tikkeul_icon.png">
+<link rel="icon" type="image/png" href="/images/Tikkeul_icon.png" sizes="48x48">
+
+<script src="//tkfile.yes24.com/New/Js/jquery-3.4.1_min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<title>Tikkeul 예매 | 예매 내역</title>
+
+<body class="mypage">
+  <div id="header"></div>
+  <div class="menu-shadow-zone"></div>
+  <div class="page-container">
+    <div class="mypage-wrapper">
+      <div class="mypage-layout">
+        <div id="mypage_menu"></div>
+        <main class="mypage-content">
+          <div class="content-box">
+            <h2 class="booking-title">예매확인/취소</h2>
+            <p class="filter-notice">예매한 내역이 확인되지 않으면 <a href="#">고객센터</a>로 문의해주세요.</p>
+
+            <!-- ✅ 탭 버튼 -->
+            <div class="tab-wrap">
+              <div class="tab-header">
+                <button class="tab-button active" data-tab="confirm">예매확인</button>
+                <button class="tab-button" data-tab="cancel">예매취소</button>
+              </div>
+            </div>
+
+            <!-- ✅ 조회 필터 삽입 -->
+            <div class="booking-filter-wrap">
+              <div class="booking-filter-row">
+                <div class="filter-left">
+                  <span>기간별 조회</span>
+                  <div class="date-filter">
+                    <button class="date-btn active">15일</button>
+                    <button class="date-btn">1개월</button>
+                    <button class="date-btn">2개월</button>
+                    <button class="date-btn">3개월</button>
+                  </div>
+                </div>
+
+                <div class="filter-right">
+                    <span>주문일자별 조회</span>
+                  <select>
+                    <option>예매일</option>
+                  </select>  
+                  <select>
+                    <option>2025</option>
+                  </select>
+                  <select>
+                    <option>07</option>
+                  </select>
+                  <button class="search-btn">조회</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ✅ 탭 콘텐츠 -->
+            <div class="tab-content-wrap">
+                <div id="tab-confirm" class="tab-content">
+                <!-- 예매내역 테이블 -->
+                <div class="booking-inner">
+                    <table class="booking-table" style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
+                    <thead style="background: #f4f4f4;">
+                        <tr>
+                        <th>예매번호</th>
+                        <th>티켓명</th>
+                        <th>관람일시</th>
+                        <th>매수</th>
+                        <th>취소가능일</th>
+                        <th>상태</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <a href="/detail/booking_status.html" class="booking-link">1492933546</a>
+                              </td>                              
+                            <td style="text-align: left; line-height: 1.5;">
+                              <div style="font-weight: bold;">[2025 신한 SOL Bank KBO 리그]</div>
+                              <div>2025 Y워터페스티벌<br>kt wiz vs 삼성 라이온즈</div>
+                            </td>
+                            <td>2025.07.26(토) 18:00</td>
+                            <td>2장</td>
+                            <td style="color: #d00;">2025.07.26 15:00</td>
+                            <td style="color: #f96817;">예매완료</td>
+                        </tr>
+                    </tbody>
+                    </table>
+  
+                <!-- 페이지네이션 -->
+                <div class="pagination" style="text-align: center; margin-bottom: 32px;">
+                <button style="background: none; border: none; font-weight: bold; padding: 8px 12px; cursor: pointer;">1</button>
+                </div>
+            </div>
+            </div>
+  
+                <!-- 예매취소 탭 -->
+                <div id="tab-cancel" class="tab-content hidden">
+                    <div class="booking-inner">
+                    <table class="booking-table" style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
+                        <thead style="background: #f4f4f4;">
+                        <tr>
+                            <th>예매번호</th>
+                            <th>티켓명</th>
+                            <th>관람일시</th>
+                            <th>매수</th>
+                            <th>취소일</th> <!-- '취소가능일' 대신 '취소일' -->
+                            <th>상태</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                    <!--      <td colspan="6" style="text-align: center; padding: 32px 0; color: #666;">취소한 내역이 없습니다.</td>    --> 
+                    <td>
+                        <a href="/detail/cancel_check.html" class="booking-link">1492933546</a>
+                      </td>                              
+                    <td style="text-align: left; line-height: 1.5;">
+                      <div style="font-weight: bold;">[2025 신한 SOL Bank KBO 리그]</div>
+                      <div>LG트윈스 vs 두산베어스</div>
+                    </td>
+                    <td>2025.07.26(토) 18:00</td>
+                    <td>1장</td>
+                    <td style="color: #d00;">2025.08.07(목) 18:30</td>
+                    <td style="color: #f96817;">전체취소<br>2025.08.01</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                
+                    <div class="pagination" style="text-align: center; margin-bottom: 32px;">
+                        <button style="background: none; border: none; font-weight: bold; padding: 8px 12px; cursor: pointer;">1</button>
+                    </div>
+                    </div>
+                </div>
+                </div>
+
+            <!-- 안내문 -->
+            <div class="cancel-guide" style="background: #f9f9f9; border: 1px solid #ddd; padding: 20px; border-radius: 8px; font-size: 14px; line-height: 1.6; color: #333;">
+                <p style="margin-bottom: 12px;"><strong style="color: #f96817;">ⓘ 티켓취소 안내</strong></p>
+                <ul style="padding-left: 16px; margin: 0;">
+                <li>예매한 티켓 전체 취소, 혹은 신용카드 결제 시 부분 취소가 가능합니다.</li>
+                <li>단, 일부 상품 및 스마트티켓 발권 시 부분취소가 불가합니다.</li>
+                <li>티켓이 배송된 이후에는 인터넷이나 고객센터를 통한 취소가 불가하며, 받은 티켓을 취소일 전까지 NHN LINK 본사로 반송을 해주셔야 취소 가능합니다. (등기우편 이용해주세요)</li>
+                <li>예매 당일 자정까지 취소하실 경우에는 예매수수료도 환불되며, 취소수수료가 부과되지 않습니다. 그 이후 취소 시 예매수수료가 환불되지 않으며, 취소수수료는 정책에 따라 부과됩니다.</li>
+                <li>일부 경기의 경우 상황에 따라 일괄 취소 건이 발생할 수 있으며, 일괄 취소 시에는 취소 수수료가 부과되지 않습니다.</li>
+                <li>티켓의 분실/시간 경과/등급/좌석 위치 변경은 불가합니다. 자세한 안내가 필요한 경우 고객센터를 이용해주세요.</li>
+                <li>구단 홈페이지에서 예매한 내역은 구단 홈페이지에서만 확인이 가능합니다.</li>
+            </ul>
+          </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div id="footer"></div>
+  </div>
+</body>
+
+<!-- ✅ 탭 전환 스크립트 -->
+<script>
+  $(function () {
+    $('#header').load('/includes/header.html');
+    $('#mypage_menu').load('/includes/mypage_menu.html');
+    $('#footer').load('/includes/footer.html');
+
+    $('.tab-button').on('click', function () {
+      const target = $(this).data('tab');
+
+      $('.tab-button').removeClass('active');
+      $(this).addClass('active');
+
+      $('.tab-content').addClass('hidden');
+      $('#tab-' + target).removeClass('hidden');
+    });
+  });
+</script>

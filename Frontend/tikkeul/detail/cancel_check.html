@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>예매 상세 정보</title>
+  <link rel="stylesheet" href="/css/booking_status_style.css">
+</head>
+<body class="mypage">
+  <div id="header"></div>
+  <div class="menu-shadow-zone"></div>
+
+  <div class="page-container">
+    <div class="mypage-wrapper">
+      <div class="mypage-layout">
+        <div id="mypage_menu"></div>
+
+        <main class="mypage-content">
+
+            <!-- 예매 취소 완료 페이지 예시 -->
+            <div class="content-box">
+                <section class="cancel-complete-wrapper">
+                <h2 class="page-title">예매확인/취소</h2>
+            
+                <div class="section-box">
+                    <p style="margin-top: 60px; margin-bottom: 12px;">
+                    예매 취소가 완료되었습니다. 취소가 정상적으로 이루어졌는지 아래 내용을 다시 확인해주시기 바랍니다.<br>
+                    확인이 완료되면, 예매목록/취소 페이지로 이동하시면 됩니다.
+                    </p>
+            
+                    <!-- 예매정보 -->
+                    <h3 class="section-title">예매정보</h3>
+                    <table class="info-table">
+                    <tr><th>예매번호</th><td>1492933546</td></tr>
+                    <tr><th>티켓명</th><td>[2025 신한 SOL Bank KBO 리그] LG트윈스 vs 두산베어스</td></tr>
+                    <tr><th>관람일시</th><td>2025.08.07(목) 18:30</td></tr>
+                    <tr><th>장소</th><td>잠실야구장</td></tr>
+                    </table>
+            
+                    <div style="margin-top: 20px; margin-bottom: 100px;">
+                        <a href="/member/mypage_booking.html">
+                            <button class="cancel-btn">확인하기</button>
+                        </a>
+                    </div>
+                </div>
+            
+                <!-- 환불내역 -->
+                <div class="section" style="margin-top: 40px;">
+                    <h3 class="section-title">환불내역</h3>
+                    <table class="info-table">
+                    <tr>
+                        <th>환불금액</th>
+                        <td style="color: red; font-weight: bold;">10,000원</td>
+                    </tr>
+                    <tr>
+                        <th>환불방법</th>
+                        <td>신용카드(간편결제) 환불</td>
+                    </tr>
+                    <tr>
+                        <th>환불 일정</th>
+                        <td>일반적으로 당사자의 취소처리가 완료된 3~6일 후 카드사 취소가 확인됩니다.</td>
+                    </tr>
+                    </table>
+                </div>
+                </section>
+            </div>
+  
+              
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div id="footer"></div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    $('#header').load('/includes/header.html');
+    $('#mypage_menu').load('/includes/mypage_menu.html');
+    $('#footer').load('/includes/footer.html');
+
+    // 전체 선택 기능
+    $('#select-all').on('change', function () {
+      $('.cancel-check').prop('checked', this.checked);
+    });
+  </script>
+</body>
+</html>
