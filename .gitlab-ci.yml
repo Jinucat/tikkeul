@@ -1,11 +1,11 @@
 image: docker:latest
 
-#gitlab runner dockerbuild Authorization 
+#gitlab runner dockerbuild Authorization
 services:
   - docker:dind
 
 variables:
-#storage dirver set
+#storage dirver set 
   DOCKER_DRIVER: overlay2
   FRONTEND_IMAGE: $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA
   BACKEND_TK_IMAGE: $CI_REGISTRY_IMAGE/backend-tk:$CI_COMMIT_SHORT_SHA
