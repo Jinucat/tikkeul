@@ -53,7 +53,7 @@ build_Backend-tk:
     - git config --global user.email "ci@example.com"
     - git config --global user.name "CI Bot"
     - git add ./k8s/helmchart/backend-tk/values.yaml
-    - git commit -m "CI: Update image tag to $CI_COMMIT_SHORT_SHA for backend-tk"
+    - git commit -m "CIUpdateimagetagto $CI_COMMIT_SHORT_SHA for backend-tk"
     - git push "https://oauth2:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" HEAD:$CI_COMMIT_REF_NAME
   # sense change backend_tk
   rules:
@@ -76,7 +76,7 @@ build_Backend-tka:
     - git config --global user.email "ci@example.com"
     - git config --global user.name "CI Bot"
     - git add ./k8s/helmchart/backend-tka/values.yaml
-    - git commit -m "CI: Update image tag to $CI_COMMIT_SHORT_SHA for backend-tka"
+    - git commit -m "CIUpdateimagetagto $CI_COMMIT_SHORT_SHA for backend-tka"
     - git push "https://oauth2:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" HEAD:$CI_COMMIT_REF_NAME
   # sense change backend_tka
   rules:
