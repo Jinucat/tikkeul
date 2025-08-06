@@ -14,7 +14,7 @@ RUN pip install --no-cache-dir -r ./requirements.txt && \
 	apt-get update && \
 	apt-get install -y libpq-dev python3-dev
 
-# 포트 노출 
+# 포트 노출
 EXPOSE 5000
 
 #서비스쉘
