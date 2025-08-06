@@ -1,15 +1,16 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: backend-tka
+  name: {{ include "backend-tka.fullname" . }}
   namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "backend-tka.labels" . | nindent 4 }}
 spec:
   selector:
-    app: backend-tka
-  type: ClusterIP
+    {{- include "backend-tka.selectorLabels" . | nindent 4 }}
+  type: {{ .Values.service.type }}
   ports:
-  {{- range .Values.ports }}
-  - name: {{ .name }}
-    port: {{ .containerPort }}
-    targetPort: {{ .containerPort }}
-  {{- end }}
+    - name: {{ index .Values.ports 0 "name" }}
+      port: {{ index .Values.ports 0 "containerPort" }}
+      targetPort: {{ index .Values.ports 0 "containerPort" }}
+

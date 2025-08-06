@@ -1,6 +1,7 @@
 apiVersion: v2
 name: backend-tka
-description: Helm chart for backend service
+description: Helm chart for backend-tka service
 type: application
 version: 0.1.0
 appVersion: "1.0"
+

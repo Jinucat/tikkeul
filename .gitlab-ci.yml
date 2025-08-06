@@ -21,17 +21,6 @@ build_Frontend:
     - docker build -t $FRONTEND_IMAGE -t $CI_REGISTRY_IMAGE/frontend:latest ./Frontend
     - docker push $FRONTEND_IMAGE
     - docker push $CI_REGISTRY_IMAGE/frontend:latest
-    
-    # Helm values.yaml 파일의 image.tag 수정
-    - apk add --no-cache yq git  # Alpine 환경일 경우
-    - yq eval '.image.tag = strenv(CI_COMMIT_SHORT_SHA)' -i ./k8s/helmchart/frontend/values.yaml
-
-    # 변경된 values.yaml 커밋 & push (ArgoCD가 감지하도록)
-    - git config --global user.email "ci@example.com"
-    - git config --global user.name "CI Bot"
-    - git add ./k8s/helmchart/frontend/values.yaml
-    - git commit -m "CIUpdateimagetagto $CI_COMMIT_SHORT_SHA forfrontend"
-    - git push "https://oauth2:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" HEAD:$CI_COMMIT_REF_NAME
   # sense change frontend
   rules:
     - changes:
@@ -44,17 +33,6 @@ build_Backend-tk:
     - docker build -t $BACKEND_TK_IMAGE -t $CI_REGISTRY_IMAGE/backend-tk:latest ./Backend-tk
     - docker push $BACKEND_TK_IMAGE
     - docker push $CI_REGISTRY_IMAGE/backend-tk:latest
-    
-    # Helm values.yaml 파일의 image.tag 수정
-    - apk add --no-cache yq git
-    - yq eval '.image.tag = strenv(CI_COMMIT_SHORT_SHA)' -i ./k8s/helmchart/backend-tk/values.yaml
-
-    # 변경된 values.yaml 커밋 & push
-    - git config --global user.email "ci@example.com"
-    - git config --global user.name "CI Bot"
-    - git add ./k8s/helmchart/backend-tk/values.yaml
-    - git commit -m "CIUpdateimagetagto $CI_COMMIT_SHORT_SHA for backend-tk"
-    - git push "https://oauth2:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" HEAD:$CI_COMMIT_REF_NAME
   # sense change backend_tk
   rules:
     - changes:
@@ -67,17 +45,6 @@ build_Backend-tka:
     - docker build -t $BACKEND_TKA_IMAGE -t $CI_REGISTRY_IMAGE/backend-tka:latest ./Backend-tka
     - docker push $BACKEND_TKA_IMAGE
     - docker push $CI_REGISTRY_IMAGE/backend-tka:latest
-
-    # Helm values.yaml 파일의 image.tag 수정
-    - apk add --no-cache yq git
-    - yq eval '.image.tag = strenv(CI_COMMIT_SHORT_SHA)' -i ./k8s/helmchart/backend-tka/values.yaml
-
-    # 변경된 values.yaml 커밋 & push
-    - git config --global user.email "ci@example.com"
-    - git config --global user.name "CI Bot"
-    - git add ./k8s/helmchart/backend-tka/values.yaml
-    - git commit -m "CIUpdateimagetagto $CI_COMMIT_SHORT_SHA for backend-tka"
-    - git push "https://oauth2:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" HEAD:$CI_COMMIT_REF_NAME
   # sense change backend_tka
   rules:
     - changes:

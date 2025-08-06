@@ -1,24 +1,48 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: backend-tka
+  name: {{ include "backend-tka.fullname" . }}
   namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "backend-tka.labels" . | nindent 4 }}
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
-      app: backend-tka
+      {{- include "backend-tka.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       labels:
-        app: backend-tka
+        {{- include "backend-tka.selectorLabels" . | nindent 8 }}
     spec:
       imagePullSecrets:
-      - name: {{ .Values.imagePullSecret }}
+        {{- toYaml .Values.imagePullSecrets | nindent 8 }}
+      serviceAccountName: {{ .Values.serviceAccount.name | default "default" }}
       containers:
-      - name: backend-tka
-        image: {{ .Values.image }}
-        ports:
-        {{- range .Values.ports }}
-        - containerPort: {{ .containerPort }}
-        {{- end }}
+        - name: backend-tka
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: {{ index .Values.ports 0 "name" }}
+              containerPort: {{ index .Values.ports 0 "containerPort" }}
+              protocol: {{ index .Values.ports 0 "protocol" }}
+          env:
+            - name: DATABASE_URL
+              value: {{ .Values.env.DATABASE_URL | quote }}
+          livenessProbe:
+            {{- toYaml .Values.livenessProbe | nindent 12 }}
+          readinessProbe:
+            {{- toYaml .Values.readinessProbe | nindent 12 }}
+          {{- if .Values.resources }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          {{- end }}
+          {{- if .Values.volumeMounts }}
+          volumeMounts:
+            {{- toYaml .Values.volumeMounts | nindent 12 }}
+          {{- end }}
+      {{- if .Values.volumes }}
+      volumes:
+        {{- toYaml .Values.volumes | nindent 8 }}
+      {{- end }}
+

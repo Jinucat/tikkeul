@@ -1,15 +1,15 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: backend-tk
+  name: {{ include "backend-tk.fullname" . }}
   namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "backend-tk.labels" . | nindent 4 }}
 spec:
   selector:
-    app: backend-tk
-  type: ClusterIP
+    {{- include "backend-tk.selectorLabels" . | nindent 4 }}
+  type: {{ .Values.service.type }}
   ports:
-  {{- range .Values.ports }}
-  - name: {{ .name }}
-    port: {{ .containerPort }}
-    targetPort: {{ .containerPort }}
-  {{- end }}
+    - name: {{ index .Values.ports 0 "name" }}
+      port: {{ index .Values.ports 0 "containerPort" }}
+      targetPort: {{ index .Values.ports 0 "containerPort" }}
