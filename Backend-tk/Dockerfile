@@ -5,7 +5,7 @@ FROM python:3.10-slim
 # 웹 루트 변경 경로 설정
 ENV BACK_ROOT /home/tikkeul
 
-# 소스복사 및 db연결파일 추가
+# 소스복사 및 설치 파일 추가
 COPY ./tikkeul/ ${BACK_ROOT}
 COPY requirements.txt .
 

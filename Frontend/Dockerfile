@@ -18,7 +18,7 @@ RUN apk update && \
     mkdir /var/run/sshd && \
 	ssh-keygen -A
 
-# root 비밀번호 설정 (예: root / root)
+# root 비밀번호 설정(예: root / root)
 RUN echo 'root:1' | chpasswd
 
 # PermitRootLogin 허용
