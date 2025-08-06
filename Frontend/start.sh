@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# 백엔드 올라올때까지 기다림
+# 백엔드 올라올때 까지 기다림
 until getent hosts backend-tk.backend; do
   echo "[wait] DNS 등록 전입니다. backend 호스트 기다리는 중..."
   sleep 2
