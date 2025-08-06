@@ -27,7 +27,7 @@ RUN sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/
 # Nginx 설정 파일 복사 및 활성화
 COPY vhosts.conf /etc/nginx/conf.d/default.conf
 
-# 포트 노출
+# 포트 노출 
 EXPOSE 80
 EXPOSE 22
 
