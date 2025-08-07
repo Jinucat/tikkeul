@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: backend-tka # 애플리케이션 이름
+  namespace: argocd
+  annotations:
+    argocd-image-updater.argoproj.io/image-list: >-
+      backend-tka=registry.gitlab.com/tikkeul-group/tikkeul/backend-tka
+    argocd-image-updater.argoproj.io/git-branch: master
+    argocd-image-updater.argoproj.io/write-back-method: git #git 수정
+    argocd-image-updater.argoproj.io/backend-tka.update-strategy: newest-build #새로운이미지 빌드
+    argocd-image-updater.argoproj.io/backend-tka.tag-filter: '^[0-9a-f]{8}$' #sha태그 필터
+    argocd-image-updater.argoproj.io/backend-tka.helm.values-file: k8s/helmchart/backend-tka/values.yaml
+    argocd-image-updater.argoproj.io/backend-tka.credentials: gitlab-registry-secret
+spec:
+  project: default
+  source:
+    repoURL: https://gitlab.com/tikkeul-group/Tikkeul.git
+    targetRevision: master
+    path: k8s/helmchart/backend-tka # 헬름 차트가 있는 리포지토리 내 경로
+    helm:
+      # 'ingress.host'와 같이 values.yaml에 없는 값은 여기에 추가
+      # parameters:
+      #   - name: ingress.host
+      #     value: your-backend-tk.yourdomain.com
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: backend # 이 값은 values.yaml의 namespace와 일치해야함
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true # ns가 없으면 자동으로 생성
+

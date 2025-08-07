@@ -1,112 +1,146 @@
-import threading
-from flask import request
-from flask_socketio import emit
-from app import socketio
+from flask import Blueprint, request, jsonify, current_app, session
 from app.include.conn import get_db_connection
+from flask_socketio import emit
+import threading
+import traceback
 
-# 좌석 선택 해제 타이머를 관리하는 딕셔너리: {seat_number: Timer 객체}
+reserve_bp = Blueprint('reserve_bp', __name__)
+
+# 좌석 타이머 (임시 선택 유지)
 seat_timers = {}
+seat_timers_lock = threading.Lock()
 
-# 좌석 상태 조회 함수
-def fetch_seat_status(event_id):
+# socketio 객체 가져오기
+def get_socketio():
+    return current_app.extensions['socketio']
+
+
+# 좌석 상태 조회 (회차별로 분리)
+def fetch_seat_status(event_id, contents_date=None, rows=14, cols=18):
     conn = get_db_connection()
     try:
         with conn.cursor() as cursor:
-            cursor.execute("""
-                SELECT seat_id, seat_number, seat_type, price, is_reserved
-                FROM seats
-                WHERE event_id = %s
-            """, (event_id,))
-            return cursor.fetchall()
+            if contents_date:
+                cursor.execute("""
+                    SELECT seat_id, seat_number, seat_type, is_reserved
+                    FROM seats
+                    WHERE event_id = %s AND seat_type = %s
+                """, (event_id, contents_date))
+            else:
+                cursor.execute("""
+                    SELECT seat_id, seat_number, seat_type, is_reserved
+                    FROM seats
+                    WHERE event_id = %s
+                """, (event_id,))
+
+            seats = cursor.fetchall()
+
+            # DB에 좌석 데이터 없을 경우 초기 생성
+            if not seats:
+                seats = []
+                for r in range(1, rows+1):
+                    for c in range(1, cols+1):
+                        seat_number = f"{r}열 {c}번"
+                        seats.append({
+                            'seat_id': None,
+                            'seat_number': seat_number,
+                            'seat_type': contents_date if contents_date else 'default',
+                            'is_reserved': 0,
+                            'row_num': r,
+                            'col_num': c,
+                            'status': 'available',
+                            'user_id': None
+                        })
+                return seats
+
+            # 좌석 정보 파싱
+            for seat in seats:
+                seat_num = seat['seat_number'].replace('열', ' ').replace('번', '').strip()
+                parts = seat_num.split()
+                row, col = parts if len(parts) == 2 else (seat_num[0], seat_num[1:])
+                seat['row_num'] = int(row)
+                seat['col_num'] = int(col)
+                seat['status'] = 'reserved' if seat['is_reserved'] == 1 else 'available'
+            return seats
     finally:
         conn.close()
 
-# 좌석 상태 요청
-@socketio.on('request_seat_status')
-def handle_request_seat_status(data):
-    event_id = data.get('event_id')
-    seats = fetch_seat_status(event_id)
-    emit('seat_status_update', seats, room=request.sid)
 
-# 좌석 선택
-@socketio.on('select_seat')
-def handle_select_seat(data):
+# API: 좌석 상태 요청 (REST)
+@reserve_bp.route('/socket/request_seat_status', methods=['POST'])
+def handle_request_seat_status():
+    data = request.get_json()
     event_id = data.get('event_id')
-    seat_number = data.get('seat_number')
-    user_id = data.get('user_id')
+    contents_date = data.get('contents_date')
+    seats = fetch_seat_status(event_id, contents_date)
+    return jsonify(seats)
 
+
+# ✅ Socket.IO 이벤트 핸들러 등록
+def register_socketio_handlers(socketio):
+    # 좌석 상태 요청
+    @socketio.on('request_seat_status')
+    def handle_socket_request_seat_status(data):
+        event_id = data.get('event_id')
+        contents_date = data.get('contents_date')
+        seats = fetch_seat_status(event_id, contents_date)
+        emit('seat_status_update', seats, broadcast=True)
+
+
+@reserve_bp.route('/socket/reserve_seat', methods=['POST'])
+def handle_reserve_seat():
+    if 'id' not in session:
+        return jsonify({"result": "fail", "message": "로그인이 필요합니다."})
+    
+    user_id = session['id']
+    data = request.get_json()
+    contents_date = data.get('contents_date')
+    event_id = data.get('event_id')
+    seats = data.get('seats')
+
+    conn = get_db_connection()
     try:
-        conn = get_db_connection()
-        with conn.cursor() as cursor:
-            # 현재 좌석 상태 확인
-            cursor.execute("""
-                SELECT is_reserved FROM seats
-                WHERE event_id=%s AND seat_number=%s
-            """, (event_id, seat_number))
-            seat = cursor.fetchone()
-
-            if seat is None:
-                emit('error', {'message': '좌석 정보가 존재하지 않습니다.'}, room=request.sid)
-                return
-
-            if seat['is_reserved'] == 1:
-                emit('seat_unavailable', {'seat_number': seat_number}, room=request.sid)
-                return
-
-            # 좌석 임시 선택(예약 확정은 아님)
-            # 별도의 selected_by 컬럼이 없으므로 선택만 서버 메모리 타이머로 관리
-            if seat_number in seat_timers:
-                emit('seat_unavailable', {'seat_number': seat_number}, room=request.sid)
-                return
-
-            # 선택 타이머 시작 (120초 후 자동 해제)
-            def release_seat():
-                seat_timers.pop(seat_number, None)
-                emit('seat_released', {'seat_number': seat_number}, broadcast=True)
-
-            timer = threading.Timer(480, release_seat)
-            timer.start()
-            seat_timers[seat_number] = timer
-
-        # 상태 업데이트
-        updated_seats = fetch_seat_status(event_id)
-        emit('seat_status_update', updated_seats, broadcast=True)
-        emit('seat_selected', {'seat_number': seat_number, 'user_id': user_id}, broadcast=True)
-
-    except Exception as e:
-        emit('error', {'message': str(e)}, room=request.sid)
-    finally:
-        conn.close()
-
-# 좌석 예약 확정
-@socketio.on('reserve_seat')
-def handle_reserve_seat(data):
-    event_id = data.get('event_id')
-    seats = data.get('seats')  # ["6열 14번", "7열 12번"]
-    user_id = data.get('user_id')
-
-    try:
-        conn = get_db_connection()
         with conn.cursor() as cursor:
             for seat_number in seats:
-                # 선택 타이머 제거
-                if seat_number in seat_timers:
-                    seat_timers[seat_number].cancel()
-                    seat_timers.pop(seat_number, None)
-
-                # 좌석 예약 확정
                 cursor.execute("""
-                    UPDATE seats
-                    SET is_reserved=1
-                    WHERE event_id=%s AND seat_number=%s AND is_reserved=0
-                """, (event_id, seat_number))
+                    SELECT seat_id, is_reserved FROM seats
+                    WHERE event_id=%s AND seat_number=%s AND seat_type=%s
+                """, (event_id, seat_number, contents_date))
+                seat = cursor.fetchone()
+
+                if seat:
+                    if seat['is_reserved'] == 1:
+                        return jsonify({
+                            "result": "fail",
+                            "message": f"{seat_number}은 이미 예약된 좌석입니다."
+                        })
+
+                    cursor.execute("""
+                        UPDATE seats
+                        SET is_reserved=1, user_id=%s
+                        WHERE seat_id=%s AND is_reserved=0
+                    """, (user_id, seat['seat_id']))
+
+                else:
+                    cursor.execute("""
+                        INSERT INTO seats (user_id, event_id, seat_number, seat_type, is_reserved)
+                        VALUES (%s, %s, %s, %s, 1)
+                    """, (user_id, event_id, seat_number, contents_date))
+
             conn.commit()
 
-        updated_seats = fetch_seat_status(event_id)
-        emit('seat_status_update', updated_seats, broadcast=True)
-        emit('reserve_seat_response', {'result': 'ok', 'message': '좌석 예약 완료'}, room=request.sid)
+        updated_seats = fetch_seat_status(event_id, contents_date)
+        socketio = get_socketio()
 
-    except Exception as e:
-        emit('error', {'message': str(e)}, room=request.sid)
+        # Flask 앱 컨텍스트 안에서 emit 호출
+        with current_app.app_context():
+            socketio.emit('seat_status_update', updated_seats, namespace='/')
+
+        return jsonify({"result": "ok", "message": "좌석 예약 완료"})
+
+    except Exception:
+        traceback.print_exc()
+        return jsonify({"result": "fail", "message": "서버 오류가 발생했습니다."})
+
     finally:
         conn.close()

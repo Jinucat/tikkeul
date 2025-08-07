@@ -1,0 +1,21 @@
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="/css/contents_list.css" />
+<link rel='shortcut icon' href='http://jinwoo.my:8088/images/Tikkeul_icon.png'><link rel='icon' type='image/png' href='/images/Tikkeul_icon.png' sizes='48x48'><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PVHFWWM');</script><!-- End Google Tag Manager -->
+<div id="header"></div>
+<div class="content-area">
+    <div class="performance-table-box">
+        <h2 class="performance-table-title">
+            <i class="fa fa-chart-line"></i>
+            통계
+        </h2>
+
+        <div id="footer"></div>
+
+<script>
+$(function () {
+    $('#header').load('/includes/header.html');
+    $('#footer').load('/includes/footer.html');
+
+    loadNotices(1);
+});
+</script>

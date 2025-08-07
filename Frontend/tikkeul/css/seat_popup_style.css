@@ -127,11 +127,11 @@ body {
   
   /* 선택 완료 버튼 */
   .submit-button {
-    background: #f96817;
+    font-size: 15px;
+    background: #ff881a;
     color: white;
     padding: 12px;
     border: none;
-    font-weight: bold;
     border-radius: 6px;
     cursor: pointer;
     margin-top: auto;

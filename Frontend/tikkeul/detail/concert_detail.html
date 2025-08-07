@@ -192,7 +192,7 @@ function renderCalendar(year, month) {
 
     // 날짜 생성
     for (let d = 1; d <= lastDate; ++d) {
-        const currentDate = new Date(year, month, d);
+        const currentDate = new Date(year, month, d+1);
         const $btn = $("<button>")
             .text(d)
             .attr("type", "button")
@@ -231,6 +231,6 @@ function date_format(default_date) {
     const hours = String(date.getHours()).padStart(2, '0');
     const minutes = String(date.getMinutes()).padStart(2, '0');
 
-    return `${year}. ${month}. ${day}. ${hours}:${minutes}`;
+    return `${year}. ${month}. ${day-1}. ${hours}:${minutes}`;
 }
 </script>

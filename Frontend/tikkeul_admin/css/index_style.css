@@ -94,9 +94,13 @@ body {
   font-family: 'Roboto', 'Pretendard', Arial, sans-serif;
 }
 .dashboard-table {
-  width: 100%; border-collapse: collapse; background: #fff;
-  box-shadow: 0 2px 13px #f8dcc83d; border-radius:16px;
-  margin-bottom: 40px; font-size: 1.07em;
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 2px 13px #f8dcc83d;
+  border-radius:16px;
+  margin-bottom: 40px;
+  font-size: 1.07em;
   overflow: hidden;
 }
 .dashboard-table th, .dashboard-table td {
@@ -150,6 +154,14 @@ body {
   margin-left: 200px;
   margin-top: 50px;
   padding: 38px 44px 0 44px;
+}
+
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
 }
 
 .status-in-progress { background-color: #20c997; } /* 진행중: 초록색 */

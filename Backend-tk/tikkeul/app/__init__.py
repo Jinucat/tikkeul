@@ -31,5 +31,7 @@ def create_app():
     register_payment_callback_blueprints(app)
     
     socketio.init_app(app)
+    from app.contents.seat_select import register_socketio_handlers
+    register_socketio_handlers(socketio)
     
     return app

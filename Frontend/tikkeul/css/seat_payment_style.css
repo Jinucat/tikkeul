@@ -1,0 +1,177 @@
+body {
+    margin: 0;
+    font-family: 'Pretendard', sans-serif;
+    background: #fdfdfd;
+    color: #222;
+  }
+
+  .step-title {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 30px 0 20px;
+  }
+
+  .payment-wrapper {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    gap: 32px;
+  }
+
+  .form-section, .summary-section {
+    background: #fff;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.03);
+  }
+
+  .form-section {
+    flex: 2;
+  }
+
+  .summary-section {
+    flex: 1;
+    font-size: 0.95rem;
+  }
+
+  .section-title {
+    font-weight: bold;
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+
+  .radio-group label {
+    margin-right: 20px;
+  }
+
+  .agree-box {
+    margin-top: 20px;
+    font-size: 0.9rem;
+  }
+
+  .agree-box input {
+    margin-right: 8px;
+  }
+
+  .summary-section .line {
+    border-top: 1px dashed #ddd;
+    margin: 16px 0;
+  }
+
+  .summary-section .price-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .summary-section .total {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #e53935;
+  }
+
+  .btns {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+  }
+
+  .btns button {
+    width: 126px;
+    padding: 12px 0;
+    font-size: 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .btn-prev {
+    background: #ccc;
+  }
+
+  .btn-pay {
+    background: #ff881a;
+    color: #fff;
+  }
+
+
+/* Step 표시 */
+  .step-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px 0 16px;
+    background: #f8f8f8;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.95rem;
+  }
+  
+  .step-item {
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 8px;
+    min-width: 90px;
+    transition: all 0.2s;
+  }
+  
+  .step-item span {
+    display: block;
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-bottom: 4px;
+  }
+  
+  .step-item strong {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #ccc;
+  }
+  
+  /* 현재 단계 */
+  .step-item.active span {
+    color: #f96817;
+  }
+  
+  .step-item.active strong {
+    color: #f96817;
+  }
+  
+  /* 완료된 단계 */
+  .step-item.completed span {
+    color: #aaa;
+  }
+  .step-item.completed strong {
+    color: #000;
+  }
+  
+  /* 비활성화 단계 */
+  .step-item.disabled span,
+  .step-item.disabled strong {
+    color: #bbb;
+  }
+  
+  /* ➤ 화살표 */
+  .step-arrow {
+    font-size: 1rem;
+    color: #ccc;
+  }

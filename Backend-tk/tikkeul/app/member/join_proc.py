@@ -39,6 +39,7 @@ def join_proc():
             session['name'] = name
             session['email'] = email
             session['level'] = level
+            session['phone'] = phone
 
             return jsonify({'result': 'ok', 'message': '정상적으로 가입되었습니다.', 'redirect_url': '/'})
         
@@ -68,6 +69,7 @@ def join_proc():
             session['email'] = email
             session['name'] = name
             session['level'] = level
+            session['phone'] = phone
 
             return jsonify({'result': 'ok', 'message': '정보가 수정되었습니다.', 'redirect_url': 'mypage.html'})
 

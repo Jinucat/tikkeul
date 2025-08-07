@@ -5,18 +5,19 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tikkeul 예매 | 팝업스토어</title>
-    <link rel='shortcut icon' href='/images/Tikkeul_icon.png'><link rel='icon' type='image/png' href='/images/Tikkeu' sizes=l_icon.png'48x48'><script type='text/javascript' src='/tkfile/jquery-3.4.1_min.js'></script><!-- Google Tag Manager --><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PVHFWWM');</script><!-- End Google Tag Manager -->
-    <script type='text/javascript' src='/tkfile/swiper_min.js'></script><script type='text/javascript' src='/tkfile/Chart.bundle_min.js'></script><script type='text/javascript' src='/tkfile/utils.js'></script><script type='text/javascript' src='/tkfile/jquery.mCustomScrollbar_min.js'></script><script type='text/javascript' src='/tkfile/common.js'></script><script type='text/javascript' src='/tkfile/jquery.lazy.min.js'></script><script type='text/javascript' src='/tkfile/jquery.cookie.js'></script><script type='text/javascript' src='/tkfile/jquery.url.js'></script><script type='text/javascript' src='/tkfile/base64.js'></script><script type='text/javascript' src='/tkfile/babel.js'></script><script type='text/javascript' src='/tkfile/polyfill.js'></script>
+    <link rel='shortcut icon' href='/images/Tikkeul_icon.png'><link rel='icon' type='image/png' href='/images/Tikkeu' sizes=l_icon.png'48x48'><script type='text/javascript' src='/tkfile/jquery-3.4.1_min.js'></script>
+    </script><script type='text/javascript' src='/tkfile/Chart.bundle_min.js'></script><script type='text/javascript' src='/tkfile/utils.js'></script><script type='text/javascript' src='/tkfile/jquery.mCustomScrollbar_min.js'></script><script type='text/javascript' src='/tkfile/common.js'></script><script type='text/javascript' src='/tkfile/jquery.lazy.min.js'></script><script type='text/javascript' src='/tkfile/jquery.cookie.js'></script><script type='text/javascript' src='/tkfile/jquery.url.js'></script><script type='text/javascript' src='/tkfile/base64.js'></script><script type='text/javascript' src='/tkfile/babel.js'></script><script type='text/javascript' src='/tkfile/polyfill.js'></script>
     <script type='text/javascript' src='/tkfile/Main.js'></script>
     <script type='text/javascript' src='/tkfile/jry_home_jdefault.js'></script><script type='text/javascript' src='/tkfile/jry_home_jdialog.js'></script>
 
   <link rel='stylesheet' type='text/css' href='/tkfile/swiper.css' />
   <link rel='stylesheet' type='text/css' href='/tkfile/jquery.mCustomScrollbar.css' />
   <link rel='stylesheet' type='text/css' href='/tkfile/common.css?v=16' /> 
-  <link rel='stylesheet' type='text/css' href='/tkfile/pop_main2.css' /> 
+  <link rel='stylesheet' type='text/css' href='/tkfile/main2.css' /> 
+  <link rel="stylesheet" href="/css/index_style.css">
   <link rel="stylesheet" href="/css/sports_style.css">
 
-  <script src="/tkfile/tailwind3.4.16.css"></script>
+  <link rel="stylesheet" href="/tkfile/tailwind3.4.16.css">
   <style>
     body, .header, .menu, .nav-container, .search-box, .top-auth, .menu li, #header, .cp-top-wrap,
     .header .nav-container, .header .menu li, .menu li, ul.menu li, .header .menu > li
@@ -29,14 +30,7 @@
 
     <div id="header"></div>
     
-  <!-- 스포츠 메인 배너 -->
-  <!-- 
-  <div class="sports-main-banner">
-    <img src="/tkimage/sports/sports_banner_1.png">
-    <span>SPORTS 티켓 예매</span>
-  </div>
-  -->
-
+    
   <div class="main-visual">
     <div class="banner-slide active">
       <img src="/tkimage/sports/sports_banner_01.jpg">
@@ -63,8 +57,10 @@
         <div class="main-visual-text">
         </div>
       </div>
+      <div class="swiper-button-prev m2-kvs"></div>
+      <div class="swiper-button-next m2-kvs"></div>
   </div>
-
+  
   <!-- 스포츠 카테고리 탭 -->
   <nav class="sports-category">
     <a href="#" class="active">전체</a>
@@ -154,9 +150,27 @@
 <div id="footer"></div>
 <a href="#" class="return-top"><img src="/tkimage/return-top.png" alt="" /></a>
 <script>
-    $(function () {
-        $('#header').load('/includes/header.html');
-        $('#footer').load('/includes/footer.html');
-    })
+  $(function() {
+    // 헤더·푸터 로드
+    $('#header').load('/includes/header.html');
+    $('#footer').load('/includes/footer.html');
+    
+    // Swiper 초기화
+    //var swiper = new Swiper('.main-visual', {
+    //  loop: true,
+    //  navigation: {
+    //    nextEl: '.swiper-button-next',
+    //    prevEl: '.swiper-button-prev',
+    //  },
+    //  pagination: {
+    //    el: '.swiper-pagination',
+    //    clickable: true
+    //  },
+    //  autoplay: {
+    //    delay: 4000,
+    //    disableOnInteraction: false
+    //  }
+    //});
+  });
     </script>
 </html>

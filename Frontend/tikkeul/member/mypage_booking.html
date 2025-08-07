@@ -17,9 +17,9 @@
         <main class="mypage-content">
           <div class="content-box">
             <h2 class="booking-title">예매확인/취소</h2>
-            <p class="filter-notice">예매한 내역이 확인되지 않으면 <a href="#">고객센터</a>로 문의해주세요.</p>
+            <p class="filter-notice">예매한 내역이 확인되지 않으면 <a href="javascript:void(0);">고객센터</a>로 문의해주세요.</p>
 
-            <!-- ✅ 탭 버튼 -->
+            <!-- 탭 버튼 -->
             <div class="tab-wrap">
               <div class="tab-header">
                 <button class="tab-button active" data-tab="confirm">예매확인</button>
@@ -27,7 +27,7 @@
               </div>
             </div>
 
-            <!-- ✅ 조회 필터 삽입 -->
+            <!-- 조회 필터 삽입 -->
             <div class="booking-filter-wrap">
               <div class="booking-filter-row">
                 <div class="filter-left">
@@ -56,78 +56,47 @@
               </div>
             </div>
 
-            <!-- ✅ 탭 콘텐츠 -->
+            <!-- 탭 콘텐츠 -->
             <div class="tab-content-wrap">
                 <div id="tab-confirm" class="tab-content">
                 <!-- 예매내역 테이블 -->
                 <div class="booking-inner">
                     <table class="booking-table" style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
-                    <thead style="background: #f4f4f4;">
-                        <tr>
-                        <th>예매번호</th>
-                        <th>티켓명</th>
-                        <th>관람일시</th>
-                        <th>매수</th>
-                        <th>취소가능일</th>
-                        <th>상태</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>
-                                <a href="/detail/booking_status.html" class="booking-link">1492933546</a>
-                              </td>                              
-                            <td style="text-align: left; line-height: 1.5;">
-                              <div style="font-weight: bold;">[2025 신한 SOL Bank KBO 리그]</div>
-                              <div>2025 Y워터페스티벌<br>kt wiz vs 삼성 라이온즈</div>
-                            </td>
-                            <td>2025.07.26(토) 18:00</td>
-                            <td>2장</td>
-                            <td style="color: #d00;">2025.07.26 15:00</td>
-                            <td style="color: #f96817;">예매완료</td>
-                        </tr>
-                    </tbody>
+                        <thead style="background: #f4f4f4;">
+                            <tr>
+                            <th>예매번호</th>
+                            <th>티켓명</th>
+                            <th>관람일시</th>
+                            <th>매수</th>
+                            <th>취소가능일</th>
+                            <th>상태</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
                     </table>
   
                 <!-- 페이지네이션 -->
                 <div class="pagination" style="text-align: center; margin-bottom: 32px;">
-                <button style="background: none; border: none; font-weight: bold; padding: 8px 12px; cursor: pointer;">1</button>
+                    <button style="background: none; border: none; font-weight: bold; padding: 8px 12px; cursor: pointer;">1</button>
                 </div>
             </div>
             </div>
-  
                 <!-- 예매취소 탭 -->
                 <div id="tab-cancel" class="tab-content hidden">
                     <div class="booking-inner">
                     <table class="booking-table" style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
                         <thead style="background: #f4f4f4;">
-                        <tr>
-                            <th>예매번호</th>
-                            <th>티켓명</th>
-                            <th>관람일시</th>
-                            <th>매수</th>
-                            <th>취소일</th> <!-- '취소가능일' 대신 '취소일' -->
-                            <th>상태</th>
-                        </tr>
+                            <tr>
+                                <th>예매번호</th>
+                                <th>티켓명</th>
+                                <th>관람일시</th>
+                                <th>매수</th>
+                                <th>취소일</th>
+                                <th>상태</th>
+                            </tr>
                         </thead>
-                        <tbody>
-                        <tr>
-                    <!--      <td colspan="6" style="text-align: center; padding: 32px 0; color: #666;">취소한 내역이 없습니다.</td>    --> 
-                    <td>
-                        <a href="/detail/cancel_check.html" class="booking-link">1492933546</a>
-                      </td>                              
-                    <td style="text-align: left; line-height: 1.5;">
-                      <div style="font-weight: bold;">[2025 신한 SOL Bank KBO 리그]</div>
-                      <div>LG트윈스 vs 두산베어스</div>
-                    </td>
-                    <td>2025.07.26(토) 18:00</td>
-                    <td>1장</td>
-                    <td style="color: #d00;">2025.08.07(목) 18:30</td>
-                    <td style="color: #f96817;">전체취소<br>2025.08.01</td>
-                        </tr>
-                        </tbody>
+                        <tbody></tbody>
                     </table>
-                
                     <div class="pagination" style="text-align: center; margin-bottom: 32px;">
                         <button style="background: none; border: none; font-weight: bold; padding: 8px 12px; cursor: pointer;">1</button>
                     </div>
@@ -156,21 +125,88 @@
   </div>
 </body>
 
-<!-- ✅ 탭 전환 스크립트 -->
+<!-- 탭 전환 스크립트 -->
 <script>
-  $(function () {
+$(document).ready(function () {
     $('#header').load('/includes/header.html');
     $('#mypage_menu').load('/includes/mypage_menu.html');
     $('#footer').load('/includes/footer.html');
 
     $('.tab-button').on('click', function () {
-      const target = $(this).data('tab');
-
-      $('.tab-button').removeClass('active');
-      $(this).addClass('active');
-
-      $('.tab-content').addClass('hidden');
-      $('#tab-' + target).removeClass('hidden');
+        const target = $(this).data('tab');
+        $('.tab-button').removeClass('active');
+        $(this).addClass('active');
+        $('.tab-content').addClass('hidden');
+        $('#tab-' + target).removeClass('hidden');
     });
-  });
+
+    $.ajax({
+      type: 'GET',
+      url: '/api/member/booking',
+      success: function (res) {
+        if (res.result === 'ok') {
+          const bookings = res.bookings;
+
+          // 예매확인용 tbody
+          const tbodyConfirm = $('#tab-confirm .booking-table tbody');
+          tbodyConfirm.empty();
+
+          // 예매취소용 tbody
+          const tbodyCancel = $('#tab-cancel .booking-table tbody');
+          tbodyCancel.empty();
+
+          // 예매확인(예약완료) 데이터 필터링
+          const confirmed = bookings.filter(b => b.payment_status === 'APPROVED');
+          if (confirmed.length === 0) {
+            tbodyConfirm.append('<tr><td colspan="6" style="text-align:center;">예매 내역이 없습니다.</td></tr>');
+          } else {
+            confirmed.forEach(b => {
+              const row = `
+                <tr>
+                  <td><a href="/detail/booking_status.html?payment_id=${b.payment.payment_id}" class="booking-link">${b.payment.payment_code}</a></td>
+                  <td style="text-align: left;">
+                    <div style="font-weight: bold;">${b.event_title}</div>
+                  </td>
+                  <td>${b.event_date}</td>
+                  <td>${b.seat_ids.length}장</td>
+                  <td style="color:#d00;">~ ${b.event_date.substring(0,10)}</td>
+                  <td style="color:#f96817;">예매완료</td>
+                </tr>
+              `;
+              tbodyConfirm.append(row);
+            });
+          }
+
+          // 예매취소 데이터 필터링 (예: order_status가 cancelled 등)
+          const cancelled = bookings.filter(b => b.payment_status !== 'APPROVED');
+          if (cancelled.length === 0) {
+            tbodyCancel.append('<tr><td colspan="6" style="text-align:center;">취소한 내역이 없습니다.</td></tr>');
+          } else {
+            cancelled.forEach(b => {
+              // 취소일자 예시: payment.paid_at 대신 별도로 저장된 취소일자가 있다면 그걸 쓰는 게 좋음
+              const cancelDate = b.payment.paid_at;
+              const statusText = '전체취소'; // 상태에 맞게 동적으로 변경 가능
+              const row = `
+                <tr>
+                  <td><a href="/detail/cancel_check.html" class="booking-link">${b.payment.payment_code}</a></td>
+                  <td style="text-align: left; line-height: 1.5;">
+                    <div style="font-weight: bold;">${b.event_title}</div>
+                  </td>
+                  <td>${b.event_date}</td>
+                  <td>${b.seat_ids.length}장</td>
+                  <td style="color: #d00;">${cancelDate}</td>
+                  <td style="color: #f96817;">${statusText}</td>
+                </tr>
+              `;
+              tbodyCancel.append(row);
+            });
+          }
+        }
+      },
+      error: function () {
+        alert('로그인이 필요합니다.');
+        location.href = "/member/login.html"
+      }
+    });
+});
 </script>

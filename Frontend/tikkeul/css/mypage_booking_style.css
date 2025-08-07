@@ -201,6 +201,14 @@ html, body {
   .booking-table td[colspan] {
     color: #666;
   }
+
+  .booking-table td:first-child a {
+    display: inline-block;
+    max-width: 150px;      /* 셀 너비를 고정 */
+    word-break: break-word; /* 긴 단어를 강제로 줄바꿈 */
+    white-space: normal;    /* 줄바꿈 허용 */
+    line-height: 1.4;       /* 줄 간격 조정 */
+  }
   
   /* 6. 페이지네이션 */
   .pagination {
@@ -247,5 +255,4 @@ html, body {
 
 .booking-link:hover {
   color: #f96817; /* 주황색 강조 */
-  border-bottom: 2px solid #f96817; /* 밑줄 */
 }

@@ -95,6 +95,8 @@ def kakao_callback():
                 cursor.execute("""
                     UPDATE users SET email=%s, name=%s WHERE id=%s
                 """, (email, name, kakao_id))
+                
+                phone = existing_user['phone']
 
             conn.commit()
 

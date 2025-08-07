@@ -84,7 +84,7 @@
           <span>|</span>
           <a href="javascript:void(0);" id="tk_login">로그인</a>
           <span>|</span>
-          <a href="#">예매확인</a>
+          <a href="javascript:void(0);" id="tk_notice">공지사항</a>
         </div>
       </div>
     </div>
@@ -95,7 +95,7 @@
     <li id="exhibit">전시</li>
     <li id="sports">스포츠</li>
     <li id="popup_store">팝업스토어</li>
-    <li id="notice">공지사항</li>
+<!--    <li id="notice">공지사항</li> -->
   </ul>
 </header>
 <main>
@@ -117,7 +117,7 @@ $(".btn-logout").on("click", function() {
     location.href = "/member/logout_proc.html";
 });
 
-$("#tk_notice").on("click", function() {
+$(".header-user-menu").on("click", '#tk_notice', function() {
     location.href = "/notice/notice_list.html";
 });
 
@@ -130,9 +130,6 @@ $("#concert").on("click", function() {
 });
 $("#exhibit").on("click", function() {
     location.href = "/menu/exhibit.html";
-});
-$("#notice").on("click", function() {
-    location.href = "/notice/notice_list.html";
 });
 $('.header-user-menu').on('click', '#tk_join', function() {
     location.href = "/member/join.html";
@@ -167,6 +164,41 @@ $('.header-user-menu').on('click', '#tk_logout', function() {
 });
 
 $(function(){
+    let idx = 0;
+    const $slides = $(".banner-slide");
+    const total = $slides.length;
+    let autoSlide = setInterval(nextSlide, 4000); // 자동 재생 변수 저장
+
+    function showSlide(i){
+        $slides.removeClass("active").eq(i).addClass("active");
+    }
+
+    function nextSlide(){
+        idx = (idx + 1) % total;
+        showSlide(idx);
+    }
+
+    function prevSlide(){
+        idx = (idx - 1 + total) % total;
+        showSlide(idx);
+    }
+
+    // 다음 버튼 클릭 이벤트
+    $('.swiper-button-next').on('click', function(){
+        clearInterval(autoSlide); // 자동 재생 멈춤
+        nextSlide();
+        autoSlide = setInterval(nextSlide, 4000); // 다시 자동 재생 시작
+    });
+
+    // 이전 버튼 클릭 이벤트
+    $('.swiper-button-prev').on('click', function(){
+        clearInterval(autoSlide); // 자동 재생 멈춤
+        prevSlide();
+        autoSlide = setInterval(nextSlide, 4000); // 다시 자동 재생 시작
+    });
+});
+
+/*$(function(){
   let idx = 0;
   const $slides = $(".banner-slide");
   const total = $slides.length;
@@ -182,7 +214,7 @@ $(function(){
 
   setInterval(nextSlide, 4000);
 });
-
+*/
 $(document).ready(function () {
     const $input = $("input[name='main_search_input']");
     const $suggestions = $("#searchSuggestions");
@@ -202,8 +234,6 @@ $(document).ready(function () {
         $('#popup_store').addClass('active');
     } else if (currentPath === '/menu/sports.html') {
         $('#sports').addClass('active');
-    } else if (currentPath === '/notice/notice_list.html') {
-        $('#notice').addClass('active');
     } else if (currentPath === '/menu/musical.html') {
         $('#musical').addClass('active');
     }
@@ -223,7 +253,7 @@ function updateHeaderUI(isLoggedIn, userData = null) {
             <span>|</span>
             <a href="javascript:void(0);" id="tk_logout">로그아웃</a>
             <span>|</span>
-            <a href="#" id="tk_tiket">예매확인</a>
+            <a href="javascript:void(0);" id="tk_notice">공지사항</a>
         `;
     } else {
         menuHtml = `
@@ -231,7 +261,7 @@ function updateHeaderUI(isLoggedIn, userData = null) {
             <span>|</span>
             <a href="javascript:void(0);" id="tk_login">로그인</a>
             <span>|</span>
-            <a href="#" id="tk_tiket">예매확인</a>
+            <a href="javascript:void(0);" id="tk_notice">공지사항</a>
         `;
     }
     $userMenu.html(menuHtml);

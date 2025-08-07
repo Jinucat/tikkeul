@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <meta charset="UTF-8">
   <title>결제 실패</title>
   <style>
@@ -68,7 +69,14 @@
     <div class="error-code">에러 코드: <span>{{ code }}</span></div>
     <div class="error-code">메시지: <span>{{ message }}</span></div>
 
-    <a href="/ticket/select.html" class="btn-back">이전 단계로 돌아가기</a>
+    <a href="javascript:void(0);" class="btn-back" id="back_his">이전 단계로 돌아가기</a>
   </div>
 </body>
 </html>
+<script>
+$(document).ready(function () {
+    $(".btn-pay").click(function () {
+        history.back();
+    });
+});
+</script>
