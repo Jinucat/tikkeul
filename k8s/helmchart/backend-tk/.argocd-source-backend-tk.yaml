@@ -4,5 +4,5 @@ helm:
     value: registry.gitlab.com/tikkeul-group/tikkeul/backend-tk
     forcestring: true
   - name: image.tag
-    value: 285472be
+    value: 9af28324
     forcestring: true
