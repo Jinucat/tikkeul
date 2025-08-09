@@ -151,7 +151,7 @@ $("#email").on("input", function() {
 $("#phone").on("input", function() {
   var num = $(this).val().replace(/[^0-9]/g, ""); // 숫자만 남김
   // 02로 시작하는 경우 (2+4+4)
-  if(num.substring(0,2) == "02") {  //substring 함수는 문자를 찾는 함수 ex) (0,2) <- 0번째부터 2번째까지 문자 찾기
+  if(num.substring(0,2) == "02") {  //substring 함수는 문자를 찾는 함수 ex) (0,2) <- 0번째부터 2번째까지 문자 찾기 ^^
     if(num.length > 2 && num.length <= 6) {
       num = num.substring(0,2) + "-" + num.substring(2);
     } else if(num.length > 6) {

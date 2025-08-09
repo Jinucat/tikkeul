@@ -5,6 +5,7 @@ grafana_bp = Blueprint('grafana_bp', __name__, url_prefix='/grafana')
 
 @grafana_bp.route('/dashboard/<path:uid>', methods=['GET'])
 def dashboard(uid):
+    #dsadsa
     data = get_grafana_dashboard(uid)
     return jsonify(data)
 
