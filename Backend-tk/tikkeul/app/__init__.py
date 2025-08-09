@@ -3,7 +3,7 @@ from flask import Flask
 from dotenv import load_dotenv
 from flask_socketio import SocketIO
 
-# 블루 프린트 등록
+# 블루 프린트 등록 
 from .social_login import register_social_blueprints
 from .member import register_member_blueprints
 from .board import register_board_blueprints
