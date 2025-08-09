@@ -1,0 +1,78 @@
+<link rel="stylesheet" href="/css/mypage_menu.css" />
+    <aside class="mypage-sidebar">
+        <div class="sidebar-profile">
+            <div class="welcome">
+              반가워요 <b id="user_menu_name"></b>님!
+            </div>
+            <div class="level">지금&nbsp;<b id="user_menu_level"></b>&nbsp;등급으로 이용 중이에요.</div>
+          </div>
+
+          <nav class="sidebar-menu">
+            <ul>
+              <li class="menu-title">예매관리</li>
+              <li class="menu-item active" id="mypage"><a href="#">예매확인/취소</a></li>
+              <li class="menu-item"><a href="#">결제 수단 관리</a></li>
+              <div class="menu-divider"></div>
+          
+              <li class="menu-title">혜택</li>
+              <li class="menu-item"><a href="#">Tikkeul 포인트</a></li>
+              <li class="menu-item"><a href="#">쿠폰/상품권</a></li>
+              <div class="menu-divider"></div>
+          
+              <li class="menu-title">활동관리</li>
+              <li class="menu-item"><a href="#">참여 이벤트</a></li>
+              <li class="menu-item"><a href="#">팬클럽/멤버십 내역</a></li>
+              <li class="menu-item"><a href="#">취소표 대기 신청 내역</a></li>
+              <div class="menu-divider"></div>
+          
+              <li class="menu-title">회원정보관리</li>
+              <li class="menu-item" id="myinfo"><a href="#">회원정보 수정</a></li>
+              <li class="menu-item"><a href="#">작성한 리뷰</a></li>
+              <li class="menu-item"><a href="#">나의 맞춤 관리</a></li>
+            </ul>
+          </nav>
+
+    </aside>
+<script>
+$(document).ready(function () {
+    const currentPath = window.location.pathname;
+    $('.sidebar-menu li').removeClass('active');
+
+    if (currentPath === '/member') {
+        $('#mypage').addClass('active');
+    } else if (currentPath === '/member/mypage_booking.html') {
+        $('#mypage').addClass('active');
+    } else if (currentPath === '/member/myinfo.html') {
+        $('#myinfo').addClass('active');
+    }
+
+    $('.sidebar-menu li').on('click', function () {
+        $('.sidebar-menu li').removeClass('active');
+        $(this).addClass('active');
+    });
+
+    $.ajax({
+        url: '/api/main/check_session',
+        type: 'GET',
+        dataType: 'json'
+    })
+    .done(function (response) {
+        $("#user_menu_name").text(response.user.name);
+        $("#user_menu_level").text(response.user.level);
+    })
+    .fail(function () {
+        console.error("세션 상태 확인에 실패했습니다.");
+        updateHeaderUI(false);
+    });
+});
+
+$("#main").on("click", function () {
+    location.href = "/member/mypage_booking.html";
+});
+$("#myinfo").on("click", function () {
+    location.href = "/member/myinfo.html";
+});
+$("#mypage").on("click", function () {
+    location.href = "/member/mypage_booking.html";
+});
+</script>
