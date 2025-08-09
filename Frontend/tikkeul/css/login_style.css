@@ -1,0 +1,141 @@
+body {
+    background: #f7faff;
+    margin: 0;
+    padding: 0;
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', Arial, sans-serif;
+  }
+  .logo {
+    font-family: 'Montserrat', 'Pretendard', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    color: #111;
+    text-decoration: none;
+  }
+  .login-container {
+    width: 350px;
+    margin: 48px auto;
+    padding: 32px 32px 24px 32px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 32px 0 rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .login-container h2 {
+    margin-bottom: 24px;
+    color: #222;
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+  #tk_login_form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 12px;
+  }
+  #tk_login_form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  #tk_login_form label {
+    margin-bottom: 6px;
+    font-size: 0.97rem;
+    color: #333;
+    font-weight: 500;
+    display: inline-block;
+  }
+  .login-input {
+    width: 100%;
+    padding: 11px 10px;
+    font-size: 1rem;
+    border: 1px solid #e0e6ef;
+    border-radius: 7px;
+    background: #f8fafc;
+    transition: border 0.16s, background 0.16s;
+    outline: none;
+    margin-top: 4px;
+    box-sizing: border-box;
+  }
+  .login-input:focus {
+    border: 1.5px solid #f96817;
+    background: #fff;
+  }
+  .login-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 12px 0;
+    background: #f96817;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 8px;
+    box-shadow: 0 2px 8px 0 rgba(37,99,235,0.08);
+    transition: background 0.18s, box-shadow 0.18s;
+  }
+  
+  .login-btn.pressed,
+  .login-btn:active {
+      transform: scale(0.96);
+      background: #f96817 !important;
+      color: #fff !important;
+      /* filter: brightness(0.96);  // 더 어둡게 하고 싶으면 이 줄 활성화 */
+  }
+/**
+  .login-btn:hover,
+  .login-btn:focus {
+    background: #777;
+    box-shadow: 0 4px 16px 0 rgba(37,99,235,0.13);
+  } **/
+  .extra-links {
+    text-align: center;
+    margin-top: 15px;
+    margin-bottom: 32px;
+  }
+  .extra-links a {
+    color: #777;
+    font-size: 0.85rem;
+    text-decoration: none;
+    margin: 0 10px;
+  }
+  .extra-links a:hover {
+    text-decoration: underline;
+  }
+  
+
+.social-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* 중앙 정렬 */
+    gap: 10px;             /* 버튼 간격 */
+    margin-bottom: 20px;
+    margin-top: 8px;
+}
+
+.social-login a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 350px;
+    padding: 10px 0;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    margin: 0;
+    gap: 40px;
+    justify-content: flex-start;
+}
+
+.naver-btn { background: #19ce60; color: #fff;}
+.kakao-btn { background: #ffe812; color: #3c1e1e;}
+.google-btn { background: #fff; border: 1px solid #ccc; color: #555; }
+.social-login img { margin-right: 8px; height: 22px;}

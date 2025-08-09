@@ -1,0 +1,106 @@
+<link rel="stylesheet" href="/css/login_style.css" />
+<link rel='shortcut icon' href='https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/Tikkeul_icon.png'><link rel='icon' type='image/png' href='/images/Tikkeu' sizes=l_icon.png'48x48'><script type='text/javascript' src='/tkfile/jquery-3.4.1_min.js'></script>
+<title>Tikkeul 예매 | 로그인</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<div id="header"></div>
+<body>
+  <div class="login-container">
+    <div class="logo" id="main_page">
+    <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/logo.png" alt="Tikkeul 로고" style="height:150px;">
+    </div>
+    <form id="tk_login_form" method="post">
+      <div>
+        <label for="id">아이디</label>
+        <input type="text" id="id" name="id" class="login-input" placeholder="아이디를 입력하세요" required>
+      </div>
+      <div>
+        <label for="password">비밀번호</label>
+        <input type="password" id="password" name="password" class="login-input" placeholder="비밀번호를 입력하세요" required>
+      </div>
+      <button type="submit" class="login-btn" id="login_proc">로그인</button>
+    </form>
+    <div class="extra-links">
+      <a href="javascript:void(0);" id="tk_pw_find">비밀번호 찾기</a>
+      <a href="javascript:void(0);" id="tk_join">회원가입</a>
+    </div>
+    <div class="social-login">
+        <a href="javascript:void(0);" class="naver-btn">
+          <span class="icon"></span><img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/naver_logo.png" alt="네이버" style="height:16px;"></span>
+          <span class="text"></span>네이버로 로그인</span>
+        </a>
+        <a href="javascript:void(0);" class="kakao-btn">
+          <span class="icon"></span><img src="https://developers.kakao.com/assets/img/about/logos/kakaolink/kakaolink_btn_medium.png" alt="카카오 로그인" style="height:25px;"></span>
+          <span class="text"></span>카카오로 로그인</span>
+        </a>
+        <a href="javascript:void(0);" class="google-btn">
+          <span class="icon"></span><img src="https://developers.google.com/identity/images/g-logo.png" alt="구글 로그인" style="height:20px;"></span>
+          <span class="text"></span>구글로 로그인</span>
+        </a>
+    </div>
+</div>
+</body>
+</html>
+<div id="footer"></div>
+<script>
+$(function() {
+  $('#footer').load('/includes/footer.html');
+  $('#header').load('/includes/header.html');
+});
+
+$("#tk_join").on("click", function() {
+    location.href = "join.html";
+});
+
+$("#tk_pw_find").on("click", function() {
+    alert("준비중 입니다.");
+    return false;
+    //location.href = "passwd_find.html";
+});
+
+$("#login_proc").on("click", function(e) {
+    e.preventDefault();
+    const login_formData = $("#tk_login_form").serialize();
+    
+    if (!$("#id").val()) {
+        alert("아이디를 입력하세요.");
+        $("#id").focus();
+        return false;
+    }
+    if (!$("#password").val()) {
+        alert("비밀번호를 입력하세요.");
+        $("#password").focus();
+        return false;
+    }
+
+    $.ajax({
+        url: "/api/member/login_proc",
+        type: "POST",
+        dataType: "json",
+        data: login_formData,
+        success: function(res) {
+            if (res.result === "ok") {
+            alert(res.message);
+            location.href = res.redirect_url;
+            } else {
+            alert(res.message || "처리 중 오류가 발생했습니다.");
+            }
+        },
+        error: function(xhr) {
+            console.error("Ajax Error:", xhr.responseText);
+            alert("서버 오류: 다시 시도해 주세요.");
+        }
+    });
+});
+
+$(".naver-btn").on("click", function() {
+    location.href = "/api/social_login/naver_login";
+});
+
+$(".kakao-btn").on("click", function() {
+    location.href = "/api/social_login/kakao_login";
+});
+
+$(".google-btn").on("click", function() {
+    location.href = "/api/social_login/google_login";
+});
+</script>

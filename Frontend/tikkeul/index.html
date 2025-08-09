@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <link rel='shortcut icon' href='https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/Tikkeul_icon.png'><link rel='icon' type='image/png' href='/images/Tikkeu' sizes=l_icon.png'48x48'><script type='text/javascript' src='/tkfile/jquery-3.4.1_min.js'></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<style>
+    html, body {
+      overflow-x: hidden;
+    }
+  </style>
+</head>
+<body>
+<div id="header"></div>
+
+  <!-- 🚀 배너 섹션 교체 시작 -->
+  <section class="relative w-full h-[640px] overflow-hidden">
+    <!-- 1) 메인 배경 슬라이더 -->
+    <div class="swiper mainBgSwiper w-full h-full absolute inset-0 z-0">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/home/banner/main_banner_01.png" alt="1"></div>
+        <div class="swiper-slide"><img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/home/banner/main_banner_02.png" alt="2"></div>
+        <div class="swiper-slide"><img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/home/banner/main_banner_03.png" alt="3"></div>
+        <div class="swiper-slide"><img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/home/banner/main_banner_04.png" alt="4"></div>
+        <div class="swiper-slide"><img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/home/banner/main_banner_05.png" alt="5"></div>
+        <div class="swiper-slide"><img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/home/banner/main_banner_06.png" alt="6"></div>
+      </div>
+    </div>
+
+    <!-- 2) 오버레이 텍스트/로고 (원하시면 내부 내용 추가) -->
+    <div class="relative z-10 max-w-[1200px] mx-auto px-6 py-16 flex items-center h-[500px]">
+      <!-- 여기에 배너 타이틀 등 자유롭게 추가 -->
+    </div>
+
+  <!-- 3) 썸네일: mt-2, px-6, relative 제거 -->
+  <div class="thumb-container z-20">
+    <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/home/banner/small_main_banner_01.png" class="thumb" data-index="0" alt="thumb1">
+    <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/home/banner/small_main_banner_02.png" class="thumb" data-index="1" alt="thumb2">
+    <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/home/banner/small_main_banner_03.png" class="thumb" data-index="2" alt="thumb3">
+    <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/home/banner/small_main_banner_04.png" class="thumb" data-index="3" alt="thumb4">
+    <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/home/banner/small_main_banner_05.png" class="thumb" data-index="4" alt="thumb5">
+    <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/home/banner/small_main_banner_06.png" class="thumb" data-index="4" alt="thumb6">
+  </div>
+</section>
+  <!-- 🚀 배너 섹션 교체 끝 -->
+
+  
+  <section class="section">
+    <h2>인기 공연</h2>
+    <div class="ticket-grid" id="main_grid"></div>
+  </section>
+  <div id="footer"></div>
+  <!-- 챗봇 토글 버튼 -->
+  <button class="chatbot-toggle" onclick="toggleChatbot()">
+    <img src="/images/chatbot.png" alt="챗봇 아이콘" />
+  </button>
+
+  <!-- 챗봇 래퍼 -->
+  <div class="chatbot-wrapper" id="chatbot">
+    <div class="chatbot-header">
+      챗봇
+      <span class="chatbot-close" onclick="toggleChatbot()">×</span>
+    </div>
+    <div class="chatbot-body" id="chat-body">
+      <!-- 버튼 영역 -->
+      <div class="chat-options" id="chat-options"></div>
+    </div>
+  </div>
+
+</body>
+  <script>
+    $(function() {
+      $('#header').load('/includes/header.html');
+      $('#footer').load('/includes/footer.html');
+
+      $.ajax({
+        url: '/api/main/popular',
+        type: 'POST',
+        contentType: 'application/json',
+        success: function(res) {
+            if (res.result === "ok") {
+                const list = res.data;
+                const card_list = $("#main_grid");
+                card_list.empty();
+
+                if (list.length === 0) {
+                    card_list.append(`
+                        <div class="ticket-card"></div>
+                    `);
+                } else {
+                    list.forEach((item) => {
+                        const row = `
+                            <a href="/detail/concert_detail.html?id=${item.event_id}">
+                            <div class="ticket-card">
+                              <img src="${directory_replace(item.category, item.IMG_URL)}" alt="${item.category}">
+                              <div class="ticket-info">
+                                <h3>${item.title}</h3>
+                                <p>${item.venue} - ${date_format(item.start_date)}</p>
+                                <div class="ticket-price">${item.age}</div>
+                              </div>
+                            </div>
+                            </a>
+                        `;
+                        card_list.append(row);
+                    });
+                }
+            } else {
+                alert("최근공연 목록을 불러오지 못했습니다.");
+            }
+        },
+        error: function() {
+            alert("서버 요청에 실패했습니다.");
+        }
+        });  
+    });
+
+    function directory_replace(category, img_url) {
+        const default_url = "https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/";
+        const directory = { 'CONCERT': 'concert/poster/', 'MUSICAL': 'musical/poster/', 'EXHIBITION': 'exhibit/poster/', 'SPORTS': 'sports/poster/', 'POPUPSTORE': 'popupstore/poster/' };
+        
+        const change_category = directory[category] || category;
+        const final_directory = default_url+change_category+img_url;
+        return final_directory
+    }
+
+    function date_format(default_date) {
+        const date = new Date(default_date);
+    
+        if (!isNaN(default_date) || default_date=="") {
+            return 'Unknown';
+        } else {
+            if (!(date instanceof Date) || isNaN(date)) {
+                return 'type error';
+            }
+        }
+    
+       const year = date.getFullYear();
+       const month = String(date.getMonth() + 1).padStart(2, '0');
+       const day = String(date.getDate()).padStart(2, '0');
+       const hours = String(date.getHours()).padStart(2, '0');
+       const minutes = String(date.getMinutes()).padStart(2, '0');
+     
+       return `${year}. ${month}. ${day}`;
+    }
+
+    // 챗봇 열기/닫기
+    function toggleChatbot() {
+      const cb = document.getElementById('chatbot');
+      cb.style.display = (cb.style.display === 'flex' ? 'none' : 'flex');
+    }
+
+    // 메시지 렌더링
+    function showMessage(text, from = 'bot') {
+      const msg = document.createElement('div');
+      msg.className = `message ${from}`;
+      msg.innerText = text;
+      const body = document.getElementById('chat-body');
+      const opts = document.getElementById('chat-options');
+      body.insertBefore(msg, opts);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    // 버튼 옵션 렌더링
+    function showOptions(options) {
+      const container = document.getElementById('chat-options');
+      container.innerHTML = '';
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.innerText = opt.label;
+        btn.onclick = () => {
+          showMessage(opt.label, 'user');
+          opt.onClick();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    // 초기 버튼
+  // 1) 메인 메뉴 렌더러
+  function renderMainMenu() {
+    showMessage('무엇을 도와드릴까요?', 'bot');
+    showOptions([
+      { label: '예매 조회',      onClick: () => showBookingLookup() },
+      { label: '취소/환불 안내', onClick: () => showCancelRefund() },
+      { label: '고객센터 연결',   onClick: () => showContactCenter() }
+    ]);
+  }
+
+  document.addEventListener('DOMContentLoaded', renderMainMenu);
+
+  // 2) 예매 조회
+  function showBookingLookup() {
+    showMessage(
+     '예매 확인은 아래 링크에서 가능합니다.\n예메페이지 바로가기'
+    );
+    showPostMenu();
+  }
+
+  // 3) 취소/환불 안내
+  function showCancelRefund() {
+    const text = [
+      '예매한 티켓 전체 취소, 혹은 신용카드 결제 시 부분 취소가 가능합니다.',
+      '단, 일부 상품 및 스마트티켓 발권 시 부분취소가 불가합니다.',
+      '티켓이 배송된 이후에는 인터넷이나 고객센터를 통한 취소가 불가하며, 받은 티켓을 취소일 전까지 Tikkeul 본사로 반송하셔야 취소 가능합니다.',
+      '예매 당일 자정까지 취소하실 경우에는 예매수수료도 환불되며, 취소수수료가 부과되지 않습니다. 그 이후 취소 시 예매수수료가 환불되지 않으며, 취소수수료는 정책에 따라 부과됩니다.',
+      '일부 경기의 경우 상황에 따라 일괄 취소 건이 발생할 수 있으며, 일괄 취소 시에는 취소 수수료가 부과되지 않습니다.',
+      '티켓의 분실/시간 경과/등급/좌석 위치 변경은 불가합니다.',
+      '구단 홈페이지에서 예매한 내역은 구단 홈페이지에서만 확인이 가능합니다.',
+      '자세한 안내가 필요하시면 고객센터를 이용해주세요.'
+    ].join('\n\n');
+    showMessage(text, 'bot');
+    showPostMenu();
+  }
+
+  // 4) 고객센터 연결
+  function showContactCenter() {
+    showMessage(
+      '고객센터 전화번호: 02-1234-5678\n운영시간: 평일 09:00~18:00',
+      'bot'
+    );
+    showPostMenu();
+  }
+
+  // 5) 답변 후 후속 메뉴 (더 깔끔한 흐름)
+  function showPostMenu() {
+    showMessage('다른 문의를 도와드릴까요?', 'bot');
+    showOptions([
+      { label: '네, 다른 문의하기', onClick: () => restartChat() },
+      { label: '아니요, 괜찮습니다', onClick: () => endChat() }
+    ]);
+  }
+
+// 6) 채팅 종료 핸들러 (종료 메시지 + 다시 시작 버튼)
+function endChat() {
+  // 종료 인사 메시지
+  showMessage('언제든 필요하실 때 다시 대화를 시작할 수 있어요. 😊', 'bot');
+
+  // 다시 시작하기 버튼 표시
+  showOptions([
+    { label: '다시 시작하기', onClick: () => restartChat() }
+  ]);
+}
+
+// 7) 대화 초기화 & 재시작
+function restartChat() {
+  const body = document.getElementById('chat-body');
+  const opts = document.getElementById('chat-options');
+
+  // 기존 메시지 전부 삭제
+  while (body.firstChild && body.firstChild !== opts) {
+    body.removeChild(body.firstChild);
+  }
+
+  // 초기 메뉴 렌더
+  renderMainMenu();
+}
+
+
+    // Swiper 초기화
+    const mainBgSwiper = new Swiper('.mainBgSwiper', {
+      loop: true,
+      slidesPerView: 1,
+      autoplay: { delay: 4000, disableOnInteraction: false },
+      allowTouchMove: true,
+      grabCursor: true,
+    });
+
+    // 썸네일 캐싱
+    const thumbs = document.querySelectorAll('.thumb');
+
+    // 클릭 & hover 시 슬라이드 이동
+    thumbs.forEach((thumb, i) => {
+      thumb.addEventListener('click', () => {
+        mainBgSwiper.slideToLoop(i);
+      });
+      thumb.addEventListener('mouseenter', () => {
+        mainBgSwiper.slideToLoop(i);
+      });
+    });
+
+    // 슬라이드가 바뀔 때마다 active 토글
+    mainBgSwiper.on('slideChange', () => {
+      const idx = mainBgSwiper.realIndex;
+      thumbs.forEach((thumb, i) => {
+        thumb.classList.toggle('active', i === idx);
+      });
+    });
+
+    // 초기 로드 시 첫 번째 썸네일 활성화
+    thumbs[0].classList.add('active');
+
+  </script>
