@@ -1,8 +1,0 @@
-helm:
-  parameters:
-  - name: image.name
-    value: registry.gitlab.com/tikkeul-group/tikkeul/backend-tk
-    forcestring: true
-  - name: image.tag
-    value: a247c7b3
-    forcestring: true
