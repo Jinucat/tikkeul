@@ -23,7 +23,8 @@ build_Frontend:
     - docker push $CI_REGISTRY_IMAGE/frontend:latest
   # sense change frontend
   rules:
-    - changes:
+    - if: '[[ "$CI_COMMIT_BRANCH" == "master" ]]'
+      changes:
         - Frontend/**/*
 
 build_Backend-tk:
@@ -35,9 +36,10 @@ build_Backend-tk:
     - docker push $CI_REGISTRY_IMAGE/backend-tk:latest
   # sense change backend_tk
   rules:
-    - changes:
+    - if: '[[ "$CI_COMMIT_BRANCH" == "master" ]]'
+      changes:
         - Backend-tk/**/*
-        
+                
 build_Backend-tka:
   stage: build
   script:
@@ -47,5 +49,6 @@ build_Backend-tka:
     - docker push $CI_REGISTRY_IMAGE/backend-tka:latest
   # sense change backend_tka
   rules:
-    - changes:
+    - if: '[[ "$CI_COMMIT_BRANCH" == "master" ]]'
+      changes:
         - Backend-tka/**/*
