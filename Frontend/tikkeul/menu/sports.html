@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tikkeul 예매 | 팝업스토어</title>
+    <link rel='shortcut icon' href='https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/Tikkeul_icon.png'><link rel='icon' type='image/png' href='/images/Tikkeu' sizes=l_icon.png'48x48'><script type='text/javascript' src='/tkfile/jquery-3.4.1_min.js'></script>
+    <script type='text/javascript' src='/tkfile/swiper_min.js'></script><script type='text/javascript' src='/tkfile/Chart.bundle_min.js'></script><script type='text/javascript' src='/tkfile/utils.js'></script><script type='text/javascript' src='/tkfile/jquery.mCustomScrollbar_min.js'></script><script type='text/javascript' src='/tkfile/common.js'></script><script type='text/javascript' src='/tkfile/jquery.lazy.min.js'></script><script type='text/javascript' src='/tkfile/jquery.cookie.js'></script><script type='text/javascript' src='/tkfile/jquery.url.js'></script><script type='text/javascript' src='/tkfile/base64.js'></script><script type='text/javascript' src='/tkfile/babel.js'></script><script type='text/javascript' src='/tkfile/polyfill.js'></script>
+    <script type='text/javascript' src='/tkfile/Main.js'></script>
+    <script type='text/javascript' src='/tkfile/jry_home_jdefault.js'></script><script type='text/javascript' src='/tkfile/jry_home_jdialog.js'></script>
+
+  <link rel='stylesheet' type='text/css' href='/tkfile/swiper.css' />
+  <link rel='stylesheet' type='text/css' href='/tkfile/jquery.mCustomScrollbar.css' />
+  <link rel='stylesheet' type='text/css' href='/tkfile/common.css?v=16' /> 
+  <link rel='stylesheet' type='text/css' href='/tkfile/main2.css' /> 
+  <link rel="stylesheet" href="/css/index_style.css">
+  <link rel="stylesheet" href="/css/sports_style.css">
+
+  <link rel="stylesheet" href="/tkfile/tailwind3.4.16.css">
+  <style>
+    body, .header, .menu, .nav-container, .search-box, .top-auth, .menu li, #header, .cp-top-wrap,
+    .header .nav-container, .header .menu li, .menu li, ul.menu li, .header .menu > li
+    {
+        font-family: 'Montserrat', Arial, Helvetica, sans-serif !important;
+    }
+    </style>  
+</head>
+<body>
+
+    <div id="header"></div>
+    
+    
+  <div class="main-visual">
+    <div class="banner-slide active">
+      <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/sports/banner/sports_banner_01.jpg">
+      <div class="main-visual-text">
+      </div>
+    </div>
+    <div class="banner-slide">
+      <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/sports/banner/sports_banner_02.jpg">
+      <div class="main-visual-text">
+      </div>
+    </div>
+    <div class="banner-slide">
+      <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/sports/banner/sports_banner_03.png">
+      <div class="main-visual-text">
+      </div>
+    </div>
+    <div class="banner-slide">
+      <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/sports/banner/sports_banner_04.png">
+      <div class="main-visual-text">
+      </div>
+    </div>
+    <div class="banner-slide">
+        <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/sports/banner/sports_banner_05.png">
+        <div class="main-visual-text">
+        </div>
+      </div>
+      <div class="swiper-button-prev m2-kvs"></div>
+      <div class="swiper-button-next m2-kvs"></div>
+  </div>
+  
+  <!-- 스포츠 카테고리 탭 -->
+  <nav class="sports-category">
+    <a href="#" class="active">전체</a>
+    <a href="#">축구</a>
+    <a href="#">야구</a>
+    <a href="#">농구</a>
+    <a href="#">배구</a>
+    <a href="#">E-스포츠</a>
+    <a href="#">기타</a>
+  </nav>
+  
+  <!-- 인기 경기 -->
+  <section class="sports-section">
+    <div class="sports-section-title">인기 경기</div>
+    <div class="sports-card-list">
+      <!-- 카드1 -->
+      <div class="sports-card">
+        <div class="sports-card-img-wrap">
+          <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/SUWON_FC.png" alt="수원FC" />
+          <span style="font-size:1.5rem; color:#4c4c4c;">vs</span>
+          <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/ANYANG_FC.png" alt="FC안양" />
+        </div>
+        <div class="sports-card-body">
+          <div class="sports-card-title">수원FC vs FC안양</div>
+          <div class="sports-card-sub">K리그</div>
+          <div class="sports-card-date">2025.07.26 (토) 19:00</div>
+          <div class="sports-card-place">수원종합운동장</div>
+          <button class="sports-card-btn">예매하기</button>
+        </div>
+      </div>
+      <!-- 카드2 -->
+      <div class="sports-card">
+        <div class="sports-card-img-wrap">
+          <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/LG.png" alt="LG트윈스" />
+          <span style="font-size:1.5rem; color:#4c4c4c;">vs</span>
+          <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/DOOSAN.png" alt="두산 베어스" />
+        </div>
+        <div class="sports-card-body">
+          <div class="sports-card-title">LG트윈스 vs 두산 베어스</div>
+          <div class="sports-card-sub">프로야구</div>
+          <div class="sports-card-date">2025.07.26 (토) 18:00</div>
+          <div class="sports-card-place">잠실야구장</div>
+          <button class="sports-card-btn">예매하기</button>
+        </div>
+      </div>
+      <!-- 카드3 -->
+      <div class="sports-card large-logo-card">
+        <div class="sports-card-img-wrap">
+          <img src="https://skygunners.kbl.or.kr/assets/img/logo/logo-sono.svg" alt="SK나이츠" />
+          <span style="font-size:1.5rem; color:#4c4c4c;">vs</span>
+          <img src="https://promy.kbl.or.kr/assets/img/logo/logo-db.svg" alt="현대모비스" />
+        </div>
+        <div class="sports-card-body">
+          <div class="sports-card-title">고양 소노 vs 원주 DB</div>
+          <div class="sports-card-sub">농구</div>
+          <div class="sports-card-date">2025.08.05 (월) 19:00</div>
+          <div class="sports-card-place">잠실학생체육관</div>
+          <button class="sports-card-btn">예매하기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 예정 경기 -->
+  <section class="sports-section">
+    <div class="sports-section-title">예정 경기</div>
+    <div class="sports-schedule-list">
+      <!-- 예정경기1 -->
+      <div class="sports-schedule-card">
+        <strong>축구 국제대회</strong>
+        <div class="sports-schedule-title">대한민국 vs 일본</div>
+        <div class="sports-schedule-date">2025.08.14 (수) 20:00</div>
+        <div class="sports-schedule-place">서울월드컵경기장</div>
+        <button class="sports-schedule-btn">예매하기</button>
+      </div>
+      <!-- 예정경기2 -->
+      <div class="sports-schedule-card">
+        <strong>입추승기</strong>
+        <div class="sports-schedule-title">입추승기</div>
+        <div class="sports-schedule-date">2025.08.08 (금) 17:00</div>
+        <div class="sports-schedule-place">고양체육관</div>
+        <button class="sports-schedule-btn">예매하기</button>
+      </div>
+    </div>
+  </section>
+</body>
+<div id="footer"></div>
+<a href="#" class="return-top"><img src="/tkimage/return-top.png" alt="" /></a>
+<script>
+  $(function() {
+    // 헤더·푸터 로드
+    $('#header').load('/includes/header.html');
+    $('#footer').load('/includes/footer.html');
+  });
+    </script>
+</html>

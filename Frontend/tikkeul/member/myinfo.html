@@ -1,0 +1,102 @@
+<link rel="stylesheet" href="/css/myinfo_style.css" />
+<link rel='shortcut icon' href='https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/Tikkeul_icon.png'><link rel='icon' type='image/png' href='/images/Tikkeu' sizes=l_icon.png'48x48'><script type='text/javascript' src='/tkfile/jquery-3.4.1_min.js'></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<body class="mypage">
+<div id="header"></div>
+<div class="menu-shadow-zone"></div>
+<div class="page-container">
+  <div class="mypage-wrapper">
+<div class="mypage-layout">
+    <div id="mypage_menu"></div>
+    <div class="main-content">
+      <div class="content-box">
+    <h2>회원정보 수정</h2>
+    <div class="profile-group">
+        <div class="profile-avatar"><img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/default_human.png" style="width: 100px; height: 100px;"></div>
+        <div class="profile-main">
+        <span class="username" id="user_name"></span>
+        <span class="userinfo" id="user_email"></span>
+      </div>
+    </div>
+
+      <!-- 등급, 활동 요약 -->
+  <section class="grade-card">
+    <li class="highlight-grade">현재 등급 <span id="user_level"></span></li>
+    <p>지금까지 누적 결제 <strong>0원</strong></p>
+    <div class="progress-bar">
+      <div class="progress-fill" style="width: 10%;"></div>
+    </div>
+    <p class="next-grade">다음 등급(SILVER)까지 50,000원 남았어요!</p>
+    <a href="#" class="grade-link">등급 혜택 보기 →</a>
+  </section>
+
+  <div class="profile-actions">
+    <button id="member_modify">정보 수정</button>
+  </div>
+  </div>
+</div>
+  </div>
+</div>
+</div>
+</div>
+<div id="footer"></div>
+</div>
+</body>
+</html>
+
+<script>
+$(function () {
+    $('#header').load('/includes/header.html');
+    $('#mypage_menu').load('/includes/mypage_menu.html');
+    $('#footer').load('/includes/footer.html');
+  
+    $.ajax({
+      url: "/api/member/mypage",
+      method: "GET",
+      success: function (res) {
+        if (res.result === "ok") {
+          const user = res.data;
+          $("#user_name").text(user.name);
+          $("#user_email").text(user.email);
+          $("#user_level").text(user.level);
+        } else {
+          alert(res.message || "사용자 정보를 불러오지 못했습니다.");
+          location.href = "/login.html";
+        }
+      },
+      error: function (xhr) {
+        // 서버에서 401, 500 응답 시 처리
+        const msg = xhr.responseJSON?.message || "서버 오류가 발생했습니다.";
+        alert(msg);
+        if (xhr.status === 401) {
+          location.href = "/member/login.html";
+        }
+      }
+    });
+});
+      
+$("#member_modify").click(function () {
+    location.href = "join.html?mode=modify";
+  });
+
+// 로그아웃 버튼 클릭 시 처리
+$(".logout-btn").on("click", function () {
+    $.ajax({
+        url: "/api/member/logout_proc",
+        type: "POST",
+        dataType: "json",
+        success: function (res) {
+            if (res.result === "ok") {
+                alert(res.message);
+                location.href = res.redirect_url;
+            } else {
+                alert("로그아웃 실패: " + (res.message || ""));
+            }
+        },
+        error: function () {
+            alert("서버 오류: 로그아웃 실패");
+        }
+    });
+});
+
+</script>

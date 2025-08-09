@@ -1,0 +1,80 @@
+<!--<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>카카오맵 예제</title>
+    <style>
+      #map {
+        width: 100%;
+        height: 500px;
+      }
+    </style>
+    <script
+      src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=0c6be342d2fb2f9f438f8ac8cd291eb8&autoload=false"
+    ></script>
+    <script>
+      kakao.maps.load(function () {
+        var container = document.getElementById('map');
+        var options = {
+          center: new kakao.maps.LatLng(37.5717005, 126.9919442),
+          level: 3
+        };
+        var map = new kakao.maps.Map(container, options);
+      });
+    </script>
+  </head>
+  <body>
+    <div id="map"></div>
+  </body>
+</html>
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>주소 → 좌표 변환 예제</title>
+  <style>
+    #map { width: 100%; height: 400px; }
+  </style>
+  <!-- services 라이브러리 꼭 포함! -->
+  <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=여기에_본인_API_KEY&libraries=services&autoload=false"></script>
+</head>
+<body>
+
+<input type="text" id="address" placeholder="주소를 입력하세요" style="width:300px;" />
+<button onclick="searchAddress()">좌표 찾기</button>
+
+<div id="map"></div>
+
+<script>
+  kakao.maps.load(function () {
+    var mapContainer = document.getElementById('map');
+    var mapOption = {
+      center: new kakao.maps.LatLng(37.5665, 126.9780),
+      level: 3
+    };
+
+    var map = new kakao.maps.Map(mapContainer, mapOption);
+    var geocoder = new kakao.maps.services.Geocoder();
+    var marker = new kakao.maps.Marker();
+
+    window.searchAddress = function () {
+      var addr = document.getElementById('address').value;
+      geocoder.addressSearch(addr, function(result, status) {
+        if (status === kakao.maps.services.Status.OK) {
+          var coords = new kakao.maps.LatLng(result[0].y, result[0].x);
+          map.setCenter(coords);
+          marker.setMap(map);
+          marker.setPosition(coords);
+          alert('위도: ' + coords.getLat() + '\n경도: ' + coords.getLng());
+        } else {
+          alert('주소를 찾을 수 없습니다.');
+        }
+      });
+    };
+  });
+</script>
+
+</body>
+</html>

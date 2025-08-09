@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>예매 상세 정보</title>
+  <link rel="stylesheet" href="/css/booking_status_style.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body class="mypage">
+  <div id="header"></div>
+  <div class="menu-shadow-zone"></div>
+
+  <div class="page-container">
+    <div class="mypage-wrapper">
+      <div class="mypage-layout">
+        <div id="mypage_menu"></div>
+
+        <main class="mypage-content">
+
+            <!-- 예매 취소 완료 페이지 예시 -->
+            <div class="content-box">
+                <section class="cancel-complete-wrapper">
+                <h2 class="page-title">예매확인/취소</h2>
+            
+                <div class="section-box">
+                    <p style="margin-top: 60px; margin-bottom: 12px;">
+                    예매 취소가 완료되었습니다. 취소가 정상적으로 이루어졌는지 아래 내용을 다시 확인해주시기 바랍니다.<br>
+                    확인이 완료되면, 예매목록/취소 페이지로 이동하시면 됩니다.
+                    </p>
+            
+                    <!-- 예매정보 -->
+                    <h3 class="section-title">예매정보</h3>
+                    <table class="info-table">
+                        <tr><th>예매번호</th><td id="payment_code"></td></tr>
+                        <tr><th>티켓명</th><td id="event_title"></td></tr>
+                        <tr><th>관람일시</th><td id="event_date"></td></tr>
+                        <tr><th>장소</th><td id="event_venue"></td></tr>
+                    </table>
+                </div>
+            
+                <!-- 환불내역 -->
+                <div class="section" style="margin-top: 40px;">
+                    <h3 class="section-title">환불내역</h3>
+                    <table class="info-table">
+                        <tr><th>환불금액</th><td style="color: red; font-weight: bold;" id="total-amount"></td></tr>
+                        <tr><th>환불방법</th><td id="method"></td></tr>
+                        <tr><th>환불 일정</th><td>일반적으로 당사자의 취소처리가 완료된 3~6일 후 카드사 취소가 확인됩니다.</td></tr>
+                    </table>
+                </div>
+                </section>
+            </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div id="footer"></div>
+  </div>
+</body>
+</html>
+<script>
+$('#header').load('/includes/header.html');
+$('#mypage_menu').load('/includes/mypage_menu.html');
+$('#footer').load('/includes/footer.html');
+
+const urlParams = new URLSearchParams(window.location.search);
+const payment_id = urlParams.get('payment_id'); 
+const dayMap = { Sun: '일', Mon: '월', Tue: '화', Wed: '수', Thu: '목', Fri: '금', Sat: '토' };
+
+$.ajax({
+  type: 'GET',
+  url: '/api/member/booking',
+  data: {'payment_id': payment_id } ,
+  success: function (res) {
+    if (res.result === 'ok') {
+        const bookings = res.bookings[0];
+        $("#payment_code").text(bookings.payment.payment_code);
+        $("#event_title").text(bookings.event_title);
+        $("#event_date").text(convertDayToKorean(bookings.event_date));
+        $("#event_venue").text(bookings.event_venue);
+        $("#total-amount").text(bookings.payment.amount.toLocaleString()+"원");
+        $("#method").text(bookings.payment.method);
+    }
+  },
+  error: function () {
+    alert('로그인이 필요합니다.');
+    location.href = "/member/login.html";
+  }
+});
+
+function convertDayToKorean(datetimeStr) {
+    // 괄호 안 영어 요일 추출 (예: Sat)
+    const match = datetimeStr.match(/\((\w{3})\)/);
+    if (!match) return datetimeStr; // 패턴 없으면 그대로 반환
+  
+    const engDay = match[1]; 
+    const korDay = dayMap[engDay] || engDay;  // "토" or 원본
+  
+    // 영어 요일 부분을 한글 요일로 교체
+    return datetimeStr.replace(`(${engDay})`, `(${korDay})`);
+}
+</script>
