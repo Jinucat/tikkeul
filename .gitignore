@@ -1,2 +1,6 @@
 .ssh/
 .viminfo
+.bashrc
+.bash_profile
+.bash_logout
+.gitconfig
