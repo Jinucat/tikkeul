@@ -23,29 +23,50 @@ build_Frontend:
     - docker push $CI_REGISTRY_IMAGE/frontend:latest
   # sense change frontend
   rules:
-    - changes:
+    - if: $CI_COMMIT_BRANCH == "master"
+      changes:
         - Frontend/**/*
 
 build_Backend-tk:
   stage: build
   script:
+    - echo "DB_HOST=$DB_HOST" > ./Backend-tk/tikkeul/app/.env
+    - echo "DB_USER=$DB_USER" >> ./Backend-tk/tikkeul/app/.env
+    - echo "DB_PASSWORD=$DB_PASSWORD" >> ./Backend-tk/tikkeul/app/.env
+    - echo "DB_NAME=$DB_NAME" >> ./Backend-tk/tikkeul/app/.env
+    - echo "DB_PORT=$DB_PORT" >> ./Backend-tk/tikkeul/app/.env
+    - echo "DB_CHARSET=$DB_CHARSET" >> ./Backend-tk/tikkeul/app/.env
+    - echo "GRAFANA_URL=$GRAFANA_URL" >> ./Backend-tk/tikkeul/app/.env
+    - echo "GRAFANA_API_KEY=$GRAFANA_API_KEY" >> ./Backend-tk/tikkeul/app/.env
+    
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
     - docker build -t $BACKEND_TK_IMAGE -t $CI_REGISTRY_IMAGE/backend-tk:latest ./Backend-tk
     - docker push $BACKEND_TK_IMAGE
     - docker push $CI_REGISTRY_IMAGE/backend-tk:latest
   # sense change backend_tk
   rules:
-    - changes:
+    - if: $CI_COMMIT_BRANCH == "master"
+      changes:
         - Backend-tk/**/*
-        
+                
 build_Backend-tka:
   stage: build
   script:
+    - echo "DB_HOST=$DB_HOST" > ./Backend-tka/tikkeul_admin/app/.env
+    - echo "DB_USER=$DB_USER" >> ./Backend-tka/tikkeul_admin/app/.env
+    - echo "DB_PASSWORD=$DB_PASSWORD" >> ./Backend-tka/tikkeul_admin/app/.env
+    - echo "DB_NAME=$DB_NAME" >> ./Backend-tka/tikkeul_admin/app/.env
+    - echo "DB_PORT=$DB_PORT" >> ./Backend-tka/tikkeul_admin/app/.env
+    - echo "DB_CHARSET=$DB_CHARSET" >> ./Backend-tka/tikkeul_admin/app/.env
+    - echo "GRAFANA_URL=$GRAFANA_URL" >> ./Backend-tka/tikkeul_admin/app/.env
+    - echo "GRAFANA_API_KEY=$GRAFANA_API_KEY" >> ./Backend-tka/tikkeul_admin/app/.env
+    
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
     - docker build -t $BACKEND_TKA_IMAGE -t $CI_REGISTRY_IMAGE/backend-tka:latest ./Backend-tka
     - docker push $BACKEND_TKA_IMAGE
     - docker push $CI_REGISTRY_IMAGE/backend-tka:latest
   # sense change backend_tka
   rules:
-    - changes:
+    - if: $CI_COMMIT_BRANCH == "master"
+      changes:
         - Backend-tka/**/*
