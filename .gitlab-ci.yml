@@ -82,7 +82,7 @@ deploy_app_changes:
       --set env[1].value=$DB_USER
       --set env[2].value=$DB_PASSWORD
       --set env[3].value=$DB_NAME
-      --set env[4].value=$DB_PORT
+      ---set-string env[4].value=$DB_PORT
       --set env[5].value=$DB_CHARSET
       --set env[6].value=$PROMETHEUS_URL
       --set env[7].value=$GRAFANA_URL
