@@ -87,7 +87,6 @@ deploy_app_changes:
       --set env[6].value=$PROMETHEUS_URL
       --set env[7].value=$GRAFANA_URL
       --set env[8].value=$GRAFANA_API_KEY
-      --set env[9].value=$SECRET_KEY
   rules:
     - if: $CI_COMMIT_BRANCH == "master"
       changes:
