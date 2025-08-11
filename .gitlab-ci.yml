@@ -1,4 +1,4 @@
-variables: 
+variables:
   DOCKER_DRIVER: overlay2
   FRONTEND_IMAGE: $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA
   BACKEND_TK_IMAGE: $CI_REGISTRY_IMAGE/backend-tk:$CI_COMMIT_SHORT_SHA
@@ -68,15 +68,15 @@ deploy_app_changes:
     - echo "$KUBE_CONFIG_B64" | base64 -d > ~/.kube/config
     - kubectl config use-context kubernetes-admin@kubernetes
     - echo "--- Start Debugging CI/CD Variables ---"
-    - echo "DB_HOST is: [$DB_HOST]"
-    - echo "DB_USER is: [$DB_USER]"
-    - echo "DB_PASSWORD is: [$DB_PASSWORD]"
-    - echo "DB_NAME is: [$DB_NAME]"
-    - echo "DB_PORT is: [$DB_PORT]"
-    - echo "DB_CHARSET is: [$DB_CHARSET]"
-    - echo "PROMETHEUS_URL is: [$PROMETHEUS_URL]"
-    - echo "GRAFANA_URL is: [$GRAFANA_URL]"
-    - echo "GRAFANA_API_KEY is: [$GRAFANA_API_KEY]"
+    - echo "DB_HOST is: $DB_HOST"
+    - echo "DB_USER is: $DB_USER"
+    - echo "DB_PASSWORD is: $DB_PASSWORD"
+    - echo "DB_NAME is: $DB_NAME"
+    - echo "DB_PORT is: $DB_PORT"
+    - echo "DB_CHARSET is: $DB_CHARSET"
+    - echo "PROMETHEUS_URL is: $PROMETHEUS_URL"
+    - echo "GRAFANA_URL is: $GRAFANA_URL"
+    - echo "GRAFANA_API_KEY is: $GRAFANA_API_KEY"
     - echo "--- End Debugging Variables ---"
   script:
     - git clone --branch k8s https://oauth2:${GIT_TOKEN}@gitlab.com/${CI_PROJECT_PATH}.git /tmp/helmcharts
