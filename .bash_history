@@ -127,3 +127,50 @@ git commit -t "0811 Front, Back commit"
 git commit -m "0811 Front, Back commit"
 git push
 docker ps
+git add .
+git commit -m "
+git add .
+git commit -m "0811 backend-tka update"
+git push
+ls
+cat Backend-tka/tikkeul_admin/app/dashboard/all_info.py 
+ls
+cat Backend-tka/tikkeul_admin/app/.env 
+cp -p Backend-tk/tikkeul/app/.env Backend-tka/tikkeul_admin/app/.env
+cat Backend-tka/tikkeul_admin/app/dashboard/all_info.py 
+cat Backend-tka/tikkeul_admin/app/.env 
+cat Backend-tka/tikkeul_admin/app/dashboard/all_info.py 
+cat Backend-tka/tikkeul_admin/app/.env 
+vi Backend-tk/tikkeul/app/__init__.py 
+vi Backend-tka/tikkeul_admin/app/__init__.py 
+vi Backend-tka/tikkeul_admin/wsgi.py 
+cat Backend-tka/tikkeul_admin/app/.env 
+vi Backend-tka/tikkeul_admin/wsgi.py 
+vi Backend-tka/tikkeul_admin/app/
+vi Backend-tka/tikkeul_admin/wsgi.py 
+vi Backend-tka/tikkeul_admin/app/__init__.py 
+vi Backend-tka/tikkeul_admin/wsgi.py 
+git add .
+git commit -m "0811 update tikkeul_tka delete eventlet"
+git push
+cat Backend-tka/tikkeul_admin/app/.env 
+cat Backend-tka/tikkeul_admin/app/grafana/routes.py 
+vi Backend-tka/tikkeul_admin/app/.env
+cat Backend-tka/tikkeul_admin/app/grafana/routes.py
+vi Backend-tka/tikkeul_admin/app/.env
+cat Backend-tka/tikkeul_admin/app/grafana/rou
+vi Backend-tka/tikkeul_admin/app/.env
+vi Backend-tka/tikkeul_admin/app/.env 
+cat Backend-tka/tikkeul_admin/app/grafana/routes.py
+cat Backend-tka/tikkeul_admin/app/.env 
+vi Backend-tka/tikkeul_admin/app/.env
+vi Backend-tka/tikkeul_admin/app/grafana/routes.py
+vi Backend-tka/tikkeul_admin/app/.env
+vi Backend-tka/tikkeul_admin/app/grafana/routes.py
+git add .
+git commit -m "0811 image update"
+git push
+git add .
+git commit -m "0811 update"
+git push
+git add .
