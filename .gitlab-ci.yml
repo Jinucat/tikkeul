@@ -95,6 +95,7 @@ deploy_app_changes:
       --namespace backend
       --create-namespace
       --set image.tag=$CI_COMMIT_SHORT_SHA
+      --set env[0].name=FLASK_ENV --set env[0].value=production
       --set env[1].name=DB_HOST --set env[1].value=$DB_HOST
       --set env[2].name=DB_USER --set env[2].value=$DB_USER
       --set env[3].name=DB_PASSWORD --set env[3].value=$DB_PASSWORD
