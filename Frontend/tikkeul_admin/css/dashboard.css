@@ -1,0 +1,95 @@
+.content-area {
+    padding: 30px; /* 콘텐츠 전체 여백 */
+    
+}
+.performance-table-box {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    padding: 25px 30px; /* 내부 여백 */
+}
+.performance-table-title {
+    font-size: 24px; /* 폰트 크기 조정 */
+    font-weight: 700;
+    margin: 0 0 24px 0; /* 위쪽 마진 제거 */
+    display: flex;
+    align-items: center;
+    color: #333;
+}
+.performance-table-title i {
+    color: #ff6f00;
+    font-size: 24px;
+    margin-right: 12px;
+}
+.no-data {
+    color: #999;
+    text-align: center;
+    padding: 50px 0;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+/* 차트 카드 기본 스타일 */
+.chart-card {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+/* 버튼 및 입력영역 스타일 */
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+.input-group button.preset-btn {
+  padding: 7px 14px;
+  border: 1px solid #007bff;
+  background-color: #007bff;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+}
+.input-group button.preset-btn:hover {
+  background-color: #0056b3;
+}
+#uid {
+  flex-grow: 1;
+  min-width: 180px;
+  padding: 7px 10px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+#btn {
+  padding: 7px 16px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: none;
+  background-color: #28a745;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+}
+#btn:hover {
+  background-color: #1e7e34;
+}
+select {
+  padding: 7px 10px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  background-color: white;
+  cursor: pointer;
+}
