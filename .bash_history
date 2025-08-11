@@ -115,3 +115,15 @@ vi Backend-tk/tikkeul/app/.env
 git add . && git commit -m "update gitlab-ci in .env settings" && git push
 git add . && git commit -m "update backend-tk" && git push
 git add . && git commit -m "update backend 0809" && git push
+clear
+ls
+git add .
+git commit -t "0811 Front, Back commit"
+git commit "0811 Front, Back commit" -t
+git commit "0811 Front, Back commit" -m
+git
+git add .
+git commit -t "0811 Front, Back commit"
+git commit -m "0811 Front, Back commit"
+git push
+docker ps

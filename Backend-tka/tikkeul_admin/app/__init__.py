@@ -1,7 +1,6 @@
 import os
 from flask import Flask
 from dotenv import load_dotenv
-from flask_socketio import SocketIO
 
 from .board import register_board_blueprints
 from .member import register_member_blueprints
@@ -12,7 +11,6 @@ from .dashboard import register_dashboard_blueprints
 from .grafana import register_grafana_blueprints
 from .health_check import register_health_check_blueprints
 
-socketio = SocketIO(cors_allowed_origins="*")
 
 def create_app():
     app = Flask(__name__)
@@ -28,7 +26,5 @@ def create_app():
     register_dashboard_blueprints(app)
     register_grafana_blueprints(app)
     register_health_check_blueprints(app)
-
-    socketio.init_app(app)
     
     return app

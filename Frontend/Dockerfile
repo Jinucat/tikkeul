@@ -7,7 +7,7 @@ ENV DOC_ROOT2 /home/tikkeul_admin
 # Nginx 기본 설정 디렉토리 생성 (필요하다면)
 RUN mkdir -p /etc/nginx/conf.d
 
-# 소스 복사
+# 소스복사
 COPY ./tikkeul/ ${DOC_ROOT}
 COPY ./tikkeul_admin/ ${DOC_ROOT2}
 COPY start.sh /start.sh
