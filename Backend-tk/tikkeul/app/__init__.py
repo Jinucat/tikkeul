@@ -19,7 +19,10 @@ socketio = SocketIO(cors_allowed_origins="*")
 def create_app():
     app = Flask(__name__)
     
-    load_dotenv()
+    if os.getenv('FLASK_ENV') != 'production':
+        print("Development environment detected. Loading .env file.")
+        load_dotenv()
+
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'test-secret-key-0768')
     
     register_social_blueprints(app)
