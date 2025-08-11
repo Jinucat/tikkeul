@@ -18,3 +18,5 @@ requests
 paramiko
 gunicorn==21.2.0
 psycopg2-binary
+Flask-SocketIO
+eventlet
