@@ -88,7 +88,6 @@ deploy_app_changes:
     - echo "PROMETHEUS_URL is: [$PROMETHEUS_URL]"
     - echo "GRAFANA_URL is: [$GRAFANA_URL]"
     - echo "GRAFANA_API_KEY is: [$GRAFANA_API_KEY]"
-    - echo "SECRET_KEY is: [$SECRET_KEY]"
     - echo "--- End Debugging Variables ---"
 
   script:
