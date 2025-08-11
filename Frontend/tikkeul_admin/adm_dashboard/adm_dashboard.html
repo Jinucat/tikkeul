@@ -1,37 +1,164 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<link rel="stylesheet" href="/css/contents_list.css" />
-<link rel='shortcut icon' href='http://jinwoo.my:8088/images/Tikkeul_icon.png'><link rel='icon' type='image/png' href='/images/Tikkeul_icon.png' sizes='48x48'><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PVHFWWM');</script><!-- End Google Tag Manager -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="/css/dashboard.css" />
+<link rel='shortcut icon' href='http://jinwoo.my:8088/images/Tikkeul_icon.png'>
+<link rel='icon' type='image/png' href='/images/Tikkeul_icon.png' sizes='48x48'>
+
 <div id="header"></div>
 <div class="content-area">
-    <div class="performance-table-box">
-        <h2 class="performance-table-title"><i class="fa fa-chart-line"></i>통계</h2>
-        <h1>Grafana 대시보드 API 테스트</h1>
-        <input type="text" id="uid" placeholder="대시보드 UID 입력">
-        <button id="btn">불러오기</button>
-    
-        <pre id="result"></pre>
+  <div class="performance-table-box">
+    <h2 class="performance-table-title"><i class="fa fa-chart-line"></i> 통계</h2>
+    <h1>Grafana 대시보드 API 테스트</h1>
+
+    <div class="input-group">
+      <button class="preset-btn" data-uid="9738645b-edfd-4a56-a9f5-eb421802e15c">프론트</button>
+      <button class="preset-btn" data-uid="5917818b-8003-45ea-9b57-34858ff881f7">백엔드</button>
+
+      <input type="text" id="uid" placeholder="대시보드 UID 입력" />
+
+      <select id="time-range" title="조회 시간 범위">
+        <option value="300">최근 5분</option>
+        <option value="900">최근 15분</option>
+        <option value="1800">최근 30분</option>
+        <option value="3600">최근 1시간</option>
+        <option value="10800">최근 3시간</option>
+      </select>
+
+      <select id="step" title="데이터 간격 (step)">
+        <option value="15">15초</option>
+        <option value="30">30초</option>
+        <option value="60" selected>1분</option>
+        <option value="300">5분</option>
+      </select>
+
+      <button id="btn">불러오기</button>
     </div>
+
+    <div id="charts" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(400px, 1fr)); gap:20px; margin-top:20px;"></div>
+  </div>
 </div>
 <div id="footer"></div>
+
 <script>
 $(function () {
-    $('#header').load('/includes/header.html');
-    $('#footer').load('/includes/footer.html');
+  $('#header').load('/includes/header.html');
+  $('#footer').load('/includes/footer.html');
 
-    $("#btn").click(function() {
-        let uid = $("#uid").val();
-        if (!uid) {
-            alert("UID를 입력하세요");
-            return;
+  // 프리셋 버튼 클릭 시 UID 입력 및 자동 조회
+  $('.preset-btn').click(function() {
+    const uid = $(this).data('uid');
+    $('#uid').val(uid);
+    $('#btn').click();
+  });
+
+  $("#btn").click(function() {
+    let uid = $("#uid").val().trim();
+    if (!uid) {
+      alert("UID를 입력하세요");
+      return;
+    }
+
+    let rangeSec = parseInt($("#time-range").val());
+    let step = $("#step").val();
+
+    $("#charts").empty();
+
+    $.get(`/admin/grafana/dashboard/${uid}`)
+  .done(function(data) {
+    if (!data.dashboard || !data.dashboard.panels) {
+      alert("패널 정보 없음");
+      return;
+    }
+
+    data.dashboard.panels.forEach((panel, idx) => {
+      if (!panel.targets || !panel.targets[0] || !panel.targets[0].expr) return;
+
+      let expr = panel.targets[0].expr;
+      let title = panel.title || `패널 ${idx+1}`;
+      let unit = (panel.fieldConfig?.defaults?.unit) || "";
+
+      let chartId = "chart_" + idx;
+      $("#charts").append(`
+        <div class="chart-card">
+          <h3 style="margin-bottom:10px;">${title}</h3>
+          <canvas id="${chartId}" height="150"></canvas>
+        </div>
+      `);
+
+      let end = Math.floor(Date.now() / 1000);
+      let start = end - rangeSec;
+
+      // Prometheus 대신 Flask 백엔드에 요청
+      $.get('/admin/grafana/query_range', {
+        query: expr,
+        start: start,
+        end: end,
+        step: step
+      }).done(function(res) {
+        if (res.status !== "success" || !res.data.result.length) {
+          let $card = $(`#${chartId}`).parent();
+          $(`#${chartId}`).remove();
+          $card.find('.no-data').remove();
+          $card.append('<div class="no-data">No data</div>');
+          return;
         }
 
-        $.get(`/admin/grafana/dashboard/${uid}`)
-            .done(function(data) {
-              $("#result").text(JSON.stringify(data, null, 2));
-            })
-            .fail(function(xhr, status, error) {
-              alert("API 호출 실패: " + error);
-            });
+        let labels = res.data.result[0].values.map(v => new Date(v[0] * 1000).toLocaleTimeString());
+        let values = res.data.result[0].values.map(v => parseFloat(v[1]));
+
+        new Chart(document.getElementById(chartId), {
+            type: 'line',
+            data: {
+              labels: labels,
+              datasets: [{
+                label: title + (unit ? ` (${unit})` : ""),
+                data: values,
+                fill: false,
+                borderColor: 'rgb(75, 192, 192)',
+                pointRadius: 3, // 점 크기
+                pointHoverRadius: 6 // 마우스 올릴 때 커짐
+              }]
+            },
+            options: {
+              responsive: true,
+              interaction: {
+                mode: 'index',
+                intersect: false
+              },
+              scales: {
+                y: {
+                  beginAtZero: false, // 0부터 시작하지 않음
+                  min: Math.min(...values) * 0.98, // 최소값 살짝 아래
+                  max: Math.max(...values) * 1.02  // 최대값 살짝 위
+                },
+                x: {
+                  ticks: {
+                    maxRotation: 45,
+                    minRotation: 45
+                  }
+                }
+              },
+              plugins: {
+                legend: { display: true },
+                tooltip: {
+                  mode: 'index',
+                  intersect: false
+                }
+              }
+            }
+          });
+      }).fail(function() {
+        let $card = $(`#${chartId}`).parent();
+        $(`#${chartId}`).remove();
+        $card.find('.no-data').remove();
+        $card.append('<div class="no-data">데이터 로드 실패</div>');
+      });
     });
+  })
+  .fail(function(xhr, status, error) {
+    alert("API 호출 실패: " + error);
+  });
+
+  });
 });
 </script>

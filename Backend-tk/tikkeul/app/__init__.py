@@ -12,6 +12,7 @@ from .image import register_image_blueprints
 from .main import register_session_blueprints
 from .contents import register_contents_blueprints
 from .payment import register_payment_callback_blueprints
+from .health_check import register_health_check_blueprints
 
 socketio = SocketIO(cors_allowed_origins="*")
 
@@ -29,6 +30,7 @@ def create_app():
     register_session_blueprints(app)
     register_contents_blueprints(app)
     register_payment_callback_blueprints(app)
+    register_health_check_blueprints(app)
     
     socketio.init_app(app)
     from app.contents.seat_select import register_socketio_handlers
