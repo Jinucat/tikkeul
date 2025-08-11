@@ -17,7 +17,7 @@ RUN pip install --no-cache-dir -r ./requirements.txt && \
 # 포트 노출
 EXPOSE 5000
 
-#서비스쉘
+#서비스 쉘
 COPY start.sh /start.sh
 RUN chmod +x /start.sh
 CMD ["/start.sh"]
