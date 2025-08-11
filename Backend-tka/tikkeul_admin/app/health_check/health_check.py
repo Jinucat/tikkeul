@@ -24,7 +24,3 @@ def readiness_check():
     finally:
         if conn:
             conn.close()
-
-# 블루프린트 등록 함수
-def register_health_check_blueprints(app):
-    app.register_blueprint(health_check_bp)
