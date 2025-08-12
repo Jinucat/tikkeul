@@ -131,7 +131,8 @@ $(function () {
                 globalEndDate.setHours(0, 0, 0, 0);
         
                 renderCalendar(globalStartDate.getFullYear(), globalStartDate.getMonth());
-                $(".concert-title").html(res.data.event.title)
+                setMenuActiveByCategory(res.data.event.category);
+                $(".concert-title").html(res.data.event.title);
                 $("#main_image").attr('src', directory_replace(res.data.event.category,res.data.event.IMG_URL));
                 $("#concert_place").text(res.data.event.venue);
                 $("#concert_period").html(date_format(res.data.event.start_date) + " <b>~</b><br>" + date_format(res.data.event.end_date));
@@ -157,11 +158,30 @@ $(function () {
     
 function directory_replace(category, img_url) {
     const default_url = "https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/";
-    const directory = { 'CONCERT': 'concert/poster/', 'MUSICAL': 'musical/poster/', 'EXHIBITION': 'exhibit/poster/', 'SPORTS': 'sports/poster/', 'POPUPSTORE': 'popupstore/poster/' };
+    const directory = { 'CONCERT': 'concert/poster/', 'MUSICAL': 'musical/poster/', 'EXHIBITION': 'exhibit/poster/', 'SPORTS': 'sports/poster/', 'POPUPSTORE': 'popup/poster/' };
     
     const change_category = directory[category] || category;
     const final_directory = default_url+change_category+img_url;
     return final_directory
+}
+
+function setMenuActiveByCategory(category) {
+  if (!category) return;
+  const key = String(category).toUpperCase().replace(/[\s_-]/g, ''); // EX: "popup_store" -> "POPUPSTORE"
+
+  const idMap = {
+    CONCERT: 'concert',
+    MUSICAL: 'musical',
+    EXHIBITION: 'exhibit',
+    SPORTS: 'sports',
+    POPUPSTORE: 'popup_store'
+  };
+
+  const targetId = idMap[key];
+  if (!targetId) return;
+
+  $('.menu li').removeClass('active');
+  $('#' + targetId).addClass('active');
 }
 
 function renderCalendar(year, month) {

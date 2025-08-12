@@ -1,7 +1,3 @@
-
-# gitlab runner dockerbuild Authorization
-
-
 variables:
 # storage dirver set 
   DOCKER_DRIVER: overlay2
@@ -61,50 +57,50 @@ build_Backend-tka:
       changes:
         - Backend-tka/**/*
 
-deploy_app_changes:
-  stage: deploy
-  tags:
-    - local-k8s
-  image:
-    name: dtzar/helm-kubectl:3.15.2
-    entrypoint: [""]
-  before_script:
-  - apk add --no-cache git
-  - git config --global user.email "shdydrn2@gmail.com"
-  - git config --global user.name "shdydrn2"
-  - mkdir -p ~/.kube
-  - echo "$KUBE_CONFIG_B64" | base64 -d > ~/.kube/config
-  - kubectl config use-context kubernetes-admin@kubernetes
-  - echo "--- Start Debugging CI/CD Variables ---"
-  - echo "DB_HOST is:" $DB_HOST
-  - echo "DB_USER is:" $DB_USER
-  - echo "DB_PASSWORD is:" $DB_PASSWORD
-  - echo "DB_NAME is:" $DB_NAME
-  - echo "DB_PORT is:" $DB_PORT
-  - echo "DB_CHARSET is:" $DB_CHARSET
-  - echo "PROMETHEUS_URL is:" $PROMETHEUS_URL
-  - echo "GRAFANA_URL is:" $GRAFANA_URL
-  - echo "GRAFANA_API_KEY is:" $GRAFANA_API_KEY
-  - echo "--- End Debugging Variables ---"
+# deploy_app_changes:
+#   stage: deploy
+#   tags:
+#     - local-k8s
+#   image:
+#     name: dtzar/helm-kubectl:3.15.2
+#     entrypoint: [""]
+#   before_script:
+#   - apk add --no-cache git
+#   - git config --global user.email "shdydrn2@gmail.com"
+#   - git config --global user.name "shdydrn2"
+#   - mkdir -p ~/.kube
+#   - echo "$KUBE_CONFIG_B64" | base64 -d > ~/.kube/config
+#   - kubectl config use-context kubernetes-admin@kubernetes
+#   - echo "--- Start Debugging CI/CD Variables ---"
+#   - echo "DB_HOST is:" $DB_HOST
+#   - echo "DB_USER is:" $DB_USER
+#   - echo "DB_PASSWORD is:" $DB_PASSWORD
+#   - echo "DB_NAME is:" $DB_NAME
+#   - echo "DB_PORT is:" $DB_PORT
+#   - echo "DB_CHARSET is:" $DB_CHARSET
+#   - echo "PROMETHEUS_URL is:" $PROMETHEUS_URL
+#   - echo "GRAFANA_URL is:" $GRAFANA_URL
+#   - echo "GRAFANA_API_KEY is:" $GRAFANA_API_KEY
+#   - echo "--- End Debugging Variables ---"
 
-  script:
-    - git clone --branch k8s https://oauth2:${GIT_TOKEN}@gitlab.com/${CI_PROJECT_PATH}.git /tmp/helmcharts
-    # 1. backend-tk 앱 코드 변경 시 배포
-    - >
-      helm upgrade --install backend-tk /tmp/helmcharts/helmchart/backend-tk
-      --namespace backend
-      --create-namespace
-      --set image.tag=$CI_COMMIT_SHORT_SHA
-      --set env[0].name=DB_HOST --set env[0].value=$DB_HOST
-      --set env[1].name=DB_USER --set env[1].value=$DB_USER
-      --set env[2].name=DB_PASSWORD --set env[2].value=$DB_PASSWORD
-      --set env[3].name=DB_NAME --set env[3].value=$DB_NAME
-      --set env[4].name=DB_PORT --set-string env[4].value=$DB_PORT
-      --set env[5].name=DB_CHARSET --set env[5].value=$DB_CHARSET
-      --set env[6].name=PROMETHEUS_URL --set env[6].value=$PROMETHEUS_URL
-      --set env[7].name=GRAFANA_URL --set env[7].value=$GRAFANA_URL
-      --set env[8].name=GRAFANA_API_KEY --set env[8].value=$GRAFANA_API_KEY
-  rules:
-    - if: $CI_COMMIT_BRANCH == "master"
-      changes:
-        - Backend-tk/**/*
+#   script:
+#     - git clone --branch k8s https://oauth2:${GIT_TOKEN}@gitlab.com/${CI_PROJECT_PATH}.git /tmp/helmcharts
+#     # 1. backend-tk 앱 코드 변경 시 배포
+#     - >
+#       helm upgrade --install backend-tk /tmp/helmcharts/helmchart/backend-tk
+#       --namespace backend
+#       --create-namespace
+#       --set image.tag=$CI_COMMIT_SHORT_SHA
+#       --set env[0].name=DB_HOST --set env[0].value=$DB_HOST
+#       --set env[1].name=DB_USER --set env[1].value=$DB_USER
+#       --set env[2].name=DB_PASSWORD --set env[2].value=$DB_PASSWORD
+#       --set env[3].name=DB_NAME --set env[3].value=$DB_NAME
+#       --set env[4].name=DB_PORT --set-string env[4].value=$DB_PORT
+#       --set env[5].name=DB_CHARSET --set env[5].value=$DB_CHARSET
+#       --set env[6].name=PROMETHEUS_URL --set env[6].value=$PROMETHEUS_URL
+#       --set env[7].name=GRAFANA_URL --set env[7].value=$GRAFANA_URL
+#       --set env[8].name=GRAFANA_API_KEY --set env[8].value=$GRAFANA_API_KEY
+#   rules:
+#     - if: $CI_COMMIT_BRANCH == "master"
+#       changes:
+#         - Backend-tk/**/*

@@ -44,121 +44,124 @@ $(function () {
   $('#header').load('/includes/header.html');
   $('#footer').load('/includes/footer.html');
 
-  // 프리셋 버튼 클릭 시 UID 입력 및 자동 조회
+  let chartsMap = {}; // 차트 객체 저장소
+
   $('.preset-btn').click(function() {
-    const uid = $(this).data('uid');
-    $('#uid').val(uid);
-    $('#btn').click();
+    $('#uid').val($(this).data('uid'));
+    fetchDashboard();
   });
 
-  $("#btn").click(function() {
+  $("#btn").click(fetchDashboard);
+
+  // 30초마다 데이터만 갱신
+  setInterval(updateChartsData, 1000);
+
+  function fetchDashboard() {
     let uid = $("#uid").val().trim();
-    if (!uid) {
-      alert("UID를 입력하세요");
-      return;
-    }
+    if (!uid) return;
 
     let rangeSec = parseInt($("#time-range").val());
     let step = $("#step").val();
 
     $("#charts").empty();
+    chartsMap = {}; // 기존 차트 초기화
 
-    $.get(`/admin/grafana/dashboard/${uid}`)
-  .done(function(data) {
-    if (!data.dashboard || !data.dashboard.panels) {
-      alert("패널 정보 없음");
-      return;
-    }
+    $.get(`/admin/grafana/dashboard/${uid}`).done(function(data) {
+      if (!data.dashboard || !data.dashboard.panels) return;
 
-    data.dashboard.panels.forEach((panel, idx) => {
-      if (!panel.targets || !panel.targets[0] || !panel.targets[0].expr) return;
+      data.dashboard.panels.forEach((panel, idx) => {
+        if (!panel.targets || !panel.targets[0]?.expr) return;
 
-      let expr = panel.targets[0].expr;
-      let title = panel.title || `패널 ${idx+1}`;
-      let unit = (panel.fieldConfig?.defaults?.unit) || "";
+        let expr = panel.targets[0].expr;
+        let title = panel.title || `패널 ${idx+1}`;
+        let unit = (panel.fieldConfig?.defaults?.unit) || "";
+        let chartId = "chart_" + idx;
 
-      let chartId = "chart_" + idx;
-      $("#charts").append(`
-        <div class="chart-card">
-          <h3 style="margin-bottom:10px;">${title}</h3>
-          <canvas id="${chartId}" height="150"></canvas>
-        </div>
-      `);
+        $("#charts").append(`
+          <div class="chart-card">
+            <h3 style="margin-bottom:10px;">${title}</h3>
+            <canvas id="${chartId}" height="150"></canvas>
+          </div>
+        `);
 
-      let end = Math.floor(Date.now() / 1000);
-      let start = end - rangeSec;
-
-      // Prometheus 대신 Flask 백엔드에 요청
-      $.get('/admin/grafana/query_range', {
-        query: expr,
-        start: start,
-        end: end,
-        step: step
-      }).done(function(res) {
-        if (res.status !== "success" || !res.data.result.length) {
-          let $card = $(`#${chartId}`).parent();
-          $(`#${chartId}`).remove();
-          $card.find('.no-data').remove();
-          $card.append('<div class="no-data">No data</div>');
-          return;
-        }
-
-        let labels = res.data.result[0].values.map(v => new Date(v[0] * 1000).toLocaleTimeString());
-        let values = res.data.result[0].values.map(v => parseFloat(v[1]));
-
-        new Chart(document.getElementById(chartId), {
-            type: 'line',
-            data: {
-              labels: labels,
-              datasets: [{
-                label: title + (unit ? ` (${unit})` : ""),
-                data: values,
-                fill: false,
-                borderColor: 'rgb(75, 192, 192)',
-                pointRadius: 3, // 점 크기
-                pointHoverRadius: 6 // 마우스 올릴 때 커짐
-              }]
-            },
-            options: {
-              responsive: true,
-              interaction: {
-                mode: 'index',
-                intersect: false
-              },
-              scales: {
-                y: {
-                  beginAtZero: false, // 0부터 시작하지 않음
-                  min: Math.min(...values) * 0.98, // 최소값 살짝 아래
-                  max: Math.max(...values) * 1.02  // 최대값 살짝 위
-                },
-                x: {
-                  ticks: {
-                    maxRotation: 45,
-                    minRotation: 45
-                  }
-                }
-              },
-              plugins: {
-                legend: { display: true },
-                tooltip: {
-                  mode: 'index',
-                  intersect: false
-                }
-              }
-            }
-          });
-      }).fail(function() {
-        let $card = $(`#${chartId}`).parent();
-        $(`#${chartId}`).remove();
-        $card.find('.no-data').remove();
-        $card.append('<div class="no-data">데이터 로드 실패</div>');
+        createChart(chartId, expr, title, unit, rangeSec, step);
       });
     });
-  })
-  .fail(function(xhr, status, error) {
-    alert("API 호출 실패: " + error);
-  });
+  }
 
-  });
+  function createChart(chartId, expr, title, unit, rangeSec, step) {
+    let end = Math.floor(Date.now() / 1000);
+    let start = end - rangeSec;
+  
+    $.get('/admin/grafana/query_range', {
+      query: expr, start, end, step
+    }).done(function(res) {
+      if (res.status !== "success" || !res.data.result.length) return;
+  
+      let labels = res.data.result[0].values.map(v => new Date(v[0] * 1000).toLocaleTimeString());
+      let values = res.data.result[0].values.map(v => parseFloat(v[1]));
+  
+      // Y축 고정값 계산 (최소·최대에서 여유값 추가)
+      let yMin = Math.min(...values) * 0.98;
+      let yMax = Math.max(...values) * 1.14;
+  
+      let ctx = document.getElementById(chartId).getContext('2d');
+      chartsMap[chartId] = {
+        chart: new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: labels,
+            datasets: [{
+              label: title + (unit ? ` (${unit})` : ""),
+              data: values,
+              fill: false,
+              borderColor: 'rgb(75, 192, 192)',
+              pointRadius: 3,
+              pointHoverRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            interaction: { mode: 'index', intersect: false },
+            scales: {
+              y: {
+                beginAtZero: false,
+                min: yMin, // 고정
+                max: yMax  // 고정
+              },
+              x: { ticks: { maxRotation: 45, minRotation: 45 } }
+            }
+          }
+        }),
+        expr, rangeSec, step, yMin, yMax // Y축 값도 저장
+      };
+    });
+  }
+  
+  function updateChartsData() {
+    Object.keys(chartsMap).forEach(chartId => {
+      let { chart, expr, rangeSec, step, yMin, yMax } = chartsMap[chartId];
+      let end = Math.floor(Date.now() / 1000);
+      let start = end - rangeSec;
+  
+      $.get('/admin/grafana/query_range', {
+        query: expr, start, end, step
+      }).done(function(res) {
+        if (res.status !== "success" || !res.data.result.length) return;
+  
+        let labels = res.data.result[0].values.map(v => new Date(v[0] * 1000).toLocaleTimeString());
+        let values = res.data.result[0].values.map(v => parseFloat(v[1]));
+  
+        chart.data.labels = labels;
+        chart.data.datasets[0].data = values;
+  
+        // min/max를 처음 범위로 고정
+        chart.options.scales.y.min = yMin;
+        chart.options.scales.y.max = yMax;
+  
+        chart.update('none');
+      });
+    });
+  }
 });
 </script>

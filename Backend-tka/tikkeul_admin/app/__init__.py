@@ -11,7 +11,6 @@ from .dashboard import register_dashboard_blueprints
 from .grafana import register_grafana_blueprints
 from .health_check import register_health_check_blueprints
 
-
 def create_app():
     app = Flask(__name__)
     
