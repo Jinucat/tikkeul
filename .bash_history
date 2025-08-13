@@ -174,3 +174,5 @@ git add .
 git commit -m "0811 update"
 git push
 git add .
+git commit -m "0812 commit"
+git push

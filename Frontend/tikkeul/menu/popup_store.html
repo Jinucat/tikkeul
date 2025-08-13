@@ -112,11 +112,13 @@
                             const row = `
                                 <a href="/detail/concert_detail.html?id=${item.event_id}">
                                 <div class="bg-white shadow rounded-lg overflow-hidden">
-                                    <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/popup/poster/${item.IMG_URL}" alt="콘서트 이미지" class="w-full h-[280px] object-cover">
+                                    <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/popup/poster/${item.IMG_URL}" alt="팝업스토어 이미지" class="w-full h-[280px] object-cover">
                                     <div class="p-4">
-                                        <h3 class="text-sm font-bold mb-2">${item.title}</h3>
-                                        <p class="text-gray-600 text-xs">${item.venue}</p>
-                                        <p class="text-gray-400 text-xs">${date_format(item.start_date)} - ${date_format(item.end_date)}</p>
+                                    <h3 class="text-sm font-bold mb-[0.5rem] leading-[1.4rem] h-[2.8rem] overflow-hidden line-clamp-2">
+                                    ${item.title}
+                                    </h3>
+                                    <p class="text-gray-600 text-xs mb-[7px]">${item.venue}</p>
+                                    <p class="text-gray-400 text-xs">${date_format(item.start_date)} - ${date_format(item.end_date)}</p>
                                     </div>
                                 </div>
                                 </a>

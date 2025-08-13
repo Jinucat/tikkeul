@@ -4,3 +4,5 @@
 .bash_profile
 .bash_logout
 .gitconfig
+.Xauthority
+.bash_history
