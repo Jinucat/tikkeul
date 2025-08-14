@@ -116,7 +116,7 @@
 
     function directory_replace(category, img_url) {
         const default_url = "https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/";
-        const directory = { 'CONCERT': 'concert/poster/', 'MUSICAL': 'musical/poster/', 'EXHIBITION': 'exhibit/poster/', 'SPORTS': 'sports/poster/', 'POPUPSTORE': 'popupstore/poster/' };
+        const directory = { 'CONCERT': 'concert/poster/', 'MUSICAL': 'musical/poster/', 'EXHIBITION': 'exhibit/poster/', 'SPORTS': 'sports/poster/', 'POPUPSTORE': 'popup/poster/' };
         
         const change_category = directory[category] || category;
         const final_directory = default_url+change_category+img_url;
