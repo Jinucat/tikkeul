@@ -12,7 +12,7 @@ FireFox 3.5+
 Safari 4.0+
 Chrome 4.0+
 
-또한 지속적인 기능 추가를 통해 편리하고 강력한 에디터로 거듭날 것입니다.
+또한 지속적인 기능 추가를 통해 편리하고 강력한 에디터로 거듭날 것입니다. 
 
 라이센스 : LGPL v2 
 홈페이지 : http://dev.naver.com/projects/smarteditor 
