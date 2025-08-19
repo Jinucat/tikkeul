@@ -475,13 +475,14 @@ li {
     cursor: pointer;
   }
   
-  .chatbot-body {
-    display: flex;
-    flex-direction: column;
-    padding: 10px;
-    overflow-y: auto;
-    background-color: #fafafa;
-  }
+
+.chatbot-body {
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  padding: 10px;
+  overflow-y: auto;
+}
   
   .message {
     display: inline-block; 
