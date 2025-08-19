@@ -8,6 +8,7 @@
     --brand-strong:#ff7700;
     --shadow:0 10px 40px rgba(255,136,26,.08),0 4px 16px rgba(0,0,0,.05);
     --radius:16px;
+    --footer-h: 66px;
   }
 
 *{box-sizing:border-box}

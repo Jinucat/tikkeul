@@ -10,7 +10,7 @@ from app.include.conn import get_db_connection
 kakao_bp = Blueprint('kakao_bp', __name__)
 
 CLIENT_ID = "***REMOVED***"
-REDIRECT_URI = "http://jinwoo.my:8088/api/social_login/kakao_callback"
+REDIRECT_URI = "http://origin.tikkeul.store/api/social_login/kakao_callback"
 
 @kakao_bp.route('/kakao_login')
 def kakao_login():

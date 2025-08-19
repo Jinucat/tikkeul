@@ -9,7 +9,7 @@
 <div class="content-area">
   <div class="performance-table-box">
     <h2 class="performance-table-title"><i class="fa fa-chart-line"></i> 통계</h2>
-    <h1>Grafana 대시보드 API 테스트</h1>
+    <h1>컨테이너 리소스 대시보드</h1>
 
     <div class="input-group">
       <button class="preset-btn" data-uid="9738645b-edfd-4a56-a9f5-eb421802e15c">프론트</button>
@@ -35,7 +35,7 @@
       <button id="btn">불러오기</button>
     </div>
 
-    <div id="charts" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(400px, 1fr)); gap:20px; margin-top:20px;"></div>
+    <div id="charts" class="charts-grid"></div>
   </div>
 </div>
 <div id="footer"></div>
@@ -45,6 +45,24 @@ $(function () {
   $('#header').load('/includes/header.html');
   $('#footer').load('/includes/footer.html');
 
+  Chart.defaults.font.family = "Pretendard, 'Apple SD Gothic Neo', Arial, sans-serif";
+  Chart.defaults.color = "#374151";
+
+  // 차트 영역 배경(흰색)으로 깔끔하게 – 필요 시 색 변경 가능
+  const ChartAreaBg = {
+    id: 'chartAreaBg',
+    beforeDraw(chart, args, opts) {
+      const {chartArea, ctx} = chart;
+      if (!chartArea) return;
+      ctx.save();
+      ctx.fillStyle = opts.color || '#ffffff';
+      ctx.fillRect(chartArea.left, chartArea.top,
+                   chartArea.right - chartArea.left,
+                   chartArea.bottom - chartArea.top);
+      ctx.restore();
+    }
+  };
+  Chart.register(ChartAreaBg);
   // 차트 보관소 & 자동 새로고침 타이머
   let chartsMap = {};
   let refreshTimer = null;
@@ -114,8 +132,8 @@ $(function () {
 
         $('#charts').append(`
           <div class="chart-card" style="text-align:center;">
-            <h3 style="margin:8px 0 10px;">${title}</h3>
-            <canvas id="${chartId}" width="420" height="220"></canvas>
+            <h3>${title}</h3>
+            <canvas id="${chartId}"></canvas>
           </div>
         `);
 
@@ -141,53 +159,73 @@ $(function () {
         const values = series.map(v => parseFloat(v[1]));
 
         const ctx = document.getElementById(chartId).getContext('2d');
-        const { min, max } = yPadding(values);
+const { min, max } = yPadding(values);
 
-        const color = 'rgba(75,192,192,1)';
-        const fillGrad = makeGradient(ctx, color);
+// 눈에 잘 띄는 컬러(스카이블루 톤)
+const LINE_COLOR = 'rgba(14,165,233,1)';   // tailwind sky-500 느낌
+const fillGrad = makeGradient(ctx, LINE_COLOR); // 기존 함수 재사용(투명 그라데이션)
 
-        const chart = new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels,
-            datasets: [{
-              label: title + (unit ? ` (${unit})` : ''),
-              data: values,
-              borderColor: color,
-              backgroundColor: fillGrad,
-              borderWidth: 2,
-              tension: 0.3,       // 곡선 살짝
-              pointRadius: 2,
-              fill: true,
-            }]
-          },
-          options: {
-            responsive: true,
-            animation: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: {
-              legend: { display: true, labels: { boxWidth: 12 } },
-              tooltip: {
-                callbacks: {
-                  // 툴팁 시간도 KST로 통일
-                  title: (items) => items[0]?.label || '',
-                  label: (item) => `${item.dataset.label}: ${item.formattedValue}`
-                }
-              }
-            },
-            scales: {
-              x: {
-                grid: { display: false },
-                ticks: { maxRotation: 0, autoSkip: true }
-              },
-              y: {
-                beginAtZero: false,
-                min, max,
-                ticks: { precision: 3 }
-              }
-            }
-          }
-        });
+const chart = new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels,
+    datasets: [{
+      label: title + (unit ? ` (${unit})` : ''),
+      data: values,
+      borderColor: LINE_COLOR,
+      backgroundColor: fillGrad,
+      borderWidth: 2.2,        // 라인 두께↑
+      tension: 0.25,           // 부드러운 곡선
+      pointRadius: 0,          // 포인트 비표시(지저분함 제거)
+      pointHoverRadius: 4,
+      fill: true
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,   // CSS 높이 제어
+    animation: false,
+    interaction: { mode: 'index', intersect: false },
+    layout: { padding: { top: 6, right: 6, bottom: 2, left: 2 } },
+    plugins: {
+      legend: { display: true, labels: { boxWidth: 10 } },
+      tooltip: {
+        callbacks: {
+          title: (items) => items[0]?.label || '',
+          label: (item) => `${item.dataset.label}: ${item.formattedValue}`
+        }
+      },
+      // 차트 “영역” 자체를 흰색으로 다시 칠해서 카드와 확실히 구분
+      chartAreaBg: { color: '#ffffff' }
+    },
+    scales: {
+      x: {
+        grid: {
+          display: true,
+          color: 'rgba(17,24,39,0.06)',  // 옅은 그리드
+          lineWidth: 1,
+          drawBorder: true,
+          borderColor: '#e5e7eb',       // 축 테두리(밖 경계선)
+          tickColor: '#e5e7eb'
+        },
+        ticks: { maxRotation: 0, autoSkip: true }
+      },
+      y: {
+        beginAtZero: false,
+        min, max,
+        grid: {
+          display: true,
+          color: 'rgba(17,24,39,0.06)',
+          lineWidth: 1,
+          drawBorder: true,
+          borderColor: '#e5e7eb',
+          tickColor: '#e5e7eb'
+        },
+        ticks: { precision: 3 }
+      }
+    }
+  }
+});
 
         chartsMap[chartId] = { chart, expr, rangeSec, step };
       });

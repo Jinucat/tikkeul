@@ -16,7 +16,7 @@ def naver_login():
     session['naver_state'] = state
 
     CLIENT_ID = "***REMOVED***"
-    REDIRECT_URI = "http://jinwoo.my:8088/api/social_login/naver_callback"  # 프록시 포함된 콜백 주소
+    REDIRECT_URI = "http://origin.tikkeul.store/api/social_login/naver_callback"  # 프록시 포함된 콜백 주소
 
     params = {
         'response_type': 'code',
@@ -42,7 +42,7 @@ def naver_callback():
 
         CLIENT_ID = "***REMOVED***"
         CLIENT_SECRET = "***REMOVED***"
-        REDIRECT_URI = "http://jinwoo.my:8088/api/social_login/naver_callback"
+        REDIRECT_URI = "http://origin.tikkeul.store/api/social_login/naver_callback"
 
         token_url = (
             "https://nid.naver.com/oauth2.0/token?"
