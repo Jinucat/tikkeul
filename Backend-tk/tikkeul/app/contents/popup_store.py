@@ -27,10 +27,9 @@ def popup_store():
                 FROM events
                 WHERE category = 'POPUPSTORE'
                 ORDER BY start_date ASC
-                LIMIT %s OFFSET %s
             """
             
-            cursor.execute(sql, (limit, offset))
+            cursor.execute(sql,)
             rows = cursor.fetchall()
 
         return jsonify({'result': 'ok', 'data': rows, 'total': total})

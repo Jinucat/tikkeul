@@ -2,7 +2,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
 <link rel="stylesheet" href="/css/dashboard.css" />
-<link rel='shortcut icon' href='http://jinwoo.my:8088/images/Tikkeul_icon.png'>
+<link rel='shortcut icon' href='https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/Tikkeul_icon.png'><link rel='icon' type='image/png' href='/images/Tikkeu' sizes=l_icon.png'48x48'><script type='text/javascript' src='/tkfile/jquery-3.4.1_min.js'></script>
 <link rel='icon' type='image/png' href='/images/Tikkeul_icon.png' sizes='48x48'>
 
 <div id="header"></div>
@@ -45,139 +45,182 @@ $(function () {
   $('#header').load('/includes/header.html');
   $('#footer').load('/includes/footer.html');
 
-  let chartsMap = {}; // 차트 객체 저장소
+  // 차트 보관소 & 자동 새로고침 타이머
+  let chartsMap = {};
+  let refreshTimer = null;
 
-  $('.preset-btn').click(function() {
+  // 프리셋 버튼
+  $('.preset-btn').on('click', function () {
     $('#uid').val($(this).data('uid'));
     fetchDashboard();
   });
+  $('#btn').on('click', fetchDashboard);
 
-  $("#btn").click(fetchDashboard);
+  // ---- 유틸 ----
+  const TZ = 'Asia/Seoul';
+  function fmtTimeSec(epochSec) {
+    return new Date(epochSec * 1000).toLocaleTimeString('ko-KR', {
+      hour12: false, timeZone: TZ
+    });
+  }
+  function yPadding(values) {
+    if (!values.length) return {min: 0, max: 1};
+    const vmin = Math.min(...values);
+    const vmax = Math.max(...values);
+    if (vmin === vmax) {
+      const pad = vmax === 0 ? 1 : Math.abs(vmax) * 0.1;
+      return { min: vmax - pad, max: vmax + pad };
+    }
+    const span = vmax - vmin;
+    const pad = span * 0.08;        // 시인성 높이기 위한 여백
+    return { min: vmin - pad, max: vmax + pad };
+  }
+  function makeGradient(ctx, color='rgba(75,192,192,1)') {
+    const g = ctx.createLinearGradient(0, 0, 0, 200);
+    g.addColorStop(0, color.replace(',1)', ',0.25)'));
+    g.addColorStop(1, color.replace(',1)', ',0.0)'));
+    return g;
+  }
+  function startAutoRefresh() {
+    if (refreshTimer) clearInterval(refreshTimer);
+    // step(초) 기반으로 갱신 간격 설정 (최소 5초)
+    const stepSec = parseInt($('#step').val(), 10) || 60;
+    const ms = Math.max(stepSec * 1000, 5000);
+    refreshTimer = setInterval(updateChartsData, ms);
+  }
 
-  // 30초마다 데이터만 갱신
-  setInterval(updateChartsData, 1000);
-
+  // ---- 대시보드/패널 로딩 ----
   function fetchDashboard() {
-    let uid = $("#uid").val().trim();
+    const uid = $('#uid').val().trim();
     if (!uid) return;
-  
-    let rangeSec = parseInt($("#time-range").val());
-    let step = $("#step").val();
-  
-    $("#charts").empty();
-    chartsMap = {}; // 기존 차트 초기화
-  
-    $.get(`/admin/grafana/dashboard/${uid}`).done(function(data) {
-      if (!data.dashboard || !data.dashboard.panels) return;
-  
-      data.dashboard.panels.forEach((panel, idx) => {
-        if (!panel.targets || !panel.targets[0]?.expr) return;
-  
-        let expr = panel.targets[0].expr;
-        let title = panel.title || `패널 ${idx+1}`;
-        let unit = (panel.fieldConfig?.defaults?.unit) || "";
-        let chartId = "chart_" + idx;
-  
-        $("#charts").append(`
+
+    const rangeSec = parseInt($('#time-range').val(), 10) || 300;
+    const step = $('#step').val();
+
+    $('#charts').empty();
+    chartsMap = {};
+
+    $.get(`/admin/grafana/dashboard/${uid}`).done(function (data) {
+      const panels = data?.dashboard?.panels || [];
+      if (!panels.length) return;
+
+      panels.forEach((panel, idx) => {
+        const expr = panel?.targets?.[0]?.expr;
+        if (!expr) return;
+
+        const title = panel.title || `패널 ${idx + 1}`;
+        const unit = panel?.fieldConfig?.defaults?.unit || '';
+        const chartId = `chart_${idx}`;
+
+        $('#charts').append(`
           <div class="chart-card" style="text-align:center;">
-            <h3 style="margin-bottom:10px;">${title}</h3>
-            <canvas id="${chartId}" width="400" height="200"></canvas>
+            <h3 style="margin:8px 0 10px;">${title}</h3>
+            <canvas id="${chartId}" width="420" height="220"></canvas>
           </div>
         `);
-  
-        // 마지막 2개만 pie로, 나머지는 line으로
-        let chartType = (idx >= data.dashboard.panels.length - 2) ? 'pie' : 'line';
-        createChart(chartId, expr, title, unit, rangeSec, step, chartType);
+
+        createLineChart(chartId, expr, title, unit, rangeSec, step);
       });
+
+      startAutoRefresh(); // 패널 로드 후 자동 새로고침 시작
     });
   }
-  
-  function createChart(chartId, expr, title, unit, rangeSec, step, chartType = 'line') {
-    let end = Math.floor(Date.now() / 1000);
-    let start = end - rangeSec;
-  
-    $.get('/admin/grafana/query_range', {
-      query: expr, start, end, step
-    }).done(function(res) {
-      if (res.status !== "success" || !res.data.result.length) return;
-  
-      let labels = res.data.result[0].values.map(v => new Date(v[0] * 1000).toLocaleTimeString());
-      let values = res.data.result[0].values.map(v => parseFloat(v[1]));
-  
-      let ctx = document.getElementById(chartId).getContext('2d');
-  
-      chartsMap[chartId] = {
-        chart: new Chart(ctx, {
-          type: chartType,
+
+  // ---- 라인 차트 생성 ----
+  function createLineChart(chartId, expr, title, unit, rangeSec, step) {
+    const end = Math.floor(Date.now() / 1000);
+    const start = end - rangeSec;
+
+    $.get('/admin/grafana/query_range', { query: expr, start, end, step })
+      .done(function (res) {
+        if (res.status !== 'success' || !res.data.result.length) return;
+
+        // (Prometheus result형) 첫 시리즈만 그린다
+        const series = res.data.result[0].values;
+        const labels = series.map(v => fmtTimeSec(v[0]));
+        const values = series.map(v => parseFloat(v[1]));
+
+        const ctx = document.getElementById(chartId).getContext('2d');
+        const { min, max } = yPadding(values);
+
+        const color = 'rgba(75,192,192,1)';
+        const fillGrad = makeGradient(ctx, color);
+
+        const chart = new Chart(ctx, {
+          type: 'line',
           data: {
-            labels: labels,
+            labels,
             datasets: [{
-              label: title + (unit ? ` (${unit})` : ""),
+              label: title + (unit ? ` (${unit})` : ''),
               data: values,
-              fill: false,
-              backgroundColor: chartType === 'pie'
-                ? ['#4bc0c0','#ff6384','#36a2eb','#ffcd56','#9966ff','#c9cbcf']
-                : undefined,
-              borderColor: chartType === 'line'
-                ? 'rgb(75, 192, 192)'
-                : undefined,
-              pointRadius: chartType === 'line' ? 3 : 0
+              borderColor: color,
+              backgroundColor: fillGrad,
+              borderWidth: 2,
+              tension: 0.3,       // 곡선 살짝
+              pointRadius: 2,
+              fill: true,
             }]
           },
-          options: chartType === 'line' ? {
+          options: {
             responsive: true,
+            animation: false,
             interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: true, labels: { boxWidth: 12 } },
+              tooltip: {
+                callbacks: {
+                  // 툴팁 시간도 KST로 통일
+                  title: (items) => items[0]?.label || '',
+                  label: (item) => `${item.dataset.label}: ${item.formattedValue}`
+                }
+              }
+            },
             scales: {
+              x: {
+                grid: { display: false },
+                ticks: { maxRotation: 0, autoSkip: true }
+              },
               y: {
                 beginAtZero: false,
-                min: Math.min(...values) * 0.98,
-                max: Math.max(...values) * 1.14
-              },
-              x: { ticks: { maxRotation: 45, minRotation: 45 } }
+                min, max,
+                ticks: { precision: 3 }
+              }
             }
-          } : {
-            responsive: false,
-            plugins: {
-              datalabels: {
-                color: '#fff',
-                font: { weight: 'bold', size: 14 },
-                formatter: (value) => Number(value).toFixed(2)  
-              },
-              legend: { position: 'bottom' }
-            }
-          },
-          plugins: chartType === 'pie' ? [ChartDataLabels] : []
-        }),
-        expr, rangeSec, step
-      };
-    });
+          }
+        });
+
+        chartsMap[chartId] = { chart, expr, rangeSec, step };
+      });
   }
-  
+
+  // ---- 데이터만 갱신 ----
   function updateChartsData() {
     Object.keys(chartsMap).forEach(chartId => {
-      let { chart, expr, rangeSec, step, yMin, yMax } = chartsMap[chartId];
-      let end = Math.floor(Date.now() / 1000);
-      let start = end - rangeSec;
-  
-      $.get('/admin/grafana/query_range', {
-        query: expr, start, end, step
-      }).done(function(res) {
-        if (res.status !== "success" || !res.data.result.length) return;
-  
-        let labels = res.data.result[0].values.map(v => new Date(v[0] * 1000).toLocaleTimeString());
-        let values = res.data.result[0].values.map(v => parseFloat(v[1]));
-  
-        chart.data.labels = labels;
-        chart.data.datasets[0].data = values;
-  
-        if (chart.options.scales?.y) {
-          chart.options.scales.y.min = yMin;
-          chart.options.scales.y.max = yMax;
-        }
-  
-        chart.update('none');
-      });
+      const { chart, expr, rangeSec, step } = chartsMap[chartId];
+      const end = Math.floor(Date.now() / 1000);
+      const start = end - rangeSec;
+
+      $.get('/admin/grafana/query_range', { query: expr, start, end, step })
+        .done(function (res) {
+          if (res.status !== 'success' || !res.data.result.length) return;
+
+          const series = res.data.result[0].values;
+          const labels = series.map(v => fmtTimeSec(v[0]));
+          const values = series.map(v => parseFloat(v[1]));
+          const { min, max } = yPadding(values);
+
+          chart.data.labels = labels;
+          chart.data.datasets[0].data = values;
+
+          if (chart.options.scales?.y) {
+            chart.options.scales.y.min = min;
+            chart.options.scales.y.max = max;
+          }
+
+          chart.update('none');
+        });
     });
   }
 });
 </script>
+    

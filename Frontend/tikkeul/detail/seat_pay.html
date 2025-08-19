@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <title>티켓 선택</title>
   <!-- Pretendard CDN -->
-<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.8/dist/web/static/pretendard.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.8/dist/web/static/pretendard.css" rel="stylesheet">
   <link rel="stylesheet" href="/css/seat_pay_style.css">
+  <link rel='shortcut icon' href='https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/Tikkeul_icon.png'><link rel='icon' type='image/png' href='/images/Tikkeu' sizes=l_icon.png'48x48'><script type='text/javascript' src='/tkfile/jquery-3.4.1_min.js'></script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
   <style>
@@ -42,7 +43,7 @@
     </div>
 
     <div class="box-info">
-      <label><input type="checkbox"> 예매수수료 면제 혜택 대상자임에 동의합니다</label>
+      <label><input type="checkbox" id="charge_chk"> 예매수수료 면제 혜택 대상자임에 동의합니다</label>
     </div>
 
     <div class="ticket-selection">
@@ -75,6 +76,7 @@ $(document).ready(function () {
     const date = urlParams.get('date'); 
 
     let isNextClicked = false;  // 다음 단계 클릭 플래그
+    let maxCount = 0;           // AJAX 응답에서 받은 좌석 수 저장
 
     // 예매한 좌석 수 조회
     $.ajax({
@@ -84,7 +86,7 @@ $(document).ready(function () {
         data: JSON.stringify({ event_id: eventId, date: date }),
         success: function (res) {
             if (res.result === 'ok') {
-                const maxCount = res.selected_seats;
+                maxCount = res.selected_seats;  // ★ 여기서 값 저장
                 const prices = res.prices;
 
                 // 가격 테이블 반영
@@ -116,8 +118,7 @@ $(document).ready(function () {
 
                     if (totalSelected > maxCount) {
                         alert(`최대 ${maxCount}매까지 선택 가능합니다.`);
-                        // 방금 선택한 select를 0으로 초기화
-                        $(this).val(0);
+                        $(this).val(0); // 방금 선택한 select를 0으로 초기화
                         totalSelected = 0;
                         $('.ticket-count').each(function () {
                             totalSelected += parseInt($(this).val(), 10);
@@ -143,16 +144,32 @@ $(document).ready(function () {
     }
 
     $('.btn-next').on('click', function () {
-        isNextClicked = true;  // 다음 단계 이동 플래그 설정
+        if (!$("#charge_chk").is(":checked")) {
+            alert("예매수수료 면제 혜택 대상자 동의가 필요합니다.");
+            return false;
+        }
+
+        let totalSelected = 0;
         const selections = [];
+
         $('.ticket-table tbody tr').each(function () {
             const title = $(this).find('td').eq(0).text();
             const price = parseInt($(this).find('td').eq(1).text().replace(/[^0-9]/g, ''));
             const quantity = parseInt($(this).find('select').val(), 10);
             if (quantity > 0) {
                 selections.push({ title, price, quantity });
+                totalSelected += quantity;
             }
         });
+
+        // ★ 좌석 수와 티켓 매수 일치 검사 (AJAX에서 받은 maxCount 사용) ★
+        if (totalSelected !== maxCount) {
+            alert(`선택한 좌석 수(${maxCount}매)와 티켓 선택 수(${totalSelected}매)가 일치하지 않습니다.`);
+            return false;
+        }
+
+        isNextClicked = true;
+
         // 서버 세션에 저장 요청
         $.ajax({
             type: 'POST',

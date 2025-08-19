@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-<link rel='shortcut icon' href='/images/Tikkeul_icon.png'><link rel='icon' type='image/png' href='/images/Tikkeul_icon.png' sizes='48x48'><script type='text/javascript' src='//tkfile.yes24.com/New/Js/jquery-3.4.1_min.js'></script><!-- Google Tag Manager --><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PVHFWWM');</script><!-- End Google Tag Manager -->
+  <link rel='shortcut icon' href='https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/Tikkeul_icon.png'><link rel='icon' type='image/png' href='/images/Tikkeu' sizes=l_icon.png'48x48'><script type='text/javascript' src='/tkfile/jquery-3.4.1_min.js'></script>
 <title>Tikkeul 예매 | 콘서트 티켓 예매</title>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <div id="header"></div>
@@ -142,9 +142,9 @@ $(function () {
         
                 const priceText = res.data.prices
                     .map(function (p) {
-                        return p.price_title + ' ' + p.price.toLocaleString() + '원';
+                        return '- ' + p.price_title + ' ' + p.price.toLocaleString() + '원';
                     })
-                    .join(' / ');
+                    .join('<br>');
                 $("#concert_price").html(priceText);
             } else {
                 alert(res.message || '조회중 오류가 발생했습니다.');

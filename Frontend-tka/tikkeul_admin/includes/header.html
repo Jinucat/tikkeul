@@ -38,7 +38,7 @@ function GetCookie (name){
     <meta charset="UTF-8">
     <title>[관리자] Tikkeul Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/index_style.css" />
+    <link rel="stylesheet" href="/css/main_style.css" />
     <script type="text/javascript" language="javascript" src="https://cdn.jsdelivr.net/bxslider/4.2.12/jquery.bxslider.min.js"></script>
     <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
@@ -49,30 +49,68 @@ function GetCookie (name){
           <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/logo.png" alt="Logo" style="height:100px; vertical-align:middle; margin-right:10px;">
           <span class="admin-label">관리자</span>
         </div>
-        <button class="logout-btn"><i class="fa fa-sign-out"></i> 로그아웃</button>
+        <span id="admin_name"></span><button class="logout-btn" id="logout"><i class="fa fa-sign-out"></i>로그아웃</button>
       </div>
     </div>
     <nav class="side-menu">
-      <a href="/"><i class="fa fa-gauge"></i>대시보드</a>
+      <a href="/includes/main.html"><i class="fa fa-gauge"></i>대시보드</a>
       <a href="/adm_contents/adm_contents_list.html"><i class="fa fa-ticket"></i>공연 관리</a>
       <a href="/adm_member/adm_member_list.html"><i class="fa fa-users"></i>회원 관리</a>
       <a href="/adm_notice/adm_notice_list.html" id="adm_notice"><i class="fa fa-bullhorn"></i>공지 관리</a>
       <a href="/adm_dashboard/adm_dashboard.html"><i class="fa fa-chart-line"></i>통계</a>
     </nav>
 <script>
+function doLogout(noticeMsg) {
+  // 공통 로그아웃 함수
+  return $.ajax({
+    url: "/admin/member/logout_proc",
+    type: "GET",            // 서버가 POST만 허용한다면 "POST"로 바꾸세요.
+    dataType: "json"
+  }).always(function(resOrXhr) {
+    // 서버 응답 메시지 우선, 없으면 전달받은 안내문 사용
+    let msg;
+    try { msg = (resOrXhr && resOrXhr.message) ? resOrXhr.message : noticeMsg; } catch(_) { msg = noticeMsg; }
+    if (msg) alert(msg);
+    location.href = "/";    // 어떤 경우든 홈으로
+  });
+}
+
 $(document).ready(function () {
   const currentPath = window.location.pathname;
-
   let selectedSet = false;
 
+  // 사용자 정보 확인
+  $.ajax({
+    url: "/admin/member/user_info",
+    type: "GET",
+    dataType: "json",
+    success: function(res) {
+      if (res.result === "ok") {
+        if (res.level !== "admin") {
+          doLogout("허용된 관리자만 접근가능합니다.");
+          return;
+        } else {
+            $("#admin_name").text(res.name);
+        }
+      } else {
+        // 세션 없음/오류 → 로그아웃 시도(세션 정리) 후 리다이렉트
+        doLogout(res.message || "세션이 유효하지 않습니다.");
+        return;
+      }
+    },
+    error: function(xhr) {
+      console.error("Ajax Error:", xhr.responseText);
+      // 서버 오류 시에도 안전하게 로그아웃 시도
+      doLogout("서버 오류: 다시 로그인해 주세요.");
+    }
+  });
+
+  // 사이드 메뉴 선택 처리 (기존 로직 유지)
   $('.side-menu a').each(function () {
     let href = $(this).attr('href');
     if (!href || href === "#" || href.startsWith("javascript:")) return;
 
-    try {
-      href = new URL(href, window.location.origin).pathname;
-    } catch (e) {
-    }
+    try { href = new URL(href, window.location.origin).pathname; } catch (e) {}
 
     const currentDir = currentPath.substring(0, currentPath.lastIndexOf('/') + 1);
     const hrefDir = href.substring(0, href.lastIndexOf('/') + 1);
@@ -83,17 +121,19 @@ $(document).ready(function () {
       selectedSet = true;
       return false;
     }
-
     if (!selectedSet && currentDir === hrefDir) {
       $('.side-menu a').removeClass('selected');
       $(this).addClass('selected');
       selectedSet = true;
     }
   });
-});
 
-$("#logo_click").on("click", function() {
-    location.href = "/";
+  $("#logo_click").on("click", function() {
+    location.href = "/includes/main.html";
+  });
+
+  $("#logout").on("click", function() {
+    doLogout();
+  });
 });
-      
 </script>

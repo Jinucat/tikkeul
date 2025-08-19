@@ -105,6 +105,7 @@ body {
     text-align: left;
     padding: 8px 7px 8px 0;
     line-height: 1.6;
+    vertical-align: top; 
   }
   .concert-info-table th {
     width: 100px;
@@ -408,7 +409,15 @@ body {
   .concert-title {
     font-size: 32px;
     font-weight: bold;
-    margin-bottom: 4px;
+    line-height: 1.35;
+    margin: 0 0 4px 0;
+  
+    /* ← 핵심: 오른쪽에 달력(320) + 간격(36) 만큼 비워서 줄바꿈 유도 */
+    max-width: calc(100% - (320px + 36px));
+  
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
   
   .concert-subtitle {
