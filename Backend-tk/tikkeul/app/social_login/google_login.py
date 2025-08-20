@@ -16,7 +16,7 @@ def google_login():
     session['google_state'] = state
 
     CLIENT_ID = "***REMOVED***"
-    REDIRECT_URI = "http://origin.tikkeul.store/api/social_login/google_callback"
+    REDIRECT_URI = "***REMOVED***"
 
     params = {
         "response_type": "code",
@@ -46,7 +46,7 @@ def google_callback():
 
         CLIENT_ID = "***REMOVED***"
         CLIENT_SECRET = "***REMOVED***"
-        REDIRECT_URI = "http://origin.tikkeul.store/api/social_login/google_callback"
+        REDIRECT_URI = "***REMOVED***"
 
         token_data = {
             'code': code,
