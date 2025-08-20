@@ -1,4 +1,3 @@
-# app/member/cancel_seats.py
 from flask import Blueprint, jsonify, request
 from app.include.conn import get_db_connection
 import logging, traceback
@@ -9,10 +8,7 @@ cancel_seats_bp = Blueprint('cancel_seats_bp', __name__)
 SEAT_DELIM = "|:|"
 PRICE_TITLES_ORDER = ["일반(정가)", "학생 할인", "초등학생 이하"]  # seat_select 순서 가정
 
-# 🔧 좌석 해제 시 user_id 를 무엇으로 비울지 설정
-# - seats.user_id 가 NOT NULL 이라면 빈 문자열('') 같은 non-null 값으로!
-# - user_id 를 건드리지 않으려면 None 으로 두세요(= is_reserved 만 0으로).
-CLEAR_USER_ID_TO = None   # 예: '' 또는 'unassigned' / 건드리지 않으려면 None
+CLEAR_USER_ID_TO = None
 
 def _err(msg, status=400, **extra):
     p = {"result": "error", "message": msg}
@@ -78,14 +74,12 @@ def cancel_seats():
     except Exception:
         return _err('seat_ids는 숫자 또는 숫자 문자열이어야 합니다.')
 
-    # 중복 제거(순서 보존)
     seat_ids_req = list(dict.fromkeys(seat_ids_req))
 
     conn = None
     try:
         conn = get_db_connection()
         with conn.cursor() as cur:
-            # 1) 주문 잠금
             cur.execute("""
                 SELECT order_id, order_code, user_idx, event_id, seat_id, seat_select, status
                 FROM orders
@@ -100,39 +94,49 @@ def cancel_seats():
             if not original_seat_list:
                 return _err('취소할 좌석이 없습니다.')
 
-            # 소유권 검증
             original_set = set(original_seat_list)
             req_set = set(seat_ids_req)
             invalid = sorted(req_set - original_set)
             if invalid:
                 return _err('요청한 좌석 중 주문에 포함되지 않은 항목이 있습니다.', invalid_seat_ids=invalid)
 
-            # 2) 좌석 분리(취소 / 잔여)
             cancel_list = [sid for sid in original_seat_list if sid in req_set]
             remain_list  = [sid for sid in original_seat_list if sid not in req_set]
 
             if len(cancel_list) == 0:
                 return _err('유효한 취소 좌석이 없습니다.')
 
-            # 3) seat_select 기반 좌석-카테고리 매핑
             select_counts = _parse_select_counts(o.get('seat_select'))
             seatid_to_title = _distribute_titles_to_seats(original_seat_list, select_counts)
 
-            # 취소/잔여 카운트 계산
             cancel_counts = _count_by_title(cancel_list, seatid_to_title)
             remain_counts = _count_by_title(remain_list, seatid_to_title)
 
-            # 4) 좌석 해제 (NOT NULL 대응)
+            cur.execute("""
+                SELECT price_title, price
+                FROM events_price
+                WHERE event_id=%s
+            """, (o['event_id'],))
+            price_map = {r['price_title']: int(r['price']) for r in (cur.fetchall() or [])}
+            unit_a = price_map.get('일반(정가)', 0)
+            unit_b = price_map.get('학생 할인', 0)
+            unit_c = price_map.get('초등학생 이하', 0)
+
+            # ★ 이번에 취소되는 금액 합계
+            cancel_amount = (
+                cancel_counts[0] * unit_a +
+                cancel_counts[1] * unit_b +
+                cancel_counts[2] * unit_c
+            )
+
             ph = ",".join(["%s"] * len(cancel_list))
             if CLEAR_USER_ID_TO is None:
-                # user_id 유지, 예약만 해제
                 cur.execute(f"""
                     UPDATE seats
                     SET is_reserved=0
                     WHERE seat_id IN ({ph})
                 """, tuple(int(s) for s in cancel_list))
             else:
-                # user_id 를 non-null 값으로 초기화
                 params = tuple([CLEAR_USER_ID_TO] + [int(s) for s in cancel_list])
                 cur.execute(f"""
                     UPDATE seats
@@ -140,19 +144,28 @@ def cancel_seats():
                     WHERE seat_id IN ({ph})
                 """, params)
 
-            # 5) 주문 처리
             if len(remain_list) == 0:
-                # 전체 취소: 기존 주문만 CANCELLED
                 cur.execute("""
                     UPDATE orders
                     SET status='CANCELLED'
                     WHERE order_id=%s
                 """, (order_id,))
+                
+                cur.execute("""
+                    UPDATE payments p
+                    JOIN (
+                        SELECT payment_id
+                        FROM payments
+                        WHERE order_id=%s
+                        ORDER BY payment_id DESC
+                        LIMIT 1
+                    ) t ON p.payment_id = t.payment_id
+                    SET p.amount = 0
+                """, (order_id,))
+                
                 new_cancel_order_id = None
                 new_status = 'CANCELLED'
             else:
-                # 부분 취소
-                # 5-1) 기존 주문은 잔여 좌석/매수로 업데이트
                 cur.execute("""
                     UPDATE orders
                     SET seat_id=%s,
@@ -162,13 +175,25 @@ def cancel_seats():
                       SEAT_DELIM.join(str(x) for x in remain_counts),
                       order_id))
 
-                # 5-2) 취소분만 담긴 새 주문(취소 기록용) 생성
                 cur.execute("""
                     INSERT INTO orders (order_code, user_idx, event_id, seat_id, seat_select, status, reserved_at)
                     VALUES (%s, %s, %s, %s, %s, 'PARTIAL_CANCELLED', NOW())
                 """, (o['order_code'], o['user_idx'], o['event_id'],
                       SEAT_DELIM.join(cancel_list),
                       SEAT_DELIM.join(str(x) for x in cancel_counts)))
+                
+                cur.execute("""
+                    UPDATE payments p
+                    JOIN (
+                        SELECT payment_id
+                        FROM payments
+                        WHERE order_id=%s
+                        ORDER BY payment_id DESC
+                        LIMIT 1
+                    ) t ON p.payment_id = t.payment_id
+                    SET p.amount = GREATEST(0, COALESCE(p.amount,0) - %s)
+                """, (order_id, cancel_amount))
+                
                 new_cancel_order_id = cur.lastrowid
                 new_status = 'PARTIAL_CANCELLED'
 

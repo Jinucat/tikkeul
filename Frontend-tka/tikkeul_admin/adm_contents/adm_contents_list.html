@@ -62,6 +62,8 @@ function get_category(category) {
             return { text: '콘서트' };
         case 'EXHIBITION':
             return { text: '전시' };
+        case 'MUSICAL':
+            return { text: '뮤지컬' };
         default:
             return { text: '알 수 없음' };
     }
@@ -181,7 +183,7 @@ function renderPagination(currentPage, totalPages) {
     for (let i = 1; i <= totalPages; i++) {
         const btn = $(`<button class='page-btn'>${i}</button>`);
         if (i === currentPage) {
-            btn.css({ fontWeight: 'bold', color: 'blue' });
+            btn.css({ fontWeight: 'bold', color: 'orange' });
         }
         btn.on('click', () => loadNotices(i));
         pagination.append(btn);

@@ -15,7 +15,7 @@ def login_proc():
     try:
         conn = get_db_connection()
         with conn.cursor() as cursor:
-            sql = "SELECT id, password, name, email, phone FROM users WHERE id = %s"
+            sql = "SELECT id, level, password, name, email, phone FROM users WHERE id = %s"
             cursor.execute(sql, (id,))
             user = cursor.fetchone()
 
@@ -24,6 +24,7 @@ def login_proc():
             session['name'] = user['name']
             session['email'] = user['email']
             session['phone'] = user['phone']
+            session['level'] = user['level']
             
             return jsonify({'result': 'ok', 'message': '로그인 성공', 'redirect_url': '/index.html'})
         else:

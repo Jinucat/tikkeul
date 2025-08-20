@@ -32,7 +32,7 @@
                     <!-- 예매정보 -->
                     <h3 class="section-title">예매정보</h3>
                     <table class="info-table">
-                        <tr><th>예매번호</th><td id="payment_code"></td></tr>
+                        <tr><th>취소번호</th><td id="order_code"></td></tr>
                         <tr><th>티켓명</th><td id="event_title"></td></tr>
                         <tr><th>관람일시</th><td id="event_date"></td></tr>
                         <tr><th>장소</th><td id="event_venue"></td></tr>
@@ -66,22 +66,25 @@ $('#mypage_menu').load('/includes/mypage_menu.html');
 $('#footer').load('/includes/footer.html');
 
 const urlParams = new URLSearchParams(window.location.search);
-const payment_id = urlParams.get('payment_id'); 
+const order_id = urlParams.get('order_id'); 
 const dayMap = { Sun: '일', Mon: '월', Tue: '화', Wed: '수', Thu: '목', Fri: '금', Sat: '토' };
 
 $.ajax({
   type: 'GET',
   url: '/api/member/booking',
-  data: {'payment_id': payment_id } ,
+  data: {'order_id': order_id } ,
   success: function (res) {
     if (res.result === 'ok') {
         const bookings = res.bookings[0];
-        $("#payment_code").text(bookings.payment.payment_code);
+        console.log(res.bookings);
+        const method = res.bookings.find(b => b.payment?.method)?.payment.method || '결제수단 미확인';
+
+        $("#order_code").text(bookings.order_code);
         $("#event_title").text(bookings.event_title);
         $("#event_date").text(convertDayToKorean(bookings.event_date));
         $("#event_venue").text(bookings.event_venue);
-        $("#total-amount").text(bookings.payment.amount.toLocaleString()+"원");
-        $("#method").text(bookings.payment.method);
+        $("#total-amount").text(bookings.cancle_amount.toLocaleString()+"원");
+        $("#method").text(method);
     }
   },
   error: function () {

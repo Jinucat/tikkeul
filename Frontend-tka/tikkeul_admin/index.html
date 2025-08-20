@@ -4,7 +4,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=1280, user-scalable=no">
 <title>Tikkeul | 관리자 로그인</title>
 <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.8/dist/web/static/pretendard.css" rel="stylesheet">
 <link rel="stylesheet" href="/css/index_style.css">
@@ -20,7 +20,7 @@
 
       <p id="formError" class="form-error" role="alert" aria-live="polite" hidden></p>
 
-      <form class="form" method="POST" action="/admin/login" autocomplete="off" novalidate>
+      <div class="form">
         <label class="field">
           <span class="label">아이디</span>
           <span class="input-wrap">
@@ -28,7 +28,7 @@
               <circle cx="12" cy="8.5" r="3.5" stroke="var(--brand)" stroke-width="1.6"/>
               <path d="M4 19.2c1.9-3.1 5-5.2 8-5.2s6.1 2.1 8 5.2" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
-            <input type="text" name="id" id="id"  placeholder="아이디를 입력하세요" required autocomplete="off" />
+            <input type="text" name="id" id="id"  placeholder="아이디를 입력하세요" />
           </span>
         </label>
 
@@ -43,7 +43,7 @@
           </span>
         </label>
         <button type="button" class="btn" id="admin_login_proc">로그인</button>
-      </form>
+      </div>
 
       <div class="notice" role="note">
         <svg class="nicon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -61,6 +61,14 @@
   </main>
 
 <script>
+$('#id, #password').on('keydown', function(e){
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        $('#admin_login_proc').click();
+    }
+});
+
+
 $("#admin_login_proc").on("click", function(e) {
     if (!$("#id").val()) {
         alert("아이디를 입력하세요.");
@@ -83,10 +91,10 @@ $("#admin_login_proc").on("click", function(e) {
         },
         success: function(res) {
             if (res.result === "ok") {
-            alert(res.message);
-            location.href = res.redirect_url;
+                alert(res.message);
+                location.href = res.redirect_url;
             } else {
-            alert(res.message || "처리 중 오류가 발생했습니다.");
+                alert(res.message || "처리 중 오류가 발생했습니다.");
             }
         },
         error: function(xhr) {

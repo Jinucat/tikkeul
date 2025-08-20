@@ -17,7 +17,6 @@ def _parse_seat_ids(seat_str: str):
     return [int(x) for x in s.split(SEAT_DELIM) if x] if s else []
 
 def _parse_seat_select(sel_str: str):
-    """orders.seat_select -> [일반, 학생, 초등] (부족하면 0으로 패딩)"""
     parts = (sel_str or "").split(SEAT_DELIM)
     out = []
     for i in range(3):
@@ -30,6 +29,7 @@ def _parse_seat_select(sel_str: str):
 @booking_bp.route("/booking", methods=["GET"])
 def get_booking():
     payment_id = request.args.get("payment_id")
+    order_id   = request.args.get("order_id")
 
     # ===== 목록 =====
     if not payment_id:
@@ -47,23 +47,56 @@ def get_booking():
                     return jsonify({"result": "error", "message": "사용자를 찾을 수 없습니다."}), 400
                 user_idx = u["idx"]
 
-                cur.execute("""
+                where_extra = " AND o.order_id = %s" if order_id else ""
+                params = (user_idx,) + ((order_id,) if order_id else ())
+                
+                cur.execute(f"""
                     SELECT
                         pm.payment_id, pm.payment_code, pm.amount, pm.method,
                         pm.status AS payment_status, pm.paid_at,
-                        o.order_id, o.order_code, o.seat_id, o.status AS order_status,o.reserved_at,
+                        o.order_id, o.order_code, o.seat_id, o.seat_select,
+                        o.status AS order_status, o.reserved_at,
+                        o.event_id,
                         e.title AS event_title, e.venue AS event_venue, e.start_date AS event_date
                     FROM orders o
                     JOIN events e ON e.event_id = o.event_id
                     LEFT JOIN payments pm ON pm.order_id = o.order_id
-                    WHERE o.user_idx = %s
+                    WHERE o.user_idx = %s{where_extra}
                     ORDER BY o.reserved_at DESC, pm.payment_id DESC
-                """, (user_idx,))
+                """, params)
                 rows = cur.fetchall() or []
+
+                price_cache = {}
+
+                def get_price_map(event_id: int):
+                    if event_id in price_cache:
+                        return price_cache[event_id]
+                    cur.execute("""
+                        SELECT price_title, price
+                        FROM events_price
+                        WHERE event_id=%s
+                    """, (event_id,))
+                    m = {'일반(정가)': 0, '학생 할인': 0, '초등학생 이하': 0}
+                    for rp in (cur.fetchall() or []):
+                        try:
+                            m[rp["price_title"]] = int(rp["price"])
+                        except Exception:
+                            m[rp["price_title"]] = 0
+                    price_cache[event_id] = m
+                    return m
 
                 bookings = []
                 for r in rows:
-                    seat_ids = _parse_seat_ids(r.get("seat_id"))
+                    seat_ids   = _parse_seat_ids(r.get("seat_id"))
+                    sel_counts = _parse_seat_select(r.get("seat_select"))
+                    prices     = get_price_map(r["event_id"])
+
+                    cancle_amount = (
+                        sel_counts[0] * prices['일반(정가)'] +
+                        sel_counts[1] * prices['학생 할인'] +
+                        sel_counts[2] * prices['초등학생 이하']
+                    )
+
                     bookings.append({
                         "order_id": r["order_id"],
                         "order_code": r["order_code"],
@@ -71,8 +104,9 @@ def get_booking():
                         "event_title": r["event_title"],
                         "event_date": _fmt(r["event_date"]),
                         "event_venue": r["event_venue"],
-                        "seat_ids": seat_ids,  # 매수 = 길이
+                        "seat_ids": seat_ids,
                         "order_status": r["order_status"],
+                        "cancle_amount": cancle_amount,
                         "payment_status": r["payment_status"],
                         "payment": {
                             "payment_id": r["payment_id"],
@@ -82,6 +116,7 @@ def get_booking():
                             "paid_at": _fmt(r["paid_at"]) if r["paid_at"] else None
                         },
                     })
+
             return jsonify({"result": "ok", "bookings": bookings})
 
         except Exception:

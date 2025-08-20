@@ -37,10 +37,9 @@
 $(document).ready(function () {
     const currentPath = window.location.pathname;
     $('.sidebar-menu li').removeClass('active');
-
     if (currentPath === '/member') {
         $('#mypage').addClass('active');
-    } else if (currentPath === '/member/mypage_booking.html') {
+    } else if (currentPath === '/member/mypage_booking.html' || currentPath === '/detail/cancel_check.html' || currentPath === '/detail/booking_status.html' ) {
         $('#mypage').addClass('active');
     } else if (currentPath === '/member/myinfo.html') {
         $('#myinfo').addClass('active');

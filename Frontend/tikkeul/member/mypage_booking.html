@@ -183,13 +183,11 @@ $(function () {
           const paymentId   = (b.payment || {}).payment_id;
           const paymentCode = (b.payment || {}).payment_code || '-';
           const statusText  = (b.order_status === 'PARTIAL_CANCELLED') ? '부분취소' : '전체취소';
-          const link = paymentId
-            ? `/detail/cancel_check.html?payment_id=${paymentId}`
-            : `/detail/cancel_check.html?order_id=${b.order_id}`;
+          const link = `/detail/cancel_check.html?order_id=${b.order_id}`;
 
           const rowHtml = `
             <tr>
-              <td><b>${b.order_code}</b></td>
+              <td><a href="${link}" class="booking-link">${b.order_code}</a></td>
               <td style="text-align:left; line-height:1.5;"><div style="font-weight:bold;">${b.event_title || ''}</div></td>
               <td>${b.event_date || ''}</td>
               <td>${(b.seat_ids || []).length}장</td>
