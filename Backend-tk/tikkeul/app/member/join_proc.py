@@ -71,7 +71,7 @@ def join_proc():
             session['level'] = level
             session['phone'] = phone
 
-            return jsonify({'result': 'ok', 'message': '정보가 수정되었습니다.', 'redirect_url': 'mypage.html'})
+            return jsonify({'result': 'ok', 'message': '정보가 수정되었습니다.', 'redirect_url': 'myinfo.html'})
 
         except Exception as e:
             return jsonify({'result': 'error', 'message': f'DB 오류: {str(e)}'})
