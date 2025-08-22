@@ -34,10 +34,10 @@
       <!-- 카테고리 탭 -->
       <div class="notice-tab-bar">
         <button class="tab-btn active" data-category="전체">전체</button>
-        <button class="tab-btn" data-category="자주하는 질문">자주하는 질문</button>
-        <button class="tab-btn" data-category="1:1 문의">1:1 문의</button>
-        <button class="tab-btn" data-category="변경/취소">변경/취소</button>
-        <button class="tab-btn" data-category="기타">기타</button>
+        <button class="tab-btn not_ready" data-category="자주하는 질문">자주하는 질문</button>
+        <button class="tab-btn not_ready" data-category="1:1 문의">1:1 문의</button>
+        <button class="tab-btn not_ready" data-category="변경/취소">변경/취소</button>
+        <button class="tab-btn not_ready" data-category="기타">기타</button>
       </div>
 
       <!-- 공지사항 테이블 -->
@@ -119,12 +119,14 @@
     });
 
     // 탭 클릭 이벤트
+    /*
     $('.tab-btn').on("click", function () {
       $('.tab-btn').removeClass("active");
       $(this).addClass("active");
       const category = $(this).data("category");
       renderNoticeList(category);
     });
+    */
   });
 
   // 페이지네이션
@@ -165,22 +167,23 @@
   function renderNoticeList(category = "전체") {
     const tbody = $(".notice-table tbody");
     tbody.empty();
-
+    
     const filtered = category === "전체"
       ? fullNoticeList
       : fullNoticeList.filter(item => item.category === category);
-
     const start = (currentPage - 1) * ITEMS_PER_PAGE;
     const end = start + ITEMS_PER_PAGE;
     const paginated = filtered.slice(start, end);
-
     if (paginated.length === 0) {
       tbody.append(`<tr><td colspan="4" style="color:#888; text-align:center;">등록된 공지사항이 없습니다.</td></tr>`);
     } else {
       paginated.forEach((item, index) => {
+        const isTop = Number(item.is_top) === 1;
+        const list_index = isTop ? '공지' : (filtered.length - (start + index));
+
         const row = `
           <tr>
-            <td>${filtered.length - (start + index)}</td>
+            <td>${list_index}</td>
             <td class='subject'><a href='/notice/notice_view.html?id=${item.idx}'>${item.title}</a></td>
             <td>${item.w_name}</td>
             <td>${date_format(item.reg_date)}</td>
@@ -192,6 +195,10 @@
     renderPagination(filtered.length, currentPage);
   }
 
+  $(".not_ready").on("click", function() {
+    alert("준비중입니다.");
+    return false;
+  });
   </script>
 </body>
 </html>

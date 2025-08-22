@@ -10,7 +10,7 @@ def notice_list():
         conn = get_db_connection()
         with conn.cursor() as cursor:
             sql = """
-                SELECT idx, title, w_name, reg_date
+                SELECT idx, title, is_top, w_name, reg_date
                 FROM board
                 ORDER BY is_top DESC, idx DESC
                 LIMIT 30

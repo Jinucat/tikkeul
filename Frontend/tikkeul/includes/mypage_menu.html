@@ -10,25 +10,25 @@
           <nav class="sidebar-menu">
             <ul>
               <li class="menu-title">예매관리</li>
-              <li class="menu-item active" id="mypage"><a href="#">예매확인/취소</a></li>
-              <li class="menu-item"><a href="#">결제 수단 관리</a></li>
+              <li class="menu-item active" id="mypage"><a href="javascript:void(0);">예매확인/취소</a></li>
+              <li class="menu-item"><a href="javascript:void(0);" class="not_ready">결제 수단 관리</a></li>
               <div class="menu-divider"></div>
           
               <li class="menu-title">혜택</li>
-              <li class="menu-item"><a href="#">Tikkeul 포인트</a></li>
-              <li class="menu-item"><a href="#">쿠폰/상품권</a></li>
+              <li class="menu-item"><a href="javascript:void(0);" class="not_ready">Tikkeul 포인트</a></li>
+              <li class="menu-item"><a href="javascript:void(0);" class="not_ready">쿠폰/상품권</a></li>
               <div class="menu-divider"></div>
           
               <li class="menu-title">활동관리</li>
-              <li class="menu-item"><a href="#">참여 이벤트</a></li>
-              <li class="menu-item"><a href="#">팬클럽/멤버십 내역</a></li>
-              <li class="menu-item"><a href="#">취소표 대기 신청 내역</a></li>
+              <li class="menu-item"><a href="javascript:void(0);" class="not_ready">참여 이벤트</a></li>
+              <li class="menu-item"><a href="javascript:void(0);" class="not_ready">팬클럽/멤버십 내역</a></li>
+              <li class="menu-item"><a href="javascript:void(0);" class="not_ready">취소표 대기 신청 내역</a></li>
               <div class="menu-divider"></div>
           
               <li class="menu-title">회원정보관리</li>
-              <li class="menu-item" id="myinfo"><a href="#">회원정보 수정</a></li>
-              <li class="menu-item"><a href="#">작성한 리뷰</a></li>
-              <li class="menu-item"><a href="#">나의 맞춤 관리</a></li>
+              <li class="menu-item" id="myinfo"><a href="javascript:void(0);">회원정보 수정</a></li>
+              <li class="menu-item"><a href="javascript:void(0);" class="not_ready">작성한 리뷰</a></li>
+              <li class="menu-item"><a href="javascript:void(0);" class="not_ready">나의 맞춤 관리</a></li>
             </ul>
           </nav>
 
@@ -73,5 +73,10 @@ $("#myinfo").on("click", function () {
 });
 $("#mypage").on("click", function () {
     location.href = "/member/mypage_booking.html";
+});
+
+$(".not_ready").on("click", function() {
+    alert("준비중입니다.");
+    return false;
 });
 </script>

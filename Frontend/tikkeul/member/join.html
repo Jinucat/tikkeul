@@ -1,163 +1,194 @@
-<link rel="stylesheet" href="/css/join_style.css" />
-<link rel='shortcut icon' href='https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/Tikkeul_icon.png'><link rel='icon' type='image/png' href='/images/Tikkeu' sizes=l_icon.png'48x48'><script type='text/javascript' src='/tkfile/jquery-3.4.1_min.js'></script>
-<title>Tikkeul 예매 | 회원가입</title>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<div id="header"></div>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>Tikkeul 예매 | 회원가입</title>
+
+  <link rel="stylesheet" href="/css/join_style.css" />
+  <link rel="shortcut icon" href="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/Tikkeul_icon.png">
+  <link rel="icon" type="image/png" href="/images/Tikkeul_icon.png" sizes="48x48">
+
+  <script src="/tkfile/jquery-3.4.1_min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- Cloudflare Turnstile -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+  <!-- (선택) 다음 우편번호 스크립트 -->
+  <!-- <script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script> -->
+</head>
+
 <body>
+  <div id="header"></div>
+
   <div class="signup-container">
     <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/logo.png" alt="Tikkeul 로고" style="height:150px;">
     <h2><span id="join_text">회원가입</span></h2>
+
     <form id="tk_join_form" method="post">
-    <div class="required-info"><span class="required">*</span> 표시는 필수 입력사항입니다.</div>
-    <input type="hidden" id="login_chk" name="login_chk" value="">
-    <input type="hidden" id="tk_mode" name="tk_mode" value="insert">
+      <div class="required-info"><span class="required">*</span> 표시는 필수 입력사항입니다.</div>
+      <input type="hidden" id="login_chk" name="login_chk" value="">
+      <input type="hidden" id="tk_mode" name="tk_mode" value="insert">
+
       <div>
         <label for="id">아이디<span class="required">*</span></label>
         <input type="text" id="id" name="id" class="signup-input" placeholder="아이디를 입력하세요" required>
         <div id="id-check-msg" class="check-msg error">올바른 아이디 형식이 아닙니다.</div>
       </div>
+
       <div>
         <label for="password">비밀번호<span class="required">*</span></label>
         <input type="password" id="password" name="password" class="signup-input" placeholder="비밀번호를 입력하세요" required>
       </div>
+
       <div>
         <label for="password-confirm">비밀번호 확인<span class="required">*</span></label>
         <input type="password" id="password-confirm" class="signup-input" placeholder="비밀번호를 한 번 더 입력하세요" required>
       </div>
+
       <div>
         <label for="name">이름<span class="required">*</span></label>
         <input type="text" id="name" name="name" class="signup-input" placeholder="이름을 입력하세요" required value="">
       </div>
+
       <div>
         <label for="email">이메일<span class="required">*</span></label>
         <input type="email" id="email" name="email" class="signup-input" placeholder="이메일을 입력하세요" required value="">
         <div id="email-check-msg" class="check-msg error">올바른 이메일 형식이 아닙니다.</div>
       </div>
+
       <div>
         <label for="phone">전화번호<span class="required">*</span></label>
         <input type="text" id="phone" name="phone" class="signup-input" placeholder="전화번호를 입력하세요" required value="" maxlength="13">
       </div>
+
       <div>
-      <label for="postcode">우편번호</label>
-      <div class="address-row">
-        <input type="text" id="postcode" name="postcode" class="signup-input" readonly required value="">
-        <button type="button" id="search_postcode" class="btn-address">주소검색</button>
-      </div>
-      </div>
-        <div>
-          <label for="address">주소</label>
-          <input type="text" id="address" name="address" class="signup-input" readonly required value="">
+        <label for="postcode">우편번호</label>
+        <div class="address-row">
+          <input type="text" id="postcode" name="postcode" class="signup-input" readonly required value="">
+          <button type="button" id="search_postcode" class="btn-address">주소검색</button>
         </div>
-        <div>
-          <label for="address_detail">상세주소</label>
-          <input type="text" id="address_detail" name="address_detail" class="signup-input" placeholder="상세 주소 입력" value="">
-        </div>
+      </div>
+
+      <div>
+        <label for="address">주소</label>
+        <input type="text" id="address" name="address" class="signup-input" readonly required value="">
+      </div>
+
+      <div>
+        <label for="address_detail">상세주소</label>
+        <input type="text" id="address_detail" name="address_detail" class="signup-input" placeholder="상세 주소 입력" value="">
+      </div>
+
       <div class="terms-row">
         <input type="checkbox" id="terms" name="terms" required>
         <label for="terms" class="agreement"><span class="required">*</span>이용약관 및 개인정보처리방침에 동의합니다.</label>
       </div>
+
+      <!-- Turnstile: 인풋과 동일 폭으로 보이게 래핑 -->
+      <div class="captcha-row">
+        <div class="captcha-shell">
+          <div class="cf-turnstile"
+               data-sitekey="0x4AAAAAABuDqxZ4BThl1GVo"
+               data-callback="onTurnstileOK">
+          </div>
+        </div>
+      </div>
+
       <a href="javascript:void(0);" id="join_proc" class="signup-btn">가입하기</a>
     </form>
+
     <div class="extra-links">
       <a href="login.html">이미 계정이 있으신가요?</a>
     </div>
   </div>
-</body>
-</html>
-<div id="footer"></div>
-<script>    
-$(function() {
+
+  <div id="footer"></div>
+
+  <script>
+  $(function() {
     $('#header').load('/includes/header.html');
     $('#footer').load('/includes/footer.html');
     $("#login_chk").val("");
     let isModifyMode = false;
 
     if (window.location.search.includes("mode=modify")) {
-        isModifyMode = true;
-        $("#join_proc").text("수정하기");
-        $("#join_text").text("정보수정");
-        $(".extra-links").children("a").text("돌아가기");
-        $(".extra-links").children("a").attr("href", "/member/myinfo.html");
-        $("#tk_mode").val("modify");
+      isModifyMode = true;
+      $("#join_proc").text("수정하기");
+      $("#join_text").text("정보수정");
+      $(".extra-links").children("a").text("돌아가기").attr("href", "/member/myinfo.html");
+      $("#tk_mode").val("modify");
 
-        $("#id").closest("div").hide();
-        $("#password").closest("div").hide();
-        $("#password-confirm").closest("div").hide();
-        $("#id-check-msg").hide();
-        $(".terms-row").hide();
+      $("#id").closest("div").hide();
+      $("#password").closest("div").hide();
+      $("#password-confirm").closest("div").hide();
+      $("#id-check-msg").hide();
+      $(".terms-row").hide();
 
-        $.get("/api/member/user_info", function(res) {
-            if (res.result === "ok") {
-                const user = res.data;
-                $("#id").val(user.id);
-                $("#email").val(user.email);
-                $("#name").val(user.name);
-                $("#phone").val(user.phone);
-                $("#postcode").val(user.postcode);
-                $("#address").val(user.address);
-                $("#address_detail").val(user.address_detail);
-                $("#login_chk").val("1");  // 가입 전용 검증 로직 스킵 조건
-                $("#email").trigger("input");
-            } else {
-                alert("회원 정보를 불러올 수 없습니다.");
-                location.href = "/login.html";
-            }
-        });
+      $.get("/api/member/user_info", function(res) {
+        if (res.result === "ok") {
+          const user = res.data;
+          $("#id").val(user.id);
+          $("#email").val(user.email);
+          $("#name").val(user.name);
+          $("#phone").val(user.phone);
+          $("#postcode").val(user.postcode);
+          $("#address").val(user.address);
+          $("#address_detail").val(user.address_detail);
+          $("#login_chk").val("1");
+          $("#email").trigger("input");
+        } else {
+          alert("회원 정보를 불러올 수 없습니다.");
+          location.href = "/login.html";
+        }
+      });
     } else {
-        $("#id").closest("div").show();
-        $("#tk_mode").val("insert");
-        $("#join_proc").text("가입하기");
-    }
-});
-
-$("#id").on("input", function() {
-  var id = $(this).val().trim().replace(/[가-힣ㄱ-ㅎㅏ-ㅣ]/g, "");
-  $(this).val(id);
-  if(id.length < 4) {  //length함수는 문자의 길이 확인 함수
-    $("#id-check-msg").removeClass("success").addClass("error").text("아이디는 4자 이상 입력하세요.");
-    return;
-  }
-  // Ajax 중복 체크
-  $.ajax({
-    url: "/api/member/chk_proc",
-    type: "POST",
-    dataType: "json",
-    data: { 
-    id: id,
-    chk_mode: "id_chk"
-    },
-    success: function(res) {
-      if(res.result === "ok") {
-        $("#id-check-msg").removeClass("error").addClass("success").text("사용 가능한 아이디입니다.");
-      } else {
-        $("#id-check-msg").removeClass("success").addClass("error").text("이미 사용중인 아이디입니다.");
-      }
-    },
-    error: function() {
-      $("#id-check-msg").removeClass("success").addClass("error").text("서버 오류. 다시 시도해 주세요.");
+      $("#id").closest("div").show();
+      $("#tk_mode").val("insert");
+      $("#join_proc").text("가입하기");
     }
   });
-});
 
-$("#email").on("input", function() {
-    let tk_mode = $('#tk_mode').val();
-    var email = $(this).val().trim().replace(/[가-힣ㄱ-ㅎㅏ-ㅣ]/g, "");
-    console.log(tk_mode+"................"+email+"..............");
-    var reg = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
-    if(!reg.test(email)) {
-        $("#email-check-msg").removeClass("success").addClass("error").text("올바른 이메일 형식이 아닙니다.");
-        return false;
+  function onTurnstileOK(token) { /* 필요 시 UX 처리 */ }
+
+  $("#id").on("input", function() {
+    var id = $(this).val().trim().replace(/[가-힣ㄱ-ㅎㅏ-ㅣ]/g, "");
+    $(this).val(id);
+    if(id.length < 4) {
+      $("#id-check-msg").removeClass("success").addClass("error").text("아이디는 4자 이상 입력하세요.");
+      return;
     }
-
     $.ajax({
       url: "/api/member/chk_proc",
       type: "POST",
       dataType: "json",
-      data: { 
-      email: email,
-      chk_mode: "email_chk",
-      tk_mode: tk_mode
+      data: { id: id, chk_mode: "id_chk" },
+      success: function(res) {
+        if(res.result === "ok") {
+          $("#id-check-msg").removeClass("error").addClass("success").text("사용 가능한 아이디입니다.");
+        } else {
+          $("#id-check-msg").removeClass("success").addClass("error").text("이미 사용중인 아이디입니다.");
+        }
       },
+      error: function() {
+        $("#id-check-msg").removeClass("success").addClass("error").text("서버 오류. 다시 시도해 주세요.");
+      }
+    });
+  });
+
+  $("#email").on("input", function() {
+    let tk_mode = $('#tk_mode').val();
+    var email = $(this).val().trim().replace(/[가-힣ㄱ-ㅎㅏ-ㅣ]/g, "");
+    var reg = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+    if(!reg.test(email)) {
+      $("#email-check-msg").removeClass("success").addClass("error").text("올바른 이메일 형식이 아닙니다.");
+      return;
+    }
+    $.ajax({
+      url: "/api/member/chk_proc",
+      type: "POST",
+      dataType: "json",
+      data: { email: email, chk_mode: "email_chk", tk_mode: tk_mode },
       success: function(res) {
         if(res.result === "ok") {
           $("#email-check-msg").removeClass("error").addClass("success").text("사용 가능한 이메일입니다.");
@@ -166,134 +197,90 @@ $("#email").on("input", function() {
         }
       },
       error: function() {
-        $("#emali-check-msg").removeClass("success").addClass("error").text("서버 오류. 다시 시도해 주세요.");
+        $("#email-check-msg").removeClass("success").addClass("error").text("서버 오류. 다시 시도해 주세요.");
       }
     });
-});
+  });
 
-$("#phone").on("input", function() {
-  var num = $(this).val().replace(/[^0-9]/g, ""); // 숫자만 남김
-  // 02로 시작하는 경우 (2+4+4)
-  if(num.substring(0,2) == "02") {  //substring 함수는 문자를 찾는 함수 ex) (0,2) <- 0번째부터 2번째까지 문자 찾기
-    if(num.length > 2 && num.length <= 6) {
-      num = num.substring(0,2) + "-" + num.substring(2);
-    } else if(num.length > 6) {
-      num = num.substring(0,2) + "-" + num.substring(2,6) + "-" + num.substring(6,10);
+  $("#phone").on("input", function() {
+    var num = $(this).val().replace(/[^0-9]/g, "");
+    if(num.substring(0,2) == "02") {
+      if(num.length > 2 && num.length <= 6) num = num.substring(0,2) + "-" + num.substring(2);
+      else if(num.length > 6)            num = num.substring(0,2) + "-" + num.substring(2,6) + "-" + num.substring(6,10);
+    } else {
+      if(num.length > 3 && num.length <= 7) num = num.substring(0,3) + "-" + num.substring(3);
+      else if(num.length > 7)               num = num.substring(0,3) + "-" + num.substring(3,7) + "-" + num.substring(7,11);
     }
-  } else {  // 010 등 3자리 시작 (3+4+4)
-    if(num.length > 3 && num.length <= 7) {
-      num = num.substring(0,3) + "-" + num.substring(3);
-    } else if(num.length > 7) {
-      num = num.substring(0,3) + "-" + num.substring(3,7) + "-" + num.substring(7,11);
-    }
-  }
-  $(this).val(num);
-});
+    $(this).val(num);
+  });
 
-$("#search_postcode").on("click", function() {
+  $("#search_postcode").on("click", function() {
+    if (!window.daum || !window.daum.Postcode) { alert("주소검색 스크립트가 로드되지 않았습니다."); return; }
     new daum.Postcode({
-        oncomplete: function(data) {
-            $("#postcode").val(data.zonecode);
-            $("#address").val(data.roadAddress || data.address);
-            $("#address_detail").focus();
-        }
+      oncomplete: function(data) {
+        $("#postcode").val(data.zonecode);
+        $("#address").val(data.roadAddress || data.address);
+        $("#address_detail").focus();
+      }
     }).open();
-});
+  });
 
+  $("#join_proc").on("click", function(e) {
+    e.preventDefault();
 
-$("#join_proc").on("click", function(e) {
-e.preventDefault();
-const join_formData = $("#tk_join_form").serialize();
-var pw = $("#password").val();
-var pw2 = $("#password-confirm").val();
+    const pw  = $("#password").val();
+    const pw2 = $("#password-confirm").val();
 
-if ($("#tk_mode").val() == "modify"){    
-    if (!$("#name").val()) {
-        alert("이름을 입력하세요.");
-        $("#name").focus();
-        return false;
+    if ($("#tk_mode").val() == "modify"){    
+      if (!$("#name").val())  { alert("이름을 입력하세요.");  $("#name").focus(); return; }
+      if (!$("#email").val()) { alert("이메일을 입력하세요."); $("#email").focus(); return; }
+      if (!$("#phone").val()) { alert("전화번호를 입력하세요."); $("#phone").focus(); return; }
+    } else {
+      if (!$("#login_chk").val()) {
+        if (!$("#id").val()) { alert("아이디를 입력하세요."); $("#id").focus(); return; }
+        if ($("#id-check-msg").hasClass("error")) { alert("이미 사용중인 아이디입니다.\n다시 입력해주세요."); $("#id").focus(); return; }
+        if (!pw)  { alert("비밀번호를 입력하세요."); $("#password").focus(); return; }
+        if (!pw2) { alert("비밀번호 확인을 입력하세요."); $("#password-confirm").focus(); return; }
+        if (pw !== pw2) { alert("비밀번호가 일치하지 않습니다."); $("#password").focus(); return; }
       }
-      if (!$("#email").val()) {
-        alert("이메일을 입력하세요.");
-        $("#email").focus();
-        return false;
-      }
-      if (!$("#phone").val()) {
-        alert("전화번호를 입력하세요.");
-        $("#phone").focus();
-        return false;
-      }
-} else {
-    if (!$("#login_chk").val()) {
-        if (pw !== pw2) {
-          alert("비밀번호가 일치하지 않습니다.");
-          $("#password").focus();
-          return false;
-        }
-        if (!$("#id").val()) {
-          alert("아이디를 입력하세요.");
-          $("#id").focus();
-          return false;
-        }
-        if ($("#id-check-msg").hasClass("error") === true) {
-          alert("이미 사용중인 아이디입니다.\n다시 입력해주세요.");
-          $("#id").focus();
-          return false;
-        }
-        if (!pw) {
-          alert("비밀번호를 입력하세요.");
-          $("#password").focus();
-          return false;
-        }
-    }
-    if (!$("#name").val()) {
-      alert("이름을 입력하세요.");
-      $("#name").focus();
-      return false;
-    }
-    if (!$("#email").val()) {
-      alert("이메일을 입력하세요.");
-      $("#email").focus();
-      return false;
-    }
-    if ($("#email-check-msg").hasClass("error") === true) {
-      alert("이미 사용중인 이메일 입니다.\n다시 입력해주세요.");
-      $("#email").focus();
-      return false;
-    }
-    if (!$("#phone").val()) {
-      alert("전화번호를 입력하세요.");
-      $("#phone").focus();
-      return false;
+      if (!$("#name").val())  { alert("이름을 입력하세요.");  $("#name").focus(); return; }
+      if (!$("#email").val()) { alert("이메일을 입력하세요."); $("#email").focus(); return; }
+      if ($("#email-check-msg").hasClass("error")) { alert("이미 사용중인 이메일 입니다.\n다시 입력해주세요."); $("#email").focus(); return; }
+      if (!$("#phone").val()) { alert("전화번호를 입력하세요."); $("#phone").focus(); return; }
+      if (!$("#login_chk").val() && !$("#terms").is(":checked")) { alert("이용약관에 동의해 주세요."); $("#terms").focus(); return; }
     }
 
-    if (!$("#login_chk").val()) {
-        if (!$("#terms").is(":checked")) {
-          alert("이용약관에 동의해 주세요.");
-          $("#terms").focus();
-          return false;
-        }
+    // Turnstile 토큰 확인
+    const captchaToken = $("input[name='cf-turnstile-response']").val();
+    if (!captchaToken) {
+      alert("캡챠 인증이 필요합니다. 잠시 후 다시 시도해주세요.");
+      if (window.turnstile) { turnstile.reset(); }
+      return;
     }
-}
-  
-$.ajax({
-    url: "/api/member/join_proc",
-    type: "POST",
-    dataType: "json",
-    data: join_formData,
-    success: function(res) {
+
+    const join_formData = $("#tk_join_form").serialize();
+
+    $.ajax({
+      url: "/api/member/join_proc",
+      type: "POST",
+      dataType: "json",
+      data: join_formData,
+      success: function(res) {
         if (res.result === "ok") {
-        alert(res.message);
-        location.href = res.redirect_url;
+          alert(res.message);
+          location.href = res.redirect_url;
         } else {
-        alert(res.message || "처리 중 오류가 발생했습니다.");
+          alert(res.message || "처리 중 오류가 발생했습니다.");
+          if (window.turnstile) { turnstile.reset(); }
         }
-    },
-    error: function(xhr) {
+      },
+      error: function(xhr) {
         console.error("Ajax Error:", xhr.responseText);
         alert("서버 오류: 다시 시도해 주세요.");
-    }
-});
-});
-
-</script>
+        if (window.turnstile) { turnstile.reset(); }
+      }
+    });
+  });
+  </script>
+</body>
+</html>

@@ -25,7 +25,7 @@
       </div>
       <div class="notice-meta-row">
         <div class="meta-label">작성자</div>
-        <div class="meta-value">관리자</div>
+        <div class="meta-value" id="board_wname"></div>
       </div>
       <div class="notice-meta-row">
         <div class="meta-label">작성일</div>
@@ -59,6 +59,7 @@
           $("#board_title").text(res.data.title);
           $("#board_date").text(date_format(res.data.reg_date));
           $("#board_content").html(res.data.box);
+          $("#board_wname").html(res.data.w_name);
         } else {
           alert(res.message || '조회 중 오류가 발생했습니다.');
         }

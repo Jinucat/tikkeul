@@ -1,93 +1,207 @@
-.notice-table-wrap {
+/* =========================================================
+   공통 변수
+   ========================================================= */
+   :root{
+    --accent: #ff944d;
+    --accent-strong: #ff7e26;
+    --bg-soft-1: #fff4e6;
+    --bg-soft-2: #fff9f4;
+    --border: #ffe5ce;
+    --shadow: #0001;
+  
+    --form-h: 42px;
+    --radius: 6px;
+    --radius-card: 16px;
+
+    --select-arrow-size: 28px;
+    --select-arrow-gap: 20px;
+
+    --date-w: 280px;
+  }
+  
+  /* =========================================================
+     레이아웃 & 타이틀
+     ========================================================= */
+  .notice-table-wrap {
     margin: 70px 40px 0 265px;
     padding: 36px 40px 32px 40px;
     background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 4px 20px #0001;
-    width: calc(100vw - 240px - 80px); 
+    border-radius: var(--radius-card);
+    box-shadow: 0 4px 20px var(--shadow);
+    width: calc(100vw - 240px - 80px);
     max-width: none;
     box-sizing: border-box;
-}
-
-.notice-title-bar h2 {
+  }
+  
+  .notice-title-bar h2 {
     margin: 0 0 30px 0;
     font-size: 1.6em;
     font-weight: bold;
-    color: #ff944d;
+    color: var(--accent);
     letter-spacing: 1px;
-    border-bottom: 2px solid #ffe5ce;
+    border-bottom: 2px solid var(--border);
     padding-bottom: 10px;
-}
-
-.notice-write-table {
+  }
+  
+  /* =========================================================
+     입력 테이블
+     ========================================================= */
+  .notice-write-table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0 10px;
     background: transparent;
-}
-.notice-write-table th {
+  }
+  .notice-write-table th {
     text-align: left;
-    color: #ff944d;
+    color: var(--accent);
     font-size: 1em;
     padding: 7px 0 7px 8px;
-    background: #fff4e6;
+    background: var(--bg-soft-1);
     border-radius: 5px 0 0 5px;
     font-weight: 500;
     width: 110px;
     vertical-align: top;
-}
-.notice-write-table td {
-    background: #fff9f4;
+  }
+  .notice-write-table td {
+    background: var(--bg-soft-2);
     padding: 7px 10px;
     border-radius: 0 5px 5px 0;
-}
-
-.required {
-    color: #f65a3b;
-    font-weight: bold;
-}
-
-.board-input, textarea.board-input {
+    vertical-align: middle;
+  }
+  
+  .required { color: #f65a3b; font-weight: bold; }
+  
+  /* =========================================================
+     텍스트 입력 (기존 board-input)
+     ========================================================= */
+  .board-input,
+  textarea.board-input{
     width: 100%;
-    border: 1px solid #ffe5ce;
-    border-radius: 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     padding: 8px 10px;
     font-size: 1em;
-    transition: border 0.2s;
+    transition: border 0.2s, box-shadow 0.2s;
     background: #fff;
     resize: none;
-}
-.board-input:focus {
-    border: 1.5px solid #ff944d;
+    box-sizing: border-box;
+  }
+  .board-input:focus{
+    border: 1.5px solid var(--accent);
     outline: none;
-}
-
-.notice-btn-bar {
-    text-align: right;
-    margin-top: 60px;
-}
-.board-btn {
-    background: #ff944d;
-    border: none;
-    border-radius: 6px;
-    color: #fff;
-    padding: 10px 24px;
-    font-size: 1em;
-    margin-left: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    box-shadow: 0 2px 6px #f8a06320;
-    transition: background 0.2s;
-}
-.board-btn:hover {
-    background: #ff7e26;
-}
-
-.board-btn.secondary {
-    background: #fff4e6;
-    color: #ff944d;
-    border: 1px solid #ff944d;
-}
-.board-btn.secondary:hover {
-    background: #ffecd1;
-}
+    box-shadow: 0 0 0 3px rgba(255,148,77,0.15);
+  }
+  .board-input::placeholder{ color:#b1b1b1; }
+  
+  /* =========================================================
+     셀렉트/날짜/주소/파일 입력 톤 통일
+     ========================================================= */
+  .form-select,
+  .form-input,
+  .address-input,
+  .form-file-input{
+    width: 100%;
+    height: var(--form-h);
+    line-height: calc(var(--form-h) - 2px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0 12px;
+    font-size: 14px;
+    background: #fff;
+    color: #111827;
+    box-sizing: border-box;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+  }
+  .form-select:focus,
+  .form-input:focus,
+  .address-input:focus,
+  .form-file-input:focus{
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255,148,77,0.15);
+  }
+  
+  /* 셀렉트 화살표 */
+  .form-select{
+    width: var(--date-w);
+    max-width: 100%;
+    display: inline-block;
+    -webkit-appearance: none; -moz-appearance: none; appearance: none;
+    font-size: 17px;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23ff944d' d='M5.5 7.5l4.5 5 4.5-5z'/%3E%3C/svg%3E")
+        no-repeat right var(--select-arrow-gap) center / var(--select-arrow-size) var(--select-arrow-size);
+    padding-right: calc(var(--select-arrow-size) + var(--select-arrow-gap) + 18px);
+  }
+  
+  /* datetime-local 픽커 */
+  input[type="datetime-local"].form-input{ font-variant-numeric: tabular-nums; }
+  input[type="datetime-local"].form-input::-webkit-calendar-picker-indicator{
+    opacity:.8; cursor:pointer;
+  }
+  
+  /* 시작일/종료일: 폭 축소 */
+  #perf-start-date,
+  #perf-end-date{
+    font-family: inherit;
+    font-size: 16px;
+    width: var(--date-w);
+    max-width: 100%;
+  }
+  
+  /* 우편번호 + 주소검색 버튼 한 줄 정렬 */
+  .notice-write-table td:has(#postcode){
+    display:flex; gap:8px; align-items:center;
+  }
+  #postcode{ flex:0 0 160px; font-size: 17px; }
+  
+  /* 주소검색 버튼 */
+  .btn-address{
+    height: var(--form-h);
+    padding: 0 14px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background:#fff7f0;
+    color: var(--accent);
+    font-weight:700;
+    cursor:pointer;
+  }
+  .btn-address:hover{ background:#ffecd1; }
+  
+  /* 파일 업로드 버튼 커스텀 */
+  .form-file-input::file-selector-button{
+    height: calc(var(--form-h) - 10px);
+    margin-right:12px; padding:0 14px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    background:#fff7f0; color:var(--accent);
+    font-weight:700; cursor:pointer;
+  }
+  .form-file-input:hover::file-selector-button{ background:#ffecd1; }
+  .form-file-input::-webkit-file-upload-button{
+    height: calc(var(--form-h) - 10px);
+    margin-right:12px; padding:0 14px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    background:#fff7f0; color:var(--accent);
+    font-weight:700; cursor:pointer;
+  }
+  
+  /* =========================================================
+     버튼
+     ========================================================= */
+  .notice-btn-bar{ text-align:right; margin-top:60px; }
+  .board-btn{
+    background: var(--accent);
+    border:none; border-radius: var(--radius);
+    color:#fff; padding:10px 24px; font-size:1em;
+    margin-left:8px; cursor:pointer; font-weight:bold;
+    box-shadow:0 2px 6px #f8a06320; transition:background .2s;
+  }
+  .board-btn:hover{ background: var(--accent-strong); }
+  .board-btn.secondary{
+    background: var(--bg-soft-1); color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .board-btn.secondary:hover{ background:#ffecd1; }

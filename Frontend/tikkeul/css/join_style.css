@@ -72,6 +72,32 @@
   box-shadow: 0 1px 4px 0 rgba(249,104,23,0.26);
   transform: translateY(2px) scale(0.97);  /* 살짝 아래로 눌림 효과 */
 }
+
+.captcha-row {
+    width: 100%;
+    margin: 10px 0 14px;
+  }
+  
+  .captcha-shell {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #e0e6ef;   /* 인풋과 톤 맞춤 */
+    border-radius: 7px;
+    background: #f8fafc;
+  }
+  
+  .captcha-shell:focus-within{
+    border-color: #f96817;        /* 포커스 효과 */
+    background: #fff;
+  }
+  
+  .captcha-shell .cf-turnstile { display: block; width: 100%; }
+  .captcha-shell .cf-turnstile iframe {
+    display: block;
+    margin: 0 auto;               /* 퍼즐을 중앙 정렬 */
+    background: transparent;
+    border: 0;
+  }
   
   .terms-row {
     display: flex;

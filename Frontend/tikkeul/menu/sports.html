@@ -63,13 +63,13 @@
   
   <!-- 스포츠 카테고리 탭 -->
   <nav class="sports-category">
-    <a href="#" class="active">전체</a>
-    <a href="#">축구</a>
-    <a href="#">야구</a>
-    <a href="#">농구</a>
-    <a href="#">배구</a>
-    <a href="#">E-스포츠</a>
-    <a href="#">기타</a>
+    <a href="javascript:void(0);" class="active not_ready">전체</a>
+    <a href="javascript:void(0);" class="not_ready">축구</a>
+    <a href="javascript:void(0);" class="not_ready">야구</a>
+    <a href="javascript:void(0);" class="not_ready">농구</a>
+    <a href="javascript:void(0);" class="not_ready">배구</a>
+    <a href="javascript:void(0);" class="not_ready">E-스포츠</a>
+    <a href="javascript:void(0);" class="not_ready">기타</a>
   </nav>
   
   <!-- 인기 경기 -->
@@ -88,7 +88,7 @@
           <div class="sports-card-sub">K리그</div>
           <div class="sports-card-date">2025.07.26 (토) 19:00</div>
           <div class="sports-card-place">수원종합운동장</div>
-          <button class="sports-card-btn">예매하기</button>
+          <button class="sports-card-btn not_ready">예매하기</button>
         </div>
       </div>
       <!-- 카드2 -->
@@ -103,7 +103,7 @@
           <div class="sports-card-sub">프로야구</div>
           <div class="sports-card-date">2025.07.26 (토) 18:00</div>
           <div class="sports-card-place">잠실야구장</div>
-          <button class="sports-card-btn">예매하기</button>
+          <button class="sports-card-btn not_ready">예매하기</button>
         </div>
       </div>
       <!-- 카드3 -->
@@ -118,7 +118,7 @@
           <div class="sports-card-sub">농구</div>
           <div class="sports-card-date">2025.08.05 (월) 19:00</div>
           <div class="sports-card-place">잠실학생체육관</div>
-          <button class="sports-card-btn">예매하기</button>
+          <button class="sports-card-btn not_ready">예매하기</button>
         </div>
       </div>
     </div>
@@ -134,7 +134,7 @@
         <div class="sports-schedule-title">대한민국 vs 일본</div>
         <div class="sports-schedule-date">2025.08.14 (수) 20:00</div>
         <div class="sports-schedule-place">서울월드컵경기장</div>
-        <button class="sports-schedule-btn">예매하기</button>
+        <button class="sports-schedule-btn not_ready">예매하기</button>
       </div>
       <!-- 예정경기2 -->
       <div class="sports-schedule-card">
@@ -142,7 +142,7 @@
         <div class="sports-schedule-title">입추승기</div>
         <div class="sports-schedule-date">2025.08.08 (금) 17:00</div>
         <div class="sports-schedule-place">고양체육관</div>
-        <button class="sports-schedule-btn">예매하기</button>
+        <button class="sports-schedule-btn not_ready">예매하기</button>
       </div>
     </div>
   </section>
@@ -150,10 +150,15 @@
 <div id="footer"></div>
 <a href="#" class="return-top"><img src="/tkimage/return-top.png" alt="" /></a>
 <script>
-  $(function() {
-    // 헤더·푸터 로드
-    $('#header').load('/includes/header.html');
-    $('#footer').load('/includes/footer.html');
-  });
-    </script>
+$(function() {
+  // 헤더·푸터 로드
+  $('#header').load('/includes/header.html');
+  $('#footer').load('/includes/footer.html');
+});
+
+$(".not_ready").on("click", function() {
+    alert("준비중입니다.");
+    return false;
+});
+</script>
 </html>

@@ -2,37 +2,28 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>간단한 지도 표시하기</title>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0, maximum-scale=1.0,
-                   minimum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,inimum-scale=1.0, user-scalable=no">
 
-    <!-- 파비콘/기본 스크립트 (네 소스 유지) -->
     <link rel='shortcut icon' href='https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/Tikkeul_icon.png'>
     <link rel='icon' type='image/png' href='/images/Tikkeu' sizes='48x48'>
     <script type='text/javascript' src='/tkfile/jquery-3.4.1_min.js'></script>
 
-    <!-- Swiper (네 소스 유지) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
-    <!-- ✅ 네이버 지도 JS v3 (신규 전환 파라미터: ncpKeyId) -->
     <script src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=pkzvpz80t1"></script>
 
     <style>
       html, body { overflow-x: hidden; margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Apple SD Gothic Neo,Malgun Gothic,sans-serif }
 
-      /* ========== 배너(네 소스 유지) ========== */
       .thumb-container { position: relative; display:flex; gap:8px; padding:10px; }
       .thumb { width:140px; height:78px; object-fit:cover; border-radius:8px; opacity:.6; cursor:pointer; transition:.2s; }
       .thumb.active, .thumb:hover { opacity:1; transform: translateY(-2px); }
 
-      /* ========== 공통 섹션 ========== */
       .section { max-width:1200px; margin:48px auto; padding:0 16px; }
       .section h2 { font-size:24px; margin:0 0 16px; }
 
-      /* ========== 찾아오는 길 ========== */
       .route-wrap { display:grid; grid-template-columns: 1.2fr .8fr; gap:20px; }
       #routeMap { width:100%; height:420px; border:1px solid #eee; border-radius:12px; }
       .route-info { border:1px solid #eee; border-radius:12px; padding:16px; }
@@ -48,7 +39,6 @@
         #routeMap { height:360px; }
       }
 
-      /* ========== 챗봇 버튼(네 소스 유지) ========== */
       .chatbot-toggle { position:fixed; right:16px; bottom:16px; border:none; background:#fff; border-radius:50%; width:56px; height:56px; box-shadow:0 8px 20px rgba(0,0,0,0.15); cursor:pointer; }
       .chatbot-toggle img { width:100%; height:100%; object-fit:contain; }
       .chatbot-wrapper { position:fixed; right:16px; bottom:86px; width:360px; height:520px; background:#fff; border:1px solid #eee; border-radius:12px; display:none; flex-direction:column; box-shadow:0 12px 28px rgba(0,0,0,0.2); }
@@ -64,8 +54,6 @@
 <body>
 
 <div id="header"></div>
-
-<!-- 🚀 배너 섹션 (네 소스 유지) -->
 <section class="relative w-full h-[640px] overflow-hidden">
   <div class="swiper mainBgSwiper w-full h-full absolute inset-0 z-0">
     <div class="swiper-wrapper">
@@ -93,14 +81,11 @@
   <div class="ticket-grid" id="main_grid"></div>
 </section>
 
-<!-- ✅ 여기부터 “찾아오는 길” 완성 섹션 -->
 <section class="section" id="route-section">
   <h2>찾아오는 길</h2>
   <div class="route-wrap">
-    <!-- 지도 -->
     <div id="routeMap"></div>
 
-    <!-- 정보 패널 -->
     <div class="route-info">
       <h3>하이미디어 아카데미</h3>
       <p class="addr">서울 종로구 인사동길 12 대일빌딩 7층, 15층</p>
@@ -119,11 +104,8 @@
     </div>
   </div>
 </section>
-<!-- ✅ “찾아오는 길” 끝 -->
-
 <div id="footer"></div>
 
-<!-- 챗봇 토글 버튼 (네 소스 유지) -->
 <button class="chatbot-toggle" onclick="toggleChatbot()">
   <img src="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/chatbot.png" alt="챗봇 아이콘" />
 </button>
