@@ -1,30 +1,70 @@
-/* ===== Base ===== */
+/* =========================
+   Base
+========================= */
 * { box-sizing: border-box; }
+
+html, body { height: 100%; }
 
 body {
   background: #f7faff;
   margin: 0;
   padding: 0;
-  font-family: 'Pretendard', 'Apple SD Gothic Neo', Arial, sans-serif;
+  font-family: 'Pretendard','Apple SD Gothic Neo',Arial,sans-serif;
 }
 
+/* 페이지 레이아웃: 본문이 짧아도 푸터가 바닥에 붙도록 */
+body.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-main {
+  flex: 1 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 16px;
+}
+
+/* 푸터: 항상 하단 한 줄 */
+.site-footer {
+  flex-shrink: 0;
+  width: 100%;
+  background: #fff;
+  border-top: 1px solid #e8edf5;
+}
+#footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  text-align: center;
+  color: #667085;
+  font-size: 0.9rem;
+}
+
+/* =========================
+   Header / Logo
+========================= */
 .logo {
-  font-family: 'Montserrat', 'Pretendard', Arial, sans-serif;
+  font-family: 'Montserrat','Pretendard',Arial,sans-serif;
   font-weight: 700;
   font-size: 2rem;
-  letter-spacing: 0.05em;
+  letter-spacing: .05em;
   color: #111;
   text-decoration: none;
 }
 
-/* ===== Card ===== */
+/* =========================
+   Card
+========================= */
 .login-container {
   width: 400px;
   margin: 48px auto;
-  padding: 32px 32px 24px 32px;
+  padding: 32px 32px 24px;
   background: #fff;
   border-radius: 16px;
-  box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 32px rgba(0,0,0,.08);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -37,7 +77,9 @@ body {
   font-weight: 600;
 }
 
-/* ===== Form ===== */
+/* =========================
+   Form
+========================= */
 #tk_login_form {
   width: 100%;
   display: flex;
@@ -54,7 +96,7 @@ body {
 
 #tk_login_form label {
   margin-bottom: 6px;
-  font-size: 0.97rem;
+  font-size: .97rem;
   color: #333;
   font-weight: 500;
   display: inline-block;
@@ -67,7 +109,7 @@ body {
   border: 1px solid #e0e6ef;
   border-radius: 7px;
   background: #f8fafc;
-  transition: border 0.16s, background 0.16s;
+  transition: border .16s, background .16s;
   outline: none;
   margin-top: 4px;
 }
@@ -77,7 +119,9 @@ body {
   background: #fff;
 }
 
-/* ===== Button ===== */
+/* =========================
+   Button
+========================= */
 .login-btn {
   display: inline-block;
   width: 100%;
@@ -86,53 +130,55 @@ body {
   color: #fff;
   font-size: 1.1rem;
   font-weight: 600;
-  border: none;
+  border: 0;
   border-radius: 8px;
   text-align: center;
-  text-decoration: none;
   cursor: pointer;
   margin-top: 8px;
-  box-shadow: 0 2px 8px rgba(37,99,235,0.08);
-  transition: background 0.18s, box-shadow 0.18s, transform 0.08s;
+  box-shadow: 0 2px 8px rgba(37,99,235,.08);
+  transition: background .18s, box-shadow .18s, transform .08s;
 }
 
 .login-btn:hover { filter: brightness(1.02); }
 
 .login-btn.pressed,
 .login-btn:active {
-  transform: scale(0.96);
+  transform: scale(.96);
   background: #f96817 !important;
   color: #fff !important;
 }
 
-/* 캡챠 영역을 인풋과 같은 길이·테두리로 보이게 */
+/* =========================
+   Turnstile (Captcha)
+========================= */
+/* 인풋과 동일 길이/톤의 래퍼 */
 .captcha-row { margin: 10px 0 14px; }
 
-.captcha-shell{
+.captcha-shell {
   width: 100%;
-  padding: 8px 10px;                  /* 인풋 패딩 느낌 */
-  border: 1px solid #e0e6ef;          /* 인풋과 동일 톤 */
+  padding: 8px 10px;
+  border: 1px solid #e0e6ef;
   border-radius: 7px;
   background: #f8fafc;
 }
 
-/* 포커스 시 인풋과 동일한 하이라이트(선택) */
-.captcha-shell:focus-within{
+.captcha-shell:focus-within {
   border-color: #f96817;
   background: #fff;
 }
 
-/* Turnstile 자체는 중앙 정렬(내용 폭은 기본 300px) */
-.captcha-shell .cf-turnstile{ display:block; width:100%; }
-.captcha-shell .cf-turnstile iframe{
-  display:block;
-  margin: 0 auto;                     /* 가운데 배치 */
-  /* 필요하면 아래 두 줄을 켜서 테두리를 없애 깔끔하게 */
+/* 퍼즐은 가운데 정렬 */
+.captcha-shell .cf-turnstile { display: block; width: 100%; }
+.captcha-shell .cf-turnstile iframe {
+  display: block;
+  margin: 0 auto;
   background: transparent;
   border: 0;
 }
 
-/* ===== Extra Links ===== */
+/* =========================
+   Extra Links
+========================= */
 .extra-links {
   text-align: center;
   margin-top: 15px;
@@ -140,36 +186,61 @@ body {
 }
 .extra-links a {
   color: #777;
-  font-size: 0.85rem;
+  font-size: .85rem;
   text-decoration: none;
   margin: 0 10px;
 }
 .extra-links a:hover { text-decoration: underline; }
 
-/* ===== Social Login ===== */
-/* 카드 내부 폭(=100%)에 정확히 맞추기 위해 width:100% 로 변경 */
+/* =========================
+   Social Login (아이콘 왼쪽 고정, 라벨 중앙)
+========================= */
 .social-login {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;            /* 버튼 간격 */
+  gap: 10px;
   margin: 8px 0 20px;
   width: 100%;
 }
 
 .social-login a {
+  position: relative;       /* 아이콘 절대배치 기준 */
   display: flex;
   align-items: center;
-  width: 100%;          /* 카드 내부 폭과 동일 */
-  padding: 10px 14px;
-  border-radius: 6px;
+  justify-content: center;  /* 라벨을 정확히 가운데 */
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 700;
   text-decoration: none;
-  gap: 10px;
+  line-height: 1;
 }
 
-.naver-btn { background: #19ce60; color: #fff;}
-.kakao-btn { background: #ffe812; color: #3c1e1e;}
-.google-btn { background: #fff; border: 1px solid #ccc; color: #555; }
-.social-login img { margin-right: 8px; height: 22px;}
+.social-login a .icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+}
+.social-login a .icon img { height: 22px; }
+
+.social-login a .label {
+  text-align: center;
+  pointer-events: none;     /* 텍스트에 클릭 이벤트 방지(선택) */
+}
+
+/* 브랜드 컬러 */
+.naver-btn  { background: #19ce60; color: #fff; }
+.kakao-btn  { background: #ffe812; color: #3c1e1e; }
+.google-btn { background: #fff; color: #555; border: 1px solid #ccc; }
+
+.naver-btn:hover  { filter: brightness(1.03); }
+.kakao-btn:hover  { filter: brightness(0.98); }
+.google-btn:hover { background: #f7f7f7; }
