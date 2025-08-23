@@ -118,6 +118,7 @@ $(function () {
     chartsMap = {};
 
     $.get(`/admin/grafana/dashboard/${uid}`).done(function (data) {
+      console.log(data);
       const panels = data?.dashboard?.panels || [];
       if (!panels.length) return;
 
@@ -138,7 +139,6 @@ $(function () {
 
         createLineChart(chartId, expr, title, unit, rangeSec, step);
       });
-
       startAutoRefresh(); // 패널 로드 후 자동 새로고침 시작
     });
   }
