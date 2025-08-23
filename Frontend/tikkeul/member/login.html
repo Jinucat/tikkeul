@@ -79,40 +79,64 @@
   <div id="footer"></div>
 
   <script>
+    // 헤더/푸터
     $(function(){
       $('#header').load('/includes/header.html');
       $('#footer').load('/includes/footer.html');
     });
-
+    
+    // 복귀 URL 준비
+    const RETURN_KEY = 'tk_return';
+    const params = new URLSearchParams(location.search);
+    const qsReturn = params.get('returnUrl') || '';
+    const lsReturn = localStorage.getItem(RETURN_KEY) || '';
+    
+    // 쿼리에 returnUrl이 있으면 안전망에도 저장(새로고침/탭 이동 대비)
+    if (qsReturn) localStorage.setItem(RETURN_KEY, qsReturn);
+    
+    // (선택) 로고 클릭 시 메인
+    $("#main_page").on("click", function(){ location.href = "/"; });
+    
+    // Turnstile 콜백(옵션)
     function onTurnstileOK(token){}
-
+    window.onTurnstileOK = onTurnstileOK;
+    
     $("#tk_join").on("click", function(){ location.href = "join.html"; });
     $("#tk_pw_find").on("click", function(){ alert("준비중 입니다."); return false; });
-
-    $("#login_proc").on("click", function(e){
+    
+    // ❗중요: 기존 click 핸들러 제거 (덮어쓰기 방지)
+    $("#login_proc").off("click");
+    
+    // ✅ 폼 submit으로 통일
+    $("#tk_login_form").off("submit").on("submit", function(e){
       e.preventDefault();
-
+    
       if (!$("#id").val()) { alert("아이디를 입력하세요."); $("#id").focus(); return; }
       if (!$("#password").val()) { alert("비밀번호를 입력하세요."); $("#password").focus(); return; }
-
+    
       const captchaToken = $("input[name='cf-turnstile-response']").val();
       if (!captchaToken) {
         alert("캡챠 인증이 필요합니다. 잠시 후 다시 시도해주세요.");
         if (window.turnstile) { turnstile.reset(); }
         return;
       }
-
+    
       $.ajax({
         url: "/api/member/login_proc",
         type: "POST",
         dataType: "json",
         data: $("#tk_login_form").serialize(),
         success: function(res){
-          if (res.result === "ok") {
-            alert(res.message);
-            location.href = res.redirect_url;
+          if (res && res.result === "ok") {
+            // ✅ returnUrl > localStorage(tk_return) > 서버 redirect_url > /
+            const dest = qsReturn || lsReturn || res.redirect_url || "/";
+            // 디버깅 로그 (필요 시 개발자도구 Console에서 확인)
+            console.log("[LOGIN OK]", { qsReturn, lsReturn, redirect_url: res.redirect_url, dest });
+    
+            localStorage.removeItem(RETURN_KEY);
+            location.replace(dest);
           } else {
-            alert(res.message || "처리 중 오류가 발생했습니다.");
+            alert(res && res.message ? res.message : "처리 중 오류가 발생했습니다.");
             if (window.turnstile) { turnstile.reset(); }
           }
         },
@@ -123,10 +147,27 @@
         }
       });
     });
-
-    $(".naver-btn").on("click", function(){ location.href = "/api/social_login/naver_login"; });
-    $(".kakao-btn").on("click", function(){ location.href = "/api/social_login/kakao_login"; });
-    $(".google-btn").on("click", function(){ location.href = "/api/social_login/google_login"; });
-  </script>
+    
+    // 소셜 로그인도 복귀 URL 유지
+    function getReturnAfterLogin() {
+      return qsReturn || lsReturn || "/";
+    }
+    $(".naver-btn").off("click").on("click", function(){
+      const ret = getReturnAfterLogin();
+      localStorage.setItem(RETURN_KEY, ret);
+      location.href = "/api/social_login/naver_login?returnUrl=" + encodeURIComponent(ret);
+    });
+    $(".kakao-btn").off("click").on("click", function(){
+      const ret = getReturnAfterLogin();
+      localStorage.setItem(RETURN_KEY, ret);
+      location.href = "/api/social_login/kakao_login?returnUrl=" + encodeURIComponent(ret);
+    });
+    $(".google-btn").off("click").on("click", function(){
+      const ret = getReturnAfterLogin();
+      localStorage.setItem(RETURN_KEY, ret);
+      location.href = "/api/social_login/google_login?returnUrl=" + encodeURIComponent(ret);
+    });
+    </script>
+    
 </body>
 </html>

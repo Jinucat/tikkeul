@@ -2,264 +2,314 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <link rel='shortcut icon' href='https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/Tikkeul_icon.png'><link rel='icon' type='image/png' href='/images/Tikkeu' sizes=l_icon.png'48x48'><script type='text/javascript' src='/tkfile/jquery-3.4.1_min.js'></script>
-<title>Tikkeul 예매 | 콘서트 티켓 예매</title>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<div id="header"></div>
+  <title>Tikkeul 예매 | 콘서트 티켓 예매</title>
+
+  <link rel="shortcut icon" href="https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/images/Tikkeul_icon.png">
+  <link rel="icon" type="image/png" href="/images/Tikkeul_icon.png" sizes="48x48">
+
   <link rel="stylesheet" href="/css/concert_detail_style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 </head>
-  <body>
-    <div class="concert-detail-main">
-        <div class="concert-title-wrap">
-          <h1 class="concert-title"></h1>
-        </div>
-        <input type="hidden" id="selected_date" value="">
-        <div class="concert-detail-inner">
-          
-          <!-- 포스터 -->
-          <div class="poster-area">
-            <img src="" alt="공연 포스터" class="concert-poster" id="main_image">
-          </div>
-      
-          <!-- 공연 정보 -->
-          <div class="concert-info-area">
-            <table class="concert-info-table">
-              <tr><th>장소</th><td id="concert_place"></td></tr>
-              <tr><th>공연기간</th><td id="concert_period"></td></tr>
-              <tr><th>공연시간</th><td id="concert_runtime"></td></tr>
-              <tr><th>관람연령</th><td id="concert_age"></td></tr>
-              <tr><th>가격</th><td id="concert_price"></td></tr>
-            </table>
-            <div class="promo-row">선착순 350명 5만원 이상 결제시 3천원 즉시할인</div>
-          </div>
-  
-        <!-- 우측 예매박스 -->
-<div class="reserve-box">
-    <!-- 달력/회차 카드: 따로 카드 스타일 주기 -->
-    <div class="calendar-card">
-      <div class="calendar-section">
-        <div class="reserve-label">날짜/시간 선택</div>
-        <div class="calendar-label-divider"></div>
-        <div class="reserve-date-list">
-            <div class="calendar-box">
+<body>
+  <div id="header"></div>
+
+  <div class="concert-detail-main">
+    <div class="concert-title-wrap">
+      <h1 class="concert-title"></h1>
+    </div>
+
+    <input type="hidden" id="selected_date" value="">
+    <div class="concert-detail-inner">
+      <!-- 포스터 -->
+      <div class="poster-area">
+        <img src="" alt="공연 포스터" class="concert-poster" id="main_image">
+      </div>
+
+      <!-- 공연 정보 -->
+      <div class="concert-info-area">
+        <table class="concert-info-table">
+          <tr><th>장소</th><td id="concert_place"></td></tr>
+          <tr><th>공연기간</th><td id="concert_period"></td></tr>
+          <tr><th>공연시간</th><td id="concert_runtime"></td></tr>
+          <tr><th>관람연령</th><td id="concert_age"></td></tr>
+          <tr><th>가격</th><td id="concert_price"></td></tr>
+        </table>
+        <div class="promo-row">선착순 350명 5만원 이상 결제시 3천원 즉시할인</div>
+      </div>
+
+      <!-- 우측 예매박스 -->
+      <div class="reserve-box">
+        <div class="calendar-card">
+          <div class="calendar-section">
+            <div class="reserve-label">날짜/시간 선택</div>
+            <div class="calendar-label-divider"></div>
+            <div class="reserve-date-list">
+              <div class="calendar-box">
                 <div class="cal-head">
                   <div class="cal-title-text" id="calTitleText"></div>
                 </div>
                 <div class="cal-weekdays">
-              <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+                  <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+                </div>
+                <div class="cal-days" id="calendarDays"></div>
+                <div class="cal-action-msg" id="calendarMsg"></div>
+              </div>
             </div>
-            <div class="cal-days" id="calendarDays"></div>
-            <div class="cal-action-msg" id="calendarMsg"></div>
           </div>
+          <div class="calendar-divider"></div>
         </div>
+
+        <!-- ↓↓↓ 달력 카드 밖! -->
+        <button id="btnBooking" class="reserve-btn main-btn">예매하기</button>
+        <button class="booking-btn main-btn not_ready">GLOBAL BOOKING</button>
       </div>
-      <div class="calendar-divider"></div>
     </div>
-    <!-- ↓↓↓ 달력 카드 밖! -->
-    <button id="btnBooking" class="reserve-btn main-btn">예매하기</button>
-    <button class="booking-btn main-btn">GLOBAL BOOKING</button>
+
+    <div class="divider-line"></div>
+    <div class="concert-extra-box" id="concert_box"></div>
   </div>
-      </div>
 
-      
-  <div class="divider-line"></div>
+  <a href="#" class="return-top"><img src="/tkimage/return-top.png" alt=""></a>
+  <div id="footer"></div>
 
-<div class="concert-extra-box" id="concert_box"></div>
-
-
-</div>
-    </div>
-    <a href="#" class="return-top"><img src="/tkimage/return-top.png" alt="" /></a>v
-<div id="footer"></div>
 <script>
 let globalStartDate;
 let globalEndDate;
 
 $(function () {
-    $('#header').load('/includes/header.html');
-    $('#footer').load('/includes/footer.html');
-    const urlParams = new URLSearchParams(window.location.search);
+  $('#header').load('/includes/header.html');
+  $('#footer').load('/includes/footer.html');
 
-    $('#btnBooking').on('click', function () {
-        if ($("#selected_date").val() == '') {
-            alert('날짜를 선택해주세요.');
-            return;
-        }
+  const urlParams = new URLSearchParams(window.location.search);
+  const LOGIN_CHECK_URL = '/api/main/check_session'; // 로그인 체크
+  const LOGIN_PAGE_URL  = '/member/login.html';      // 로그인 페이지
+  const STORAGE_RETURN_KEY = 'tk_return';
 
-        const id = urlParams.get('id');
-        const date = $("#selected_date").val();
-        const url = '/detail/seat_popup.html?id=' + id + '&date=' + date;
-        const name = 'seatPopup';
-        const width = 960;
-        const height = 720;
-        const left = (window.screen.width / 2) - (width / 2);
-        const top = (window.screen.height / 2) - (height / 2);
-
-        const options = `width=${width},height=${height},left=${left},top=${top},resizable=no,scrollbars=no`;
-        window.open(url, name, options);
+  // 로그인 체크
+  function checkLogin() {
+    return $.ajax({
+      url: LOGIN_CHECK_URL,
+      method: 'GET',
+      dataType: 'json',
+      xhrFields: { withCredentials: true }
     });
+  }
 
-    $(".return-top").on('click', function (e) {
-        e.preventDefault();
-        $(window).scrollTop(0);
-    });
+  // 로그인 페이지로 이동 (선택 날짜를 returnUrl에 포함)
+  function buildReturnUrlIncludingDate() {
+    const u = new URL(location.href);
+    const selected = $('#selected_date').val();
+    if (selected) u.searchParams.set('date', selected); // 선택값 유지
+    return u.pathname + u.search; // 상대경로
+  }
+  function goLogin(returnTo) {
+    const rt = returnTo || buildReturnUrlIncludingDate();
+    localStorage.setItem(STORAGE_RETURN_KEY, rt); // 안전망 저장
+    location.href = `${LOGIN_PAGE_URL}?returnUrl=${encodeURIComponent(rt)}`;
+  }
 
-    $(window).on('scroll', function () {
-        var sctop = $(this).scrollTop();
-        if (sctop > 0) {
-            $(".return-top").addClass("on");
+  // 예매하기 클릭
+  $('#btnBooking').off('click').on('click', function () {
+    checkLogin()
+      .done(function (res) {
+        if (res && res.logged_in) {
+          const selected = $('#selected_date').val();
+          if (!selected) { alert('날짜를 선택해주세요.'); return; }
+
+          const id = urlParams.get('id');
+          const url = `/detail/seat_popup.html?id=${id}&date=${selected}`;
+          const width = 960, height = 720;
+          const left  = (window.screen.width  - width)  / 2;
+          const top   = (window.screen.height - height) / 2;
+          const opts  = `width=${width},height=${height},left=${left},top=${top},resizable=no,scrollbars=no`;
+          window.open(url, 'seatPopup', opts);
         } else {
-            $(".return-top").removeClass("on");
+          alert('로그인이 필요합니다.');
+          goLogin();
         }
-    });
+      })
+      .fail(function () { goLogin(); });
+  });
 
-    $.ajax({
-        type: 'POST',
-        url: '/api/contents/detail',
-        data: {
-            id: urlParams.get('id')
-        },
-        success: function (res) {
-            if (res.result === 'ok') {
-                // 시작일, 종료일 설정 시 시분초 제거
-                globalStartDate = new Date(res.data.event.start_date);
-                globalStartDate.setHours(0, 0, 0, 0);
-        
-                globalEndDate = new Date(res.data.event.end_date);
-                globalEndDate.setHours(0, 0, 0, 0);
-        
-                renderCalendar(globalStartDate.getFullYear(), globalStartDate.getMonth());
-                setMenuActiveByCategory(res.data.event.category);
-                $(".concert-title").html(res.data.event.title);
-                $("#main_image").attr('src', directory_replace(res.data.event.category,res.data.event.IMG_URL));
-                $("#concert_place").text(res.data.event.venue);
-                $("#concert_period").html(date_format(res.data.event.start_date) + " <b>~</b><br>" + date_format(res.data.event.end_date));
-                $("#concert_runtime").html(res.data.event.runtime);
-                $("#concert_age").html(res.data.event.age);
-                $("#concert_box").html(res.data.event.description);
-        
-                const priceText = res.data.prices
-                    .map(function (p) {
-                        return '- ' + p.price_title + ' ' + p.price.toLocaleString() + '원';
-                    })
-                    .join('<br>');
-                $("#concert_price").html(priceText);
-            } else {
-                alert(res.message || '조회중 오류가 발생했습니다.');
-            }
-        },
-        error: function (xhr) {
-            alert('서버 오류가 발생했습니다.');
-        }
-    });
+  // 맨 위로
+  $(".return-top").on('click', function (e) {
+    e.preventDefault();
+    $(window).scrollTop(0);
+  });
+  $(window).on('scroll', function () {
+    const sctop = $(this).scrollTop();
+    $(".return-top").toggleClass("on", sctop > 0);
+  });
+
+  // 상세 조회
+  $.ajax({
+    type: 'POST',
+    url: '/api/contents/detail',
+    data: { id: urlParams.get('id') },
+    success: function (res) {
+      if (res.result === 'ok') {
+        // 날짜 경계(자정)로 정규화
+        globalStartDate = new Date(res.data.event.start_date);
+        globalStartDate.setHours(0, 0, 0, 0);
+
+        globalEndDate = new Date(res.data.event.end_date);
+        globalEndDate.setHours(0, 0, 0, 0);
+
+        renderCalendar(globalStartDate.getFullYear(), globalStartDate.getMonth());
+        setMenuActiveByCategory(res.data.event.category);
+
+        $(".concert-title").text(res.data.event.title);
+        $("#main_image").attr('src', directory_replace(res.data.event.category, res.data.event.IMG_URL));
+        $("#concert_place").text(res.data.event.venue);
+        $("#concert_period").html(date_format(res.data.event.start_date) + " <b>~</b><br>" + date_format(res.data.event.end_date));
+        $("#concert_runtime").html(res.data.event.runtime);
+        $("#concert_age").html(res.data.event.age);
+        $("#concert_box").html(res.data.event.description);
+
+        const priceText = (res.data.prices || [])
+          .map(p => '- ' + p.price_title + ' ' + Number(p.price).toLocaleString() + '원')
+          .join('<br>');
+        $("#concert_price").html(priceText);
+
+        // URL에 ?date= 가 있으면 해당 날짜 자동 선택
+        restoreSelectedDateFromQuery();
+      } else {
+        alert(res.message || '조회중 오류가 발생했습니다.');
+      }
+    },
+    error: function () {
+      alert('서버 오류가 발생했습니다.');
+    }
+  });
+
+  // not_ready 버튼
+  $(".not_ready").on("click", function () {
+    alert("준비중입니다.");
+    return false;
+  });
 });
-    
+
+// 이미지 경로
 function directory_replace(category, img_url) {
-    const default_url = "https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/";
-    const directory = { 'CONCERT': 'concert/poster/', 'MUSICAL': 'musical/poster/', 'EXHIBITION': 'exhibit/poster/', 'SPORTS': 'sports/poster/', 'POPUPSTORE': 'popup/poster/' };
-    
-    const change_category = directory[category] || category;
-    const final_directory = default_url+change_category+img_url;
-    return final_directory
+  const base = "https://tikkeul-img.s3.ap-northeast-2.amazonaws.com/menu/";
+  const map = { CONCERT:'concert/poster/', MUSICAL:'musical/poster/', EXHIBITION:'exhibit/poster/', SPORTS:'sports/poster/', POPUPSTORE:'popup/poster/' };
+  const dir = map[String(category).toUpperCase()] || category;
+  return base + dir + img_url;
 }
 
+// 카테고리 탭 활성화
 function setMenuActiveByCategory(category) {
   if (!category) return;
-  const key = String(category).toUpperCase().replace(/[\s_-]/g, ''); // EX: "popup_store" -> "POPUPSTORE"
-
-  const idMap = {
-    CONCERT: 'concert',
-    MUSICAL: 'musical',
-    EXHIBITION: 'exhibit',
-    SPORTS: 'sports',
-    POPUPSTORE: 'popup_store'
-  };
-
+  const key = String(category).toUpperCase().replace(/[\s_-]/g, '');
+  const idMap = { CONCERT:'concert', MUSICAL:'musical', EXHIBITION:'exhibit', SPORTS:'sports', POPUPSTORE:'popup_store' };
   const targetId = idMap[key];
   if (!targetId) return;
-
   $('.menu li').removeClass('active');
   $('#' + targetId).addClass('active');
 }
 
+// 달력 렌더
 function renderCalendar(year, month) {
-    const $titleEl = $("#calTitleText");
-    const $daysEl = $("#calendarDays");
-    $daysEl.empty();
+  const $titleEl = $("#calTitleText");
+  const $daysEl = $("#calendarDays");
+  $daysEl.empty();
 
-    const firstDay = new Date(year, month, 1).getDay();
-    const lastDate = new Date(year, month + 1, 0).getDate();
+  const firstDay = new Date(year, month, 1).getDay();
+  const lastDate = new Date(year, month + 1, 0).getDate();
 
-    // 타이틀 + 이전/다음 버튼
-    $titleEl.html(`
-        <a href="javascript:void(0);" id="prevMonth" style="margin-right:10px;cursor:pointer;">&#9664;</a>
-        ${year}. ${(month + 1).toString().padStart(2, '0')}
-        <a href="javascript:void(0);" id="nextMonth" style="margin-left:10px;cursor:pointer;">&#9654;</a>
-    `);
+  // 타이틀 + 이동
+  $titleEl.html(`
+    <a href="javascript:void(0);" id="prevMonth" style="margin-right:10px;cursor:pointer;">&#9664;</a>
+    ${year}. ${(month + 1).toString().padStart(2, '0')}
+    <a href="javascript:void(0);" id="nextMonth" style="margin-left:10px;cursor:pointer;">&#9654;</a>
+  `);
 
-    // 이전/다음 달 버튼 이벤트
-    $("#prevMonth").on("click", function () {
-        const prevMonth = new Date(year, month - 1);
-        // start_date보다 이전으로는 이동 불가
-        if (prevMonth < new Date(globalStartDate.getFullYear(), globalStartDate.getMonth(), 1)) return;
-        renderCalendar(prevMonth.getFullYear(), prevMonth.getMonth());
-    });
+  $("#prevMonth").on("click", function () {
+    const prevMonth = new Date(year, month - 1, 1);
+    if (prevMonth < new Date(globalStartDate.getFullYear(), globalStartDate.getMonth(), 1)) return;
+    renderCalendar(prevMonth.getFullYear(), prevMonth.getMonth());
+  });
 
-    $("#nextMonth").on("click", function () {
-        const nextMonth = new Date(year, month + 1);
-        // end_date보다 이후로는 이동 불가
-        if (nextMonth > new Date(globalEndDate.getFullYear(), globalEndDate.getMonth(), 1)) return;
-        renderCalendar(nextMonth.getFullYear(), nextMonth.getMonth());
-    });
+  $("#nextMonth").on("click", function () {
+    const nextMonth = new Date(year, month + 1, 1);
+    if (nextMonth > new Date(globalEndDate.getFullYear(), globalEndDate.getMonth(), 1)) return;
+    renderCalendar(nextMonth.getFullYear(), nextMonth.getMonth());
+  });
 
-    // 공백 채우기
-    for (let i = 0; i < firstDay; ++i) {
-        $("<span>").addClass("cal-empty").appendTo($daysEl);
+  // 앞 공백
+  for (let i = 0; i < firstDay; i++) {
+    $("<span>").addClass("cal-empty").appendTo($daysEl);
+  }
+
+  // 날짜
+  for (let d = 1; d <= lastDate; d++) {
+    const currentDate = new Date(year, month, d); // 오프바이원 수정 완료
+    const $btn = $("<button>").text(d).attr("type", "button").addClass("cal-day");
+
+    // 선택 가능 여부
+    if (currentDate < globalStartDate || currentDate > globalEndDate) {
+      $btn.addClass("disabled");
+    } else {
+      $btn.on("click", function () {
+        $(".cal-day.selected").removeClass("selected");
+        $btn.addClass("selected");
+        const y = year, m = (month + 1).toString().padStart(2, '0'), dd = d.toString().padStart(2, '0');
+        $("#calendarMsg").text(`${y}.${m}.${dd} 선택됨`);
+        $("#selected_date").val(`${y}-${m}-${dd}`);
+
+        // URL ?date= 동기화 (뒤로가기 이력 오염 방지: replaceState)
+        const u = new URL(location.href);
+        u.searchParams.set('date', `${y}-${m}-${dd}`);
+        history.replaceState(null, '', u.toString());
+      });
     }
 
-    // 날짜 생성
-    for (let d = 1; d <= lastDate; ++d) {
-        const currentDate = new Date(year, month, d+1);
-        const $btn = $("<button>")
-            .text(d)
-            .attr("type", "button")
-            .addClass("cal-day");
-
-        // 선택 가능 여부 체크
-        if (currentDate < globalStartDate || currentDate > globalEndDate) {
-            $btn.addClass("disabled");
-        } else {
-            $btn.on("click", function () {
-                $(".cal-day.selected").removeClass("selected");
-                $btn.addClass("selected");
-                $("#calendarMsg").text(`${year}.${(month + 1).toString().padStart(2, '0')}.${d.toString().padStart(2, '0')} 선택됨`);
-                $("#selected_date").val(`${year}-${(month + 1).toString().padStart(2, '0')}-${d.toString().padStart(2, '0')}`);
-            });
-        }
-
-        // 오늘 날짜 표시
-        const today = new Date();
-        if (year === today.getFullYear() && month === today.getMonth() && d === today.getDate()) {
-            $btn.addClass("today");
-        }
-
-        $daysEl.append($btn);
+    // 오늘 표시
+    const today = new Date();
+    if (year === today.getFullYear() && month === today.getMonth() && d === today.getDate()) {
+      $btn.addClass("today");
     }
+
+    $daysEl.append($btn);
+  }
 }
-    
-function date_format(default_date) {
-    const date = new Date(default_date);
-    if (!isNaN(default_date) || default_date == "") return 'Unknown';
-    if (!(date instanceof Date) || isNaN(date)) return 'type error';
 
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    const hours = String(date.getHours()).padStart(2, '0');
-    const minutes = String(date.getMinutes()).padStart(2, '0');
+// 날짜 포맷
+function date_format(input) {
+  const date = new Date(input);
+  if (isNaN(date)) return 'Unknown';
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  const hh = String(date.getHours()).padStart(2, '0');
+  const mm = String(date.getMinutes()).padStart(2, '0');
+  return `${y}. ${m}. ${d}. ${hh}:${mm}`;
+}
 
-    return `${year}. ${month}. ${day-1}. ${hours}:${minutes}`;
+// URL의 ?date= 보고 달력/선택 복원
+function restoreSelectedDateFromQuery() {
+  const urlParams = new URLSearchParams(location.search);
+  const wanted = urlParams.get('date'); // YYYY-MM-DD
+  if (!wanted) return;
+
+  const d = new Date(wanted);
+  if (isNaN(d)) return;
+
+  // 범위 내면 해당 월로 렌더 후 해당 일 선택
+  if (d >= globalStartDate && d <= globalEndDate) {
+    renderCalendar(d.getFullYear(), d.getMonth());
+    const day = d.getDate();
+    $('#calendarDays .cal-day').each(function () {
+      if (!$(this).hasClass('disabled') && Number($(this).text()) === day) {
+        $(this).trigger('click');
+        return false;
+      }
+    });
+  }
 }
 </script>
+</body>
+</html>
