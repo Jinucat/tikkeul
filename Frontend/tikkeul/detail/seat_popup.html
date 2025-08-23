@@ -71,9 +71,12 @@ $(document).ready(function () {
     const rows = 14;
     const cols = 18;
     const maxSeats = 4;
-    const socket = io("https://tikkeul.store", { path: "/socket.io" });
+    const socket = io("https://tikkeul.store", {
+        path: "/socket.io/",
+        transports: ["websocket"],
+        withCredentials: true,
+    });
 
-    // 좌석 그리드 생성
     for (let r = 0; r < rows; r++) {
         const $row = $('<div>').addClass('row');
         const $rowNum = $('<div>').addClass('row-number').text(`${r + 1}`);
