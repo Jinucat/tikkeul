@@ -13,7 +13,7 @@ def dashboard(uid):
 
 @grafana_bp.route('/query_range', methods=['GET'])
 def prometheus_query_range():
-    PROMETHEUS_URL = os.getenv("PROMETHEUS_URL","http://127.0.0.1:9090/api/v1/query_range")
+    PROMETHEUS_URL = "http://prometheus.tikkeul.store/api/v1/query_range"
     expr = request.args.get('query')
     start = request.args.get('start')
     end = request.args.get('end')

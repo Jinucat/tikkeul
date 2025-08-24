@@ -1,120 +1,114 @@
-.content-area {
-    padding: 30px; /* 콘텐츠 전체 여백 */
-}
-.performance-table-box {
-    background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    overflow: hidden;
-    padding: 25px 30px; /* 내부 여백 */
-}
-.performance-table-title {
-    font-size: 24px; /* 폰트 크기 조정 */
-    font-weight: 700;
-    margin: 0 0 24px 0; /* 위쪽 마진 제거 */
-    display: flex;
-    align-items: center;
-    color: #333;
-}
-.performance-table-title i {
-    color: #ff6f00;
-    font-size: 24px;
-    margin-right: 12px;
-}
-.no-data {
-    color: #999;
-    text-align: center;
-    padding: 50px 0;
-    min-height: 150px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    font-weight: 500;
-}
-/* 차트 카드 기본 스타일 */
-.chart-card {
-  background: #fff;
-  padding: 15px;
-  border-radius: 10px;
-  box-shadow: 0 0 5px rgba(0,0,0,0.1);
-}
-/* 버튼 및 입력영역 스타일 */
-.input-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 15px;
-  flex-wrap: wrap;
-}
-.input-group button.preset-btn {
-  padding: 7px 14px;
-  border: 1px solid #007bff;
-  background-color: #007bff;
-  color: white;
-  border-radius: 5px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: background-color 0.3s ease;
-  white-space: nowrap;
-}
-.input-group button.preset-btn:hover {
-  background-color: #0056b3;
-}
-#uid {
-  flex-grow: 1;
-  min-width: 180px;
-  padding: 7px 10px;
-  font-size: 1rem;
-  border-radius: 5px;
-  border: 1px solid #ccc;
-}
-#btn {
-  padding: 7px 16px;
-  font-size: 1rem;
-  border-radius: 5px;
-  border: none;
-  background-color: #28a745;
-  color: white;
-  cursor: pointer;
-  font-weight: 600;
-  transition: background-color 0.3s ease;
-  white-space: nowrap;
-}
-#btn:hover {
-  background-color: #1e7e34;
-}
-select {
-  padding: 7px 10px;
-  font-size: 1rem;
-  border-radius: 5px;
-  border: 1px solid #ccc;
-  background-color: white;
-  cursor: pointer;
-}
-
-.charts-grid{
-    display: grid;
-    grid-template-columns: repeat(3, minmax(320px, 1fr));
-    gap: 16px;
-    margin-top: 20px;
-    margin-bottom: 60px;
-    align-items: start;
+/* =========================
+   레이아웃/박스
+   ========================= */
+   .content-area{
+    /* 관리자 레이아웃에서 가로 공간을 최대한 사용 */
+    max-width: 100%;
+    padding: 30px;                 /* 페이지 바깥 여백 */
   }
   
-.chart-card{
-  background:#fff;
-  padding:14px 16px 18px;
-  border-radius:10px;
-  border:1px solid #e5e7eb;          /* 테두리 추가 */
-  box-shadow:0 1px 2px rgba(0,0,0,0.04);
-}
-.chart-card h3{
-  margin:8px 0 10px;
-  font-size:16px;
-  color:#111827;
-}
-.chart-card canvas{
-  width:100% !important;
-  height:260px !important;
-}
+  .performance-table-box{
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 4px 6px rgba(0,0,0,.05);
+    overflow:hidden;
+    padding:25px 30px;             /* 내부 여백 */
+  }
+  
+  /* 타이틀 */
+  .performance-table-title{
+    font-size:24px;
+    font-weight:700;
+    margin:0 0 24px 0;
+    display:flex; align-items:center;
+    color:#333;
+  }
+  .performance-table-title i{
+    color:#ff6f00;
+    font-size:24px;
+    margin-right:12px;
+  }
+  
+  /* No data */
+  .no-data{
+    color:#999; text-align:center;
+    padding:50px 0; min-height:150px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.2rem; font-weight:500;
+  }
+  
+  /* =========================
+     입력/버튼
+     ========================= */
+  .input-group{
+    display:flex; align-items:center;
+    gap:10px; margin-bottom:15px; flex-wrap:wrap;
+  }
+  .input-group button.preset-btn{
+    padding:7px 14px;
+    border:1px solid #007bff; background:#007bff; color:#fff;
+    border-radius:5px; cursor:pointer; font-weight:600;
+    transition:background-color .3s ease; white-space:nowrap;
+  }
+  .input-group button.preset-btn:hover{ background:#0056b3; }
+  #uid{
+    flex-grow:1; min-width:180px;
+    padding:7px 10px; font-size:1rem; border-radius:5px; border:1px solid #ccc;
+  }
+  #btn{
+    padding:7px 16px; font-size:1rem; border-radius:5px; border:none;
+    background:#28a745; color:#fff; cursor:pointer; font-weight:600;
+    transition:background-color .3s ease; white-space:nowrap;
+  }
+  #btn:hover{ background:#1e7e34; }
+  select{
+    padding:7px 10px; font-size:1rem; border-radius:5px; border:1px solid #ccc;
+    background:#fff; cursor:pointer;
+  }
+  
+  /* =========================
+     차트 그리드
+     ========================= */
+  /* 기본: 2열(요청사항), 공간을 꽉 채우도록 1fr 비율 */
+  .charts-grid{
+    display:grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap:16px;
+    margin-top:20px;
+    margin-bottom:60px;
+    align-items:start;
+  }
+  
+  /* 화면이 좁아지면 1열 */
+  @media (max-width: 1200px){
+    .charts-grid{ grid-template-columns: 1fr; }
+  }
+  
+  /* (옵션) 매우 넓은 화면에서 3열로 보고 싶다면 주석 해제
+  @media (min-width: 1800px){
+    .charts-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  */
+  
+  /* =========================
+     차트 카드(통합 정의)
+     ========================= */
+  .chart-card{
+    background:#fff;
+    padding:14px 16px 18px;
+    border-radius:10px;
+    border:1px solid #e5e7eb;
+    box-shadow:0 1px 2px rgba(0,0,0,.04);
+    display:flex; flex-direction:column; overflow:hidden;
+    /* 카드 높이: 가로로 길어진만큼 그래프도 키움 */
+    height:360px;
+  }
+  .chart-card h3{
+    margin:8px 0 10px; font-size:16px; color:#111827; font-weight:600;
+  }
+  /* 차트가 부모 너비를 꽉 채우고 세로도 넉넉히 */
+  .chart-card canvas{
+    width:100% !important;
+    height:310px !important;
+  }
+  
