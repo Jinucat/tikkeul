@@ -120,13 +120,14 @@ body {
     background: #602790;
     overflow: hidden;
   }
-  .banner-img {
-    width: 1905px;
-    height: 400px;
-    object-fit: fill; /* 비율 왜곡 없이 채움. 또는 contain */
-    max-width: 100vw;
-    max-height: 400px;
-  }
+  .sports-main-banner img,
+  .main-visual img,
+  .banner-slide img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* contain 으로 바꿔도 OK */
+    display: block;
+  }  
   
   .sports-main-banner::after {
     content: "";

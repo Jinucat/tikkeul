@@ -482,6 +482,7 @@ li {
 .chatbot-body {
   flex: 1;
   min-height: 0;
+  display: flex; 
   flex-direction: column;
   padding: 10px;
   overflow-y: auto;
@@ -489,6 +490,7 @@ li {
   
   .message {
     display: inline-block; 
+    clear: both; 
     margin-bottom: 10px;
     max-width: 80%;
     padding: 8px 12px;
@@ -544,7 +546,7 @@ li {
     flex: 1 1 30%;            /* 최대 3개가 한 줄에 균등 분배 */
     min-width: 80px;          /* 너무 작아지지 않도록 */
     max-width: 150px;         /* 너무 커지지 않도록 */
-    padding: 5px 12px;        /* 충분한 터치 영역 */
+    padding: 5px 10px;        /* 충분한 터치 영역 */
     font-size: 13px;
     font-weight: 500;
     text-align: center;

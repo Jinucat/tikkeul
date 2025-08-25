@@ -175,20 +175,111 @@
     return `${y}. ${m}. ${d}`;
   }
 
-  // 챗봇 (네 소스 유지)
-  function toggleChatbot(){ const cb=document.getElementById('chatbot'); cb.style.display=(cb.style.display==='flex'?'none':'flex'); }
-  function showMessage(text, from='bot'){ const msg=document.createElement('div'); msg.className=`message ${from}`; msg.innerHTML=text; const body=document.getElementById('chat-body'); const opts=document.getElementById('chat-options'); body.insertBefore(msg, opts); body.scrollTop=body.scrollHeight; }
-  function showOptions(options){ const c=document.getElementById('chat-options'); c.innerHTML=''; options.forEach(opt=>{ const b=document.createElement('button'); b.innerHTML=opt.label; b.onclick=()=>{ showMessage(opt.label,'user'); opt.onClick(); }; c.appendChild(b); }); }
-  function renderMainMenu(){ showMessage('무엇을 도와드릴까요?','bot'); showOptions([{label:'예매 조회',onClick:()=>showBookingLookup()},{label:'취소/환불 안내',onClick:()=>showCancelRefund()},{label:'고객센터 연결',onClick:()=>showContactCenter()}]); }
-  document.addEventListener('DOMContentLoaded', renderMainMenu);
-  function showBookingLookup(){ showMessage('예매 확인은 아래 링크에서 가능합니다.<br><a href="#" class="booking-link">예매페이지 바로가기</a>'); showPostMenu(); }
-  $(document).on('click','.booking-link',function(e){ e.preventDefault(); window.open('http://jinwoo.my:8088/member/mypage_booking.html','_blank'); });
-  function showCancelRefund(){ const t=['예매한 티켓 전체 취소, 혹은 신용카드 결제 시 부분 취소가 가능합니다.','단, 일부 상품 및 스마트티켓 발권 시 부분취소가 불가합니다.','티켓이 배송된 이후에는 인터넷이나 고객센터를 통한 취소가 불가하며, 받은 티켓을 취소일 전까지 Tikkeul 본사로 반송하셔야 취소 가능합니다.','예매 당일 자정까지 취소하실 경우에는 예매수수료도 환불되며, 취소수수료가 부과되지 않습니다. 그 이후 취소 시 예매수수료가 환불되지 않으며, 취소수수료는 정책에 따라 부과됩니다.','일부 경기의 경우 상황에 따라 일괄 취소 건이 발생할 수 있으며, 일괄 취소 시에는 취소 수수료가 부과되지 않습니다.','티켓의 분실/시간 경과/등급/좌석 위치 변경은 불가합니다.','구단 홈페이지에서 예매한 내역은 구단 홈페이지에서만 확인이 가능합니다.','자세한 안내가 필요하시면 고객센터를 이용해주세요.'].join('<br><br>'); showMessage(t,'bot'); showPostMenu(); }
-  function showContactCenter(){ showMessage('고객센터 전화번호: 02-1234-5678<br>운영시간: 평일 09:00~18:00','bot'); showPostMenu(); }
-  function showPostMenu(){ showMessage('다른 문의를 도와드릴까요?','bot'); showOptions([{label:'네, 다른 문의하기',onClick:()=>restartChat()},{label:'아니요, 괜찮습니다',onClick:()=>endChat()}]); }
-  function endChat(){ showMessage('언제든 필요하실 때 다시 대화를 시작할 수 있어요. 😊','bot'); showOptions([{label:'다시 시작하기',onClick:()=>restartChat()}]); }
-  function restartChat(){ const body=document.getElementById('chat-body'); const opts=document.getElementById('chat-options'); while(body.firstChild && body.firstChild!==opts){ body.removeChild(body.firstChild);} renderMainMenu(); }
+  // ========== 챗봇 ==========
+  function toggleChatbot(){ 
+    const cb=document.getElementById('chatbot'); 
+    cb.style.display=(cb.style.display==='flex'?'none':'flex'); 
+  }
 
+  // 메시지 출력
+  function showMessage(text, from='bot'){ 
+    const msg=document.createElement('div'); 
+    msg.className=`message ${from}`; 
+    msg.innerHTML=text; 
+
+    const body=document.getElementById('chat-body'); 
+    body.appendChild(msg);
+    body.scrollTop=body.scrollHeight; 
+  }
+
+  // 옵션 버튼 출력
+  function showOptions(options){ 
+    const body=document.getElementById('chat-body'); 
+    let c=document.getElementById('chat-options'); 
+
+    if (!c) {
+      c=document.createElement('div');
+      c.id='chat-options';
+      c.className='chat-options';
+      body.appendChild(c);
+    }
+
+    c.innerHTML=''; 
+    options.forEach(opt=>{ 
+      const b=document.createElement('button'); 
+      b.innerHTML=opt.label; 
+      b.onclick=()=>{ 
+        showMessage(opt.label,'user'); 
+        opt.onClick(); 
+      }; 
+      c.appendChild(b); 
+    });
+
+    // 항상 맨 아래
+    body.appendChild(c);
+    body.scrollTop=body.scrollHeight;
+  }
+
+  // 초기 메뉴
+  function renderMainMenu(){ 
+    showMessage('무엇을 도와드릴까요?','bot'); 
+    showOptions([
+      {label:'예매 조회',onClick:()=>showBookingLookup()},
+      {label:'취소/환불 안내',onClick:()=>showCancelRefund()},
+      {label:'고객센터 연결',onClick:()=>showContactCenter()}
+    ]); 
+  }
+  document.addEventListener('DOMContentLoaded', renderMainMenu);
+
+  // 액션
+  function showBookingLookup(){ 
+    showMessage('예매 확인은 아래 링크에서 가능합니다.<br><a href="#" class="booking-link">예매페이지 바로가기</a>'); 
+    showPostMenu(); 
+  }
+  $(document).on('click','.booking-link',function(e){ 
+    e.preventDefault(); 
+    window.open('http://tikkeul.store/member/mypage_booking.html','_blank');
+  });
+
+  function showCancelRefund(){ 
+    const t=[
+      '예매한 티켓 전체 취소, 혹은 신용카드 결제 시 부분 취소가 가능합니다.',
+      '단, 일부 상품 및 스마트티켓 발권 시 부분취소가 불가합니다.',
+      '티켓이 배송된 이후에는 인터넷이나 고객센터를 통한 취소가 불가하며, 받은 티켓을 취소일 전까지 Tikkeul 본사로 반송하셔야 취소 가능합니다.',
+      '예매 당일 자정까지 취소하실 경우에는 예매수수료도 환불되며, 취소수수료가 부과되지 않습니다. 그 이후 취소 시 예매수수료가 환불되지 않으며, 취소수수료는 정책에 따라 부과됩니다.',
+      '일부 경기의 경우 상황에 따라 일괄 취소 건이 발생할 수 있으며, 일괄 취소 시에는 취소 수수료가 부과되지 않습니다.',
+      '티켓의 분실/시간 경과/등급/좌석 위치 변경은 불가합니다.',
+      '구단 홈페이지에서 예매한 내역은 구단 홈페이지에서만 확인이 가능합니다.',
+      '자세한 안내가 필요하시면 고객센터를 이용해주세요.'
+    ].join('<br><br>'); 
+    showMessage(t,'bot'); 
+    showPostMenu(); 
+  }
+
+  function showContactCenter(){ 
+    showMessage('고객센터 전화번호: 02-1234-5678<br>운영시간: 평일 09:00~18:00','bot'); 
+    showPostMenu(); 
+  }
+
+  // 이후 메뉴
+  function showPostMenu(){ 
+    showMessage('다른 문의를 도와드릴까요?','bot'); 
+    showOptions([
+      {label:'네, 다른 문의하기',onClick:()=>restartChat()},
+      {label:'아니요, 괜찮습니다',onClick:()=>endChat()}
+    ]); 
+  }
+
+  function endChat(){ 
+    showMessage('언제든 필요하실 때 다시 대화를 시작할 수 있어요. 😊','bot'); 
+    showOptions([{label:'다시 시작하기',onClick:()=>restartChat()}]); 
+  }
+
+  function restartChat(){ 
+    const body=document.getElementById('chat-body'); 
+    while(body.firstChild){ body.removeChild(body.firstChild);} 
+    renderMainMenu(); 
+  }
   // ========== ✅ 찾아오는 길: 지도/버튼 초기화 ==========
   (function initRoute(){
     // 목적지 정보
