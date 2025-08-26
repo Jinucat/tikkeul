@@ -1,6 +1,8 @@
 import os
 import pymysql
 
+#Git Update 테스트용 (0826)
+
 def get_db_connection():
     return pymysql.connect(
         host=os.getenv('DB_HOST'),

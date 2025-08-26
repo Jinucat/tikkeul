@@ -3,6 +3,8 @@ from app.include.conn import get_db_connection
 
 chk_bp = Blueprint('chk', __name__)
 
+#Git Update 테스트용 (0826)
+
 @chk_bp.route('/chk_proc', methods=['POST'])
 def chk_proc():
     chk_mode = request.form.get('chk_mode', '').strip()

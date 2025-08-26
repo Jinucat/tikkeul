@@ -4,6 +4,8 @@ import pymysql
 
 seat_pay_bp = Blueprint('seat_pay_bp', __name__)
 
+#Git Update 테스트용 (0826)
+
 @seat_pay_bp.route('/seat_pay', methods=['POST'])
 def get_seat_pay():
     # 로그인 체크

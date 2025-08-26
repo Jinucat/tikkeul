@@ -3,6 +3,8 @@ from app.include.conn import get_db_connection
 
 exhibit_bp = Blueprint('exhibit_bp', __name__)
 
+#Git Update 테스트용 (0826)
+
 @exhibit_bp.route('/exhibit', methods=['POST'])
 def exhibit():
     data = request.get_json()

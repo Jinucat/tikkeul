@@ -3,6 +3,8 @@ from app.include.conn import get_db_connection
 
 main_search_bp = Blueprint('main_search', __name__)
 
+#Git Update 테스트용 (0826)
+
 @main_search_bp.route('/main_search', methods=['POST'])
 def main_search():
     keyword = request.form.get('keyword', '').strip()

@@ -1,6 +1,7 @@
 from flask import Blueprint, jsonify
 from app.include.conn import get_db_connection
 
+#Git Update 테스트용 (0826)
 # 'health_check_bp' 라는 이름으로 새로운 블루프린트 생성
 health_check_bp = Blueprint('health_check_bp', __name__)
 

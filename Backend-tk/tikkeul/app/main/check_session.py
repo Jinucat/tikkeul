@@ -2,6 +2,8 @@ from flask import Blueprint, jsonify, session, redirect, url_for
 
 session_chk_bp = Blueprint('session_chk', __name__)
 
+#Git Update 테스트용 (0826)
+
 @session_chk_bp.route('/check_session')
 def check_session():
     if 'id' in session and 'name' in session:

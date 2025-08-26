@@ -8,6 +8,8 @@ from app.include.conn import get_db_connection
 
 naver_bp = Blueprint('naver_bp', __name__)
 
+#Git Update 테스트용 (0826)
+
 @naver_bp.route('/naver_login')
 def naver_login():
     import secrets

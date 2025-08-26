@@ -3,6 +3,8 @@ from app.include.conn import get_db_connection
 
 notice_list_bp = Blueprint('notice_list_bp', __name__)
 
+#Git Update 테스트용 (0826)
+
 @notice_list_bp.route('/notice_list', methods=['GET'])
 def notice_list():
     conn = None

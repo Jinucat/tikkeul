@@ -6,6 +6,8 @@ import traceback
 
 reserve_bp = Blueprint('reserve_bp', __name__)
 
+#Git Update 테스트용 (0826)
+
 # 좌석 타이머 (임시 선택 유지)
 seat_timers = {}
 seat_timers_lock = threading.Lock()

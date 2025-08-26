@@ -6,6 +6,8 @@ import logging
 from flask import Blueprint, request, jsonify, render_template, session
 from app.include.conn import get_db_connection
 
+#Git Update 테스트용 (0826)
+
 payment_bp = Blueprint('payment_bp', __name__)
 log = logging.getLogger(__name__)
 
